@@ -1,9 +1,89 @@
 [
   {
+    "slug": "quantum-tunneling-ghost-walls",
+    "category": "quantum",
+    "modelType": "atom",
+    "modelConfig": {
+      "primaryColor": "#22d3ee",
+      "accentColor": "#a78bfa"
+    },
+    "readMinutes": 5,
+    "titleEn": "Quantum Tunneling: How Particles Walk Through Solid Walls",
+    "titleHi": "क्वांटम टनलिंग: कण ठोस दीवार के आर-पार कैसे निकल जाते हैं?",
+    "subtitleEn": "The Sun itself only shines because protons quietly cheat energy barriers using wave physics.",
+    "subtitleHi": "सूरज भी सिर्फ़ इसलिए चमकता है क्योंकि कण क्वांटम तरंग बनकर ऊर्जा की दीवार के पार चले जाते हैं।",
+    "excerptEn": "Discover how quantum probability waves leak past impossible barriers to power stars and modern flash memory.",
+    "excerptHi": "जानिए कैसे क्वांटम तरंगें असंभव दीवारों को पार कर सूरज और आपके फोन की मेमोरी को चलाती हैं।",
+    "analogyEn": "Throw a tennis ball gently at a brick wall and it bounces back 100% of the time. Now imagine the ball turns into a fuzzy ripple of water mist — a tiny piece of that mist seeps straight through the wall and reforms on the other side!",
+    "analogyHi": "दीवार पर टेनिस की गेंद मारें तो वह हर बार वापस लौट आएगी। पर सोचिए अगर गेंद एक धुँधली तरंग बन जाए, तो उसका छोटा हिस्सा दीवार के पार रिसकर दूसरी तरफ़ प्रकट हो सकता है — यही क्वांटम टनलिंग है।",
+    "sections": [
+      {
+        "headingEn": "1. Particles Are Fuzzy Probability Waves",
+        "headingHi": "1. कण एक बिंदु नहीं, बल्कि तरंग हैं",
+        "bodyEn": "Because an electron obeys wave equations, its edge does not stop sharply at a barrier. Its wave tail decays smoothly inside the wall — and if the wall is thin enough, a nonzero chance remains on the far side.",
+        "bodyHi": "इलेक्ट्रॉन की कोई पक्की दीवार नहीं होती। उसकी संभावना तरंग बाधा के अंदर धीरे-धीरे कम होती है, और अगर बाधा पतली हो तो वह दूसरी तरफ़ सुरक्षित निकल जाता है।"
+      },
+      {
+        "headingEn": "2. Why the Sun Shines on Earth",
+        "headingHi": "2. सूरज की रोशनी का सबसे बड़ा राज़",
+        "bodyEn": "Even the blazing core of our Sun isn't quite hot enough classically to fuse protons! Quantum tunneling lets protons sneak through electrical repulsion and ignite nuclear fusion — bathing our planet in warmth.",
+        "bodyHi": "सूरज का केंद्र भी सामान्य नियमों से इतना गर्म नहीं है कि प्रोटॉन आपस में जुड़ सकें। क्वांटम टनलिंग की बदौलत ही वे दीवार पार कर जुड़ते हैं और हमें धूप व जीवन मिलता है।"
+      }
+    ],
+    "steps": [
+      {
+        "titleEn": "Raise Energy Shell",
+        "titleHi": "ऊर्जा स्तर बढ़ाएँ",
+        "descEn": "Watch outer probability orbits expand.",
+        "descHi": "बाहरी ऑर्बिटल को फैलते देखें।",
+        "paramA": 0.9
+      },
+      {
+        "titleEn": "Emit Tunneling Photon",
+        "titleHi": "फ़ोटॉन छोड़ें",
+        "descEn": "Release a quantum energy ripple outward.",
+        "descHi": "बाहर निकलती ऊर्जा तरंग देखें।",
+        "action": "photon"
+      }
+    ],
+    "takeawaysEn": [
+      "Quantum tunneling allows particles to cross barriers higher than their classical energy.",
+      "It powers solar fusion inside stars and electron jumps in SSD/flash memory chips."
+    ],
+    "takeawaysHi": [
+      "क्वांटम टनलिंग कणों को बड़ी ऊर्जा दीवारें पार करने देती है।",
+      "यही प्रक्रिया सूरज की ऊर्जा और आधुनिक SSD चिप्स में काम करती है।"
+    ],
+    "quiz": {
+      "questionEn": "Which everyday cosmic marvel depends directly on Quantum Tunneling?",
+      "questionHi": "इनमें से कौन सा चमत्कार सीधे क्वांटम टनलिंग पर निर्भर है?",
+      "optionsEn": [
+        "Fusion inside the Sun",
+        "Ocean tides only",
+        "Wind gusts",
+        "Paper airplanes"
+      ],
+      "optionsHi": [
+        "सूरज के अंदर फ़्यूज़न",
+        "सिर्फ़ हवा चलना",
+        "कागज़ का जहाज़",
+        "बादलों का आकार"
+      ],
+      "correctIndex": 0,
+      "explainEn": "Protons inside the Sun tunnel through electrostatic repulsion to fuse and shine.",
+      "explainHi": "सूरज के भीतर प्रोटॉन क्वांटम टनलिंग से ही जुड़कर ऊर्जा पैदा करते हैं।"
+    },
+    "publishedAt": "2026-12-22",
+    "featured": false
+  },
+  {
     "slug": "quantum-entanglement-mirror",
     "category": "quantum",
     "modelType": "entanglement",
-    "modelConfig": { "primaryColor": "#22d3ee", "accentColor": "#a78bfa" },
+    "modelConfig": {
+      "primaryColor": "#22d3ee",
+      "accentColor": "#a78bfa"
+    },
     "publishedAt": "2026-12-22",
     "readMinutes": 5,
     "featured": true,
@@ -71,8 +151,18 @@
     "quiz": {
       "questionEn": "If Qubit A and B are maximally entangled and you measure A as Spin UP (↑), what will B be?",
       "questionHi": "यदि Qubit A और B उलझे हुए हैं और मापने पर A का स्पिन UP (↑) आता है, तो B का क्या होगा?",
-      "optionsEn": ["Always Spin DOWN (↓)", "Always Spin UP (↑)", "It disappears forever", "Only flips after 10 seconds"],
-      "optionsHi": ["हमेशा Spin DOWN (↓)", "हमेशा Spin UP (↑)", "हमेशा के लिए गायब हो जाएगा", "10 सेकंड बाद बदलेगा"],
+      "optionsEn": [
+        "Always Spin DOWN (↓)",
+        "Always Spin UP (↑)",
+        "It disappears forever",
+        "Only flips after 10 seconds"
+      ],
+      "optionsHi": [
+        "हमेशा Spin DOWN (↓)",
+        "हमेशा Spin UP (↑)",
+        "हमेशा के लिए गायब हो जाएगा",
+        "10 सेकंड बाद बदलेगा"
+      ],
       "correctIndex": 0,
       "explainEn": "Because their combined spin is conserved, measuring A as UP immediately resolves B as the exact opposite: DOWN.",
       "explainHi": "चूँकि दोनों का कुल स्पिन संरक्षित रहता है, इसलिए A के UP मिलते ही B ठीक उल्टा DOWN बन जाता है।"
@@ -82,7 +172,10 @@
     "slug": "qubit-bloch-sphere-superposition",
     "category": "quantum",
     "modelType": "bloch",
-    "modelConfig": { "primaryColor": "#a78bfa", "accentColor": "#22d3ee" },
+    "modelConfig": {
+      "primaryColor": "#a78bfa",
+      "accentColor": "#22d3ee"
+    },
     "publishedAt": "2026-12-22",
     "readMinutes": 6,
     "featured": true,
@@ -150,8 +243,18 @@
     "quiz": {
       "questionEn": "When a qubit arrow lies strictly on the equator of the Bloch Sphere, what are its odds of measuring |0⟩?",
       "questionHi": "जब क्यूबिट का तीर ब्लॉक स्फीयर की बीच की रेखा (equator) पर होता है, तो |0⟩ मिलने की संभावना कितनी होती है?",
-      "optionsEn": ["0%", "25%", "50%", "100%"],
-      "optionsHi": ["0%", "25%", "50%", "100%"],
+      "optionsEn": [
+        "0%",
+        "25%",
+        "50%",
+        "100%"
+      ],
+      "optionsHi": [
+        "0%",
+        "25%",
+        "50%",
+        "100%"
+      ],
       "correctIndex": 2,
       "explainEn": "Every point on the equator is equally distant from both poles |0⟩ and |1⟩, meaning exactly 50% probability for each.",
       "explainHi": "बीच की रेखा दोनों ध्रुवों |0⟩ और |1⟩ से बराबर दूरी पर होती है, इसलिए दोनों की संभावना ठीक 50% होती है।"
@@ -161,7 +264,10 @@
     "slug": "dna-double-helix-living-code",
     "category": "biology",
     "modelType": "dna",
-    "modelConfig": { "primaryColor": "#34d399", "accentColor": "#fb7185" },
+    "modelConfig": {
+      "primaryColor": "#34d399",
+      "accentColor": "#fb7185"
+    },
     "publishedAt": "2026-12-22",
     "readMinutes": 5,
     "featured": true,
@@ -199,7 +305,7 @@
         "titleHi": "घुमावदार हेलिक्स को देखें",
         "descEn": "Rotate the DNA tightly wound to protect delicate genetic letters inside.",
         "descHi": "मज़बूत रीढ़ की तरह लिपटे दो धागों को देखें जो अंदर के कोड की सुरक्षा करते हैं।",
-        "paramA": 0.0
+        "paramA": 0
       },
       {
         "titleEn": "Unzip Like a Living Zipper",
@@ -229,8 +335,18 @@
     "quiz": {
       "questionEn": "If one strand of DNA reads A–T–G–C, what must the matching partner strand read?",
       "questionHi": "यदि DNA के एक धागे पर A–T–G–C लिखा है, तो सामने वाले धागे पर क्या होगा?",
-      "optionsEn": ["T–A–C–G", "A–T–G–C", "G–C–T–A", "C–G–A–T"],
-      "optionsHi": ["T–A–C–G", "A–T–G–C", "G–C–T–A", "C–G–A–T"],
+      "optionsEn": [
+        "T–A–C–G",
+        "A–T–G–C",
+        "G–C–T–A",
+        "C–G–A–T"
+      ],
+      "optionsHi": [
+        "T–A–C–G",
+        "A–T–G–C",
+        "G–C–T–A",
+        "C–G–A–T"
+      ],
       "correctIndex": 0,
       "explainEn": "Because A pairs with T and G pairs with C, the complementary strand is T–A–C–G.",
       "explainHi": "A के साथ T और G के साथ C जुड़ता है, इसलिए सही जोड़ी T–A–C–G होगी।"
@@ -240,7 +356,10 @@
     "slug": "human-neuron-synaptic-thought",
     "category": "biology",
     "modelType": "neuron",
-    "modelConfig": { "primaryColor": "#34d399", "accentColor": "#fbbf24" },
+    "modelConfig": {
+      "primaryColor": "#34d399",
+      "accentColor": "#fbbf24"
+    },
     "publishedAt": "2026-12-22",
     "readMinutes": 5,
     "featured": false,
@@ -301,8 +420,18 @@
     "quiz": {
       "questionEn": "What is the role of the fatty myelin sheath around a neuron's axon?",
       "questionHi": "न्यूरॉन के ऐक्सॉन पर लिपटी माइलिन परत का मुख्य काम क्या है?",
-      "optionsEn": ["To dramatically speed up electrical signals", "To store blood oxygen", "To dissolve the nucleus", "To stop all thoughts"],
-      "optionsHi": ["इलेक्ट्रिकल सिग्नल की गति कई गुना बढ़ाना", "ऑक्सीजन जमा करना", "न्यूक्लियस को घोलना", "सारे विचारों को रोकना"],
+      "optionsEn": [
+        "To dramatically speed up electrical signals",
+        "To store blood oxygen",
+        "To dissolve the nucleus",
+        "To stop all thoughts"
+      ],
+      "optionsHi": [
+        "इलेक्ट्रिकल सिग्नल की गति कई गुना बढ़ाना",
+        "ऑक्सीजन जमा करना",
+        "न्यूक्लियस को घोलना",
+        "सारे विचारों को रोकना"
+      ],
       "correctIndex": 0,
       "explainEn": "Myelin insulates the axon so the action potential can jump rapidly from node to node instead of leaking energy.",
       "explainHi": "माइलिन ऐक्सॉन को इंसुलेट करती है जिससे सिग्नल बिना ऊर्जा खोए बहुत तेज़ी से आगे कूदता है।"
@@ -312,7 +441,10 @@
     "slug": "ai-transformer-self-attention",
     "category": "ai",
     "modelType": "neural",
-    "modelConfig": { "primaryColor": "#fbbf24", "accentColor": "#818cf8" },
+    "modelConfig": {
+      "primaryColor": "#fbbf24",
+      "accentColor": "#818cf8"
+    },
     "publishedAt": "2026-12-22",
     "readMinutes": 6,
     "featured": true,
@@ -380,8 +512,18 @@
     "quiz": {
       "questionEn": "What core breakthrough allows Transformers to understand pronouns like 'it' across long paragraphs?",
       "questionHi": "ट्रांसफ़ॉर्मर AI को लंबे वाक्यों में 'वह/यह' का असली मतलब समझने की ताकत कौन सी तकनीक देती है?",
-      "optionsEn": ["Self-Attention", "Floppy Disk Compression", "Fixed If-Else Rules", "Random Pixel Shuffling"],
-      "optionsHi": ["सेल्फ़-अटेंशन (Self-Attention)", "फ़्लॉपी डिस्क", "फ़िक्स If-Else नियम", "रैंडम पिक्सल"],
+      "optionsEn": [
+        "Self-Attention",
+        "Floppy Disk Compression",
+        "Fixed If-Else Rules",
+        "Random Pixel Shuffling"
+      ],
+      "optionsHi": [
+        "सेल्फ़-अटेंशन (Self-Attention)",
+        "फ़्लॉपी डिस्क",
+        "फ़िक्स If-Else नियम",
+        "रैंडम पिक्सल"
+      ],
       "correctIndex": 0,
       "explainEn": "Self-Attention lets every token compute relevance scores against every other token in the sequence simultaneously.",
       "explainHi": "सेल्फ़-अटेंशन हर शब्द को वाक्य के बाकी सभी शब्दों से सीधे जुड़कर संदर्भ समझने देता है।"
