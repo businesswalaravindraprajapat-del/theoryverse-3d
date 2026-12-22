@@ -1,0 +1,36 @@
+name: Daily Auto-Publish 3D Theory
+
+on:
+  schedule:
+    # Runs every day at 06:00 UTC (11:30 AM IST)
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Generate and publish today's 3D theory
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/publish-daily-theory.mjs
+      - name: Commit & push if updated
+        run: |
+          if [ -n "$(git status --porcelain src/data/)" ]; then
+            git config user.name "TheoryVerse Auto-Publisher"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add src/data/theories.json src/data/upcoming_queue.json
+            git commit -m "chore: auto-publish daily bilingual 3D theory ($(date -u +%Y-%m-%d))"
+            git push
+          else
+            echo "No new theory changes to commit."
+          fi

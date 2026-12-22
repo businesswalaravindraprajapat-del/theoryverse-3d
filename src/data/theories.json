@@ -1,0 +1,390 @@
+[
+  {
+    "slug": "quantum-entanglement-mirror",
+    "category": "quantum",
+    "modelType": "entanglement",
+    "modelConfig": { "primaryColor": "#22d3ee", "accentColor": "#a78bfa" },
+    "publishedAt": "2026-12-22",
+    "readMinutes": 5,
+    "featured": true,
+    "titleEn": "Quantum Entanglement: The Spooky Mirror of the Universe",
+    "titleHi": "क्वांटम उलझाव: ब्रह्मांड का जादुई दर्पण",
+    "subtitleEn": "Two particles born together stay linked across galaxies — measure one and its twin flips instantly.",
+    "subtitleHi": "एक साथ जन्मे दो कण पूरी आकाशगंगा के पार भी जुड़े रहते हैं — एक को देखें और दूसरा तुरंत उल्टा हो जाता है।",
+    "excerptEn": "Understand Einstein's famous 'spooky action at a distance' with an interactive pair of entangled 3D qubits connected by a live wave bridge.",
+    "excerptHi": "आइंस्टीन के मशहूर 'जादुई दूरस्थ प्रभाव' को इंटरैक्टिव 3D क्यूबिट जोड़ी और तरंग ब्रिज के ज़रिए आसान भाषा में समझें।",
+    "analogyEn": "Imagine two magic coins minted from the same spark of light. You put one in a box in Mumbai and send the other to Mars. Before anyone peeks, both coins are spinning in a blur of heads AND tails. The instant you open the box in Mumbai and see HEADS, the coin on Mars instantly becomes TAILS — zero phone call needed.",
+    "analogyHi": "कल्पना कीजिए एक ही रोशनी से बने दो जादुई सिक्के हैं। एक मुंबई में बंद डिब्बे में रखा है और दूसरा मंगल ग्रह पर। जब तक आप किसी को देखते नहीं, दोनों हवा में घूम रहे होते हैं। जैसे ही आप मुंबई में डिब्बा खोलते हैं और 'चित' (Heads) दिखता है, मंगल ग्रह वाला सिक्का उसी पल 'पट' (Tails) बन जाता है — बिना किसी सिग्नल या फोन कॉल के!",
+    "sections": [
+      {
+        "headingEn": "1. One Shared Quantum Story",
+        "headingHi": "1. एक साझा क्वांटम कहानी",
+        "bodyEn": "Normally, two objects have separate identities. In quantum entanglement, a single laser-crystal event creates Qubit A and Qubit B inside one shared mathematical wave function. Neither particle carries a fixed spin alone — only their relationship is fixed.",
+        "bodyHi": "आम दुनिया में दो चीज़ें एक-दूसरे से बिल्कुल अलग होती हैं। लेकिन क्वांटम उलझाव में एक क्रिस्टल से निकले दो कण (Qubit A और Qubit B) एक ही साझा तरंग (wave function) का हिस्सा बन जाते हैं। किसी एक का अकेला स्पिन तय नहीं होता — केवल उनका आपसी रिश्ता तय होता है।"
+      },
+      {
+        "headingEn": "2. Why Measuring A Instantly Collapses B",
+        "headingHi": "2. एक को मापते ही दूसरा क्यों बदल जाता है?",
+        "bodyEn": "In the 3D model above, click 'Measure Spin (Collapse!)'. The moment a detector interacts with Qubit A, its superposition breaks into UP (↑) or DOWN (↓). Because the pair shares one conserved total spin, Qubit B simultaneously resolves to the opposite arrow.",
+        "bodyHi": "ऊपर 3D मॉडल में 'स्पिन मापें' बटन दबाएँ। जैसे ही आप Qubit A को देखते हैं, उसकी अनिश्चित स्थिति टूटकर ऊपर (↑) या नीचे (↓) बन जाती है। चूँकि दोनों कणों का कुल स्पिन हमेशा संतुलित रहता है, Qubit B उसी पल ठीक विपरीत दिशा में लॉक हो जाता है।"
+      },
+      {
+        "headingEn": "3. Does It Break Light Speed?",
+        "headingHi": "3. क्या यह प्रकाश की गति को तोड़ता है?",
+        "bodyEn": "Surprisingly, no! Because the outcome of measuring A is genuinely random, you cannot force A to send a secret Morse code message to B. You only discover the cosmic correlation when both scientists compare notes later — keeping Einstein's speed limit safe while revolutionizing quantum encryption and teleportation.",
+        "bodyHi": "आश्चर्य की बात है — नहीं! क्योंकि A का नतीजा पूरी तरह यादृच्छिक (random) होता है, इसलिए आप इसके ज़रिए तेज़ संदेश नहीं भेज सकते। लेकिन यही जादुई गुण दुनिया के सबसे सुरक्षित क्वांटम इंटरनेट और क्वांटम एन्क्रिप्शन की नींव बन चुका है।"
+      }
+    ],
+    "steps": [
+      {
+        "titleEn": "Observe the Shared Wave Bridge",
+        "titleHi": "साझा तरंग ब्रिज को देखें",
+        "descEn": "Notice the glowing central crystal linking Qubit A and B inside one coherent wave.",
+        "descHi": "बीच के चमकते क्रिस्टल को देखें जो दोनों क्यूबिट को एक ही तरंग में जोड़ता है।",
+        "paramA": 0.4
+      },
+      {
+        "titleEn": "Stretch the Distance Across Space",
+        "titleHi": "दोनों कणों के बीच दूरी बढ़ाएँ",
+        "descEn": "Move A and B far apart — the entanglement link does not fade with distance.",
+        "descHi": "A और B को दूर करें — दूरी बढ़ने से क्वांटम जुड़ाव कमज़ोर नहीं होता।",
+        "paramA": 0.98
+      },
+      {
+        "titleEn": "Collapse the Pair Instantly",
+        "titleHi": "एक झटके में स्पिन मापें",
+        "descEn": "Trigger a measurement and watch the shockwave mirror both arrows oppositely.",
+        "descHi": "मापने पर दोनों तीर एक ही पल में एक-दूसरे के ठीक विपरीत लॉक हो जाते हैं।",
+        "action": "measure"
+      }
+    ],
+    "takeawaysEn": [
+      "Entangled particles share one combined quantum state, not separate private states.",
+      "Distance does not weaken entanglement correlation in an isolated vacuum.",
+      "Randomness prevents faster-than-light messaging, while enabling unhackable Quantum Key Distribution (QKD)."
+    ],
+    "takeawaysHi": [
+      "उलझे हुए कण अलग-अलग नहीं बल्कि एक ही साझा क्वांटम अवस्था का हिस्सा होते हैं।",
+      "निर्वात (vacuum) में दूरी बढ़ने पर भी उनका आपसी रिश्ता कमज़ोर नहीं होता।",
+      "इससे प्रकाश से तेज़ संदेश तो नहीं भेजा जा सकता, पर अभेद्य क्वांटम सुरक्षा ज़रूर मिलती है।"
+    ],
+    "quiz": {
+      "questionEn": "If Qubit A and B are maximally entangled and you measure A as Spin UP (↑), what will B be?",
+      "questionHi": "यदि Qubit A और B उलझे हुए हैं और मापने पर A का स्पिन UP (↑) आता है, तो B का क्या होगा?",
+      "optionsEn": ["Always Spin DOWN (↓)", "Always Spin UP (↑)", "It disappears forever", "Only flips after 10 seconds"],
+      "optionsHi": ["हमेशा Spin DOWN (↓)", "हमेशा Spin UP (↑)", "हमेशा के लिए गायब हो जाएगा", "10 सेकंड बाद बदलेगा"],
+      "correctIndex": 0,
+      "explainEn": "Because their combined spin is conserved, measuring A as UP immediately resolves B as the exact opposite: DOWN.",
+      "explainHi": "चूँकि दोनों का कुल स्पिन संरक्षित रहता है, इसलिए A के UP मिलते ही B ठीक उल्टा DOWN बन जाता है।"
+    }
+  },
+  {
+    "slug": "qubit-bloch-sphere-superposition",
+    "category": "quantum",
+    "modelType": "bloch",
+    "modelConfig": { "primaryColor": "#a78bfa", "accentColor": "#22d3ee" },
+    "publishedAt": "2026-12-22",
+    "readMinutes": 6,
+    "featured": true,
+    "titleEn": "Qubits & Bloch Sphere: Living Between 0 and 1",
+    "titleHi": "क्यूबिट और ब्लॉक स्फीयर: '0' और '1' के बीच की जादुई दुनिया",
+    "subtitleEn": "A classical bit is a light switch. A qubit is a 3D spinning globe holding millions of blended possibilities.",
+    "subtitleHi": "सामान्य बिट सिर्फ़ एक स्विच है। क्यूबिट एक 3D ग्लोब है जो एक ही समय में दोनों संभावनाओं को समेटे रहता है।",
+    "excerptEn": "Apply real quantum logic gates (H, X, Z) to a 3D Bloch Sphere and see superposition collapse right before your eyes.",
+    "excerptHi": "3D ब्लॉक स्फीयर पर असली क्वांटम गेट (H, X, Z) लगाकर सुपरपोज़िशन और मेज़रमेंट को लाइव होते देखें।",
+    "analogyEn": "A regular computer bit is like a coin resting flat on a table — strictly Heads (0) or Tails (1). A qubit in superposition is a coin spinning rapidly in mid-air: while spinning, it holds a blend of both outcomes and can even carry a hidden angle called 'phase'!",
+    "analogyHi": "सामान्य कंप्यूटर का बिट मेज़ पर रखे सिक्के जैसा है — या तो सिर्फ़ 0 या सिर्फ़ 1। जबकि सुपरपोज़िशन में क्यूबिट हवा में तेज़ी से घूमता हुआ सिक्का है: इसमें दोनों की मिली-जुली संभावना होती है और एक खास दिशा (phase) भी छिपी रहती है।",
+    "sections": [
+      {
+        "headingEn": "1. Reading the 3D Bloch Sphere",
+        "headingHi": "1. 3D ब्लॉक स्फीयर को कैसे पढ़ें?",
+        "bodyEn": "The North Pole represents pure |0⟩ and the South Pole represents pure |1⟩. Any arrow pointing on the equator — like |+⟩ or |-⟩ — represents an exact 50/50 superposition! Drag the θ (Theta) slider to tilt probability smoothly between 0 and 1.",
+        "bodyHi": "उत्तरी ध्रुव (North Pole) शुद्ध |0⟩ है और दक्षिणी ध्रुव शुद्ध |1⟩। जब तीर बीच की भूमध्य रेखा (equator) पर होता है, तो |0⟩ और |1⟩ मिलने की संभावना ठीक 50-50 होती है! θ स्लाइडर घुमाकर इस संभावना को बदलकर देखें।"
+      },
+      {
+        "headingEn": "2. Secret Weapon: Quantum Phase (φ)",
+        "headingHi": "2. असली जादू: क्वांटम फ़ेज़ (φ)",
+        "bodyEn": "Why don't quantum computers just behave like fuzzy dice? Because the horizontal angle φ (phase) lets quantum waves cancel out wrong answers and amplify right answers — a phenomenon called interference. Click the Z Gate to flip phase without moving up or down.",
+        "bodyHi": "क्वांटम कंप्यूटर केवल संभावनाओं का खेल नहीं है! इसका असली रहस्य है फ़ेज़ (φ) — यानी क्षैतिज कोण। इसके ज़रिए क्वांटम तरंगें गलत उत्तरों को आपस में काट देती हैं और सही उत्तर को मज़बूत कर देती हैं। इसे देखने के लिए Z गेट बटन दबाएँ।"
+      },
+      {
+        "headingEn": "3. Quantum Gates in Action",
+        "headingHi": "3. क्वांटम गेट कैसे काम करते हैं?",
+        "bodyEn": "Try pressing H Gate (Hadamard) to drop a pure state straight into superposition, X Flip to invert North and South like a quantum NOT gate, and finally Measure to watch reality snap back to a definite 0 or 1.",
+        "bodyHi": "H गेट दबाएँ ताकि क्यूबिट तुरंत 50-50 सुपरपोज़िशन में आ जाए, X फ़्लिप से ऊपर-नीचे पलटें, और आखिर में 'मापें' (Measure) दबाकर देखें कि क्यूबिट कैसे फिर से पक्का 0 या 1 चुन लेता है।"
+      }
+    ],
+    "steps": [
+      {
+        "titleEn": "Create Superposition (H Gate)",
+        "titleHi": "सुपरपोज़िशन बनाएँ (H Gate)",
+        "descEn": "Rotate the arrow onto the glowing equator for a balanced 50% |0⟩ / 50% |1⟩ blend.",
+        "descHi": "तीर को बीच की रेखा पर लाएँ जहाँ 0 और 1 दोनों की संभावना बराबर 50% है।",
+        "action": "gateH"
+      },
+      {
+        "titleEn": "Flip Quantum Phase (Z Gate)",
+        "titleHi": "क्वांटम फ़ेज़ पलटें (Z Gate)",
+        "descEn": "Notice the arrow sweeps 180° around the equator without changing up/down probability.",
+        "descHi": "तीर बिना ऊपर-नीचे हुए बीच के घेरे में 180° घूम जाता है।",
+        "action": "gateZ"
+      },
+      {
+        "titleEn": "Collapse with Measurement",
+        "titleHi": "मापकर नतीजा देखें",
+        "descEn": "Snap the spinning qubit back to a definite classical pole: |0⟩ or |1⟩.",
+        "descHi": "क्यूबिट को मापते ही वह किसी एक पक्के ध्रुव (|0⟩ या |1⟩) पर रुक जाता है।",
+        "action": "measure"
+      }
+    ],
+    "takeawaysEn": [
+      "The latitude angle θ controls probability of measuring |0⟩ vs |1⟩.",
+      "The longitude angle φ stores quantum phase — the secret behind quantum speedup.",
+      "A Hadamard (H) gate is the gateway that turns ordinary bits into quantum superpositions."
+    ],
+    "takeawaysHi": [
+      "ऊँचाई वाला कोण θ तय करता है कि |0⟩ मिलेगा या |1⟩।",
+      "क्षैतिज कोण φ क्वांटम फ़ेज़ को सँभालता है — यही क्वांटम कंप्यूटर की असली ताकत है।",
+      "Hadamard (H) गेट साधारण स्थिति को सुपरपोज़िशन में बदलता है।"
+    ],
+    "quiz": {
+      "questionEn": "When a qubit arrow lies strictly on the equator of the Bloch Sphere, what are its odds of measuring |0⟩?",
+      "questionHi": "जब क्यूबिट का तीर ब्लॉक स्फीयर की बीच की रेखा (equator) पर होता है, तो |0⟩ मिलने की संभावना कितनी होती है?",
+      "optionsEn": ["0%", "25%", "50%", "100%"],
+      "optionsHi": ["0%", "25%", "50%", "100%"],
+      "correctIndex": 2,
+      "explainEn": "Every point on the equator is equally distant from both poles |0⟩ and |1⟩, meaning exactly 50% probability for each.",
+      "explainHi": "बीच की रेखा दोनों ध्रुवों |0⟩ और |1⟩ से बराबर दूरी पर होती है, इसलिए दोनों की संभावना ठीक 50% होती है।"
+    }
+  },
+  {
+    "slug": "dna-double-helix-living-code",
+    "category": "biology",
+    "modelType": "dna",
+    "modelConfig": { "primaryColor": "#34d399", "accentColor": "#fb7185" },
+    "publishedAt": "2026-12-22",
+    "readMinutes": 5,
+    "featured": true,
+    "titleEn": "DNA Double Helix: The Living Source Code Inside You",
+    "titleHi": "डीएनए डबल हेलिक्स: आपके शरीर की जीवित कंप्यूटर कोडिंग",
+    "subtitleEn": "Two meters of microscopic software packed into every single cell of your body — twist, unzip, and explore it.",
+    "subtitleHi": "आपकी हर एक कोशिका में 2 मीटर लंबा जैविक सॉफ्टवेयर छुपा है — इसे घुमाएँ, अनज़िप करें और करीब से समझें।",
+    "excerptEn": "Unzip an interactive 3D DNA strand to discover how just four chemical letters — A, T, G, and C — write the entire blueprint of human life.",
+    "excerptHi": "इंटरैक्टिव 3D डीएनए को ज़िप की तरह खोलकर समझें कि सिर्फ़ 4 अक्षर — A, T, G और C — पूरा मानव जीवन कैसे लिखते हैं।",
+    "analogyEn": "Computer software runs on just two digits (0 and 1). Human biology runs on a 4-letter alphabet (A, T, G, C) twisted into a spiral staircase. Your hair color, height, and healing speed are simply recipes read from that spiral book!",
+    "analogyHi": "जैसे हर कंप्यूटर प्रोग्राम सिर्फ़ 0 और 1 से लिखा जाता है, वैसे ही हमारा शरीर सिर्फ़ 4 अक्षरों (A, T, G, C) की घुमावदार सीढ़ी से बना है। आपकी आँखों का रंग, लंबाई और रोगों से लड़ने की ताकत इसी कोड में लिखी है।",
+    "sections": [
+      {
+        "headingEn": "1. The Golden Pairing Rule",
+        "headingHi": "1. जोड़ी बनने का सुनहरा नियम",
+        "bodyEn": "Look at the colored rungs in the 3D helix. Adenine (A) always bonds with Thymine (T), and Guanine (G) always bonds with Cytosine (C). This strict mirror rule means if you keep just ONE side of the ladder, your cell can reconstruct the missing side with near-perfect accuracy.",
+        "bodyHi": "3D मॉडल में रंग-बिरंगी सीढ़ियों को देखें। A हमेशा T के साथ जुड़ता है, और G हमेशा C के साथ। इसी पक्के नियम की वजह से अगर एक तरफ़ का धागा भी बच जाए, तो कोशिका दूसरी तरफ़ का पूरा कोड अपने आप दोबारा बना सकती है।"
+      },
+      {
+        "headingEn": "2. How Your Cells Copy DNA (Drag 'Unzip'!)",
+        "headingHi": "2. कोशिकाएँ DNA की कॉपी कैसे बनाती हैं?",
+        "bodyEn": "Before a cell divides, an enzyme called helicase acts like a biological zipper puller. Drag the 'Unzip / Replicate' slider above to separate the two strands — exposing the chemical letters so enzymes can copy your entire 3-billion-letter genome.",
+        "bodyHi": "कोशिका के बँटने से पहले 'हेलिकेज़' नाम का एंज़ाइम इसे बिल्कुल जैकेट की ज़िप की तरह खोल देता है। ऊपर 'अनज़िप करें' स्लाइडर को खिसकाकर देखिए कि कैसे दोनों धागे अलग होते हैं ताकि 3 अरब अक्षरों की नई कॉपी बन सके।"
+      },
+      {
+        "headingEn": "3. One Typo Can Change Everything",
+        "headingHi": "3. एक अक्षर की गलती और म्यूटेशन",
+        "bodyEn": "Click 'Highlight Mutation' to pulse a single altered base pair in bright coral. Most mutations are harmless spelling quirks, some spark evolution and diversity, and a few cause inherited diseases that modern CRISPR gene editing is learning to repair.",
+        "bodyHi": "'म्यूटेशन दिखाएं' बटन दबाकर देखें कि सिर्फ़ एक अक्षर बदलने पर वह हिस्सा कैसे अलग चमकता है। ज़्यादातर बदलाव हानिरहित होते हैं, कुछ विकास (evolution) को जन्म देते हैं और कुछ बीमारियों का कारण बनते हैं जिन्हें आज CRISPR तकनीक से सुधारा जा रहा है।"
+      }
+    ],
+    "steps": [
+      {
+        "titleEn": "Inspect the Spiral Backbone",
+        "titleHi": "घुमावदार हेलिक्स को देखें",
+        "descEn": "Rotate the DNA tightly wound to protect delicate genetic letters inside.",
+        "descHi": "मज़बूत रीढ़ की तरह लिपटे दो धागों को देखें जो अंदर के कोड की सुरक्षा करते हैं।",
+        "paramA": 0.0
+      },
+      {
+        "titleEn": "Unzip Like a Living Zipper",
+        "titleHi": "ज़िप की तरह खोलकर देखें",
+        "descEn": "Separate the two strands to simulate how helicase opens DNA for copying.",
+        "descHi": "दोनों किनारों को अलग होते देखें जैसे कॉपी बनाते वक्त असली DNA खुलता है।",
+        "paramA": 0.85
+      },
+      {
+        "titleEn": "Spot a Genetic Mutation",
+        "titleHi": "एकल म्यूटेशन को पहचानें",
+        "descEn": "Highlight a single base-pair typo glowing inside the helix.",
+        "descHi": "चमकती हुई लाल सीढ़ी के रूप में एक अक्षर के बदलाव को देखें।",
+        "action": "mutate"
+      }
+    ],
+    "takeawaysEn": [
+      "A always pairs with T; G always pairs with C — making DNA self-repairable.",
+      "Humans share roughly 99.9% of their DNA sequence with each other.",
+      "Unzipping lets cells copy instructions safely every time you heal or grow."
+    ],
+    "takeawaysHi": [
+      "A हमेशा T से और G हमेशा C से जुड़ता है, जिससे DNA खुद की मरम्मत कर पाता है।",
+      "सभी मनुष्यों का लगभग 99.9% DNA एक-दूसरे से बिल्कुल मेल खाता है।",
+      "अनज़िप प्रक्रिया से शरीर हर दिन करोड़ों नई कोशिकाएँ सही-सही बना पाता है।"
+    ],
+    "quiz": {
+      "questionEn": "If one strand of DNA reads A–T–G–C, what must the matching partner strand read?",
+      "questionHi": "यदि DNA के एक धागे पर A–T–G–C लिखा है, तो सामने वाले धागे पर क्या होगा?",
+      "optionsEn": ["T–A–C–G", "A–T–G–C", "G–C–T–A", "C–G–A–T"],
+      "optionsHi": ["T–A–C–G", "A–T–G–C", "G–C–T–A", "C–G–A–T"],
+      "correctIndex": 0,
+      "explainEn": "Because A pairs with T and G pairs with C, the complementary strand is T–A–C–G.",
+      "explainHi": "A के साथ T और G के साथ C जुड़ता है, इसलिए सही जोड़ी T–A–C–G होगी।"
+    }
+  },
+  {
+    "slug": "human-neuron-synaptic-thought",
+    "category": "biology",
+    "modelType": "neuron",
+    "modelConfig": { "primaryColor": "#34d399", "accentColor": "#fbbf24" },
+    "publishedAt": "2026-12-22",
+    "readMinutes": 5,
+    "featured": false,
+    "titleEn": "Neurons & Synapses: How a Single Thought Sparks to Life",
+    "titleHi": "न्यूरॉन और साइनैप्स: आपके दिमाग में एक 'विचार' कैसे जन्म लेता है?",
+    "subtitleEn": "86 billion tiny lightning wires fire chemicals across microscopic gaps every time you smile, read, or remember.",
+    "subtitleHi": "जब आप मुस्कुराते हैं, पढ़ते हैं या कुछ याद करते हैं, तब 86 अरब न्यूरॉन बिजली और केमिकल से बात करते हैं।",
+    "excerptEn": "Fire an electric action potential down a 3D myelinated neuron and watch golden neurotransmitters leap across the synaptic gap.",
+    "excerptHi": "3D न्यूरॉन में इलेक्ट्रिक सिग्नल फ़ायर करें और देखें कि कैसे सुनहरे केमिकल साइनैप्स के पार कूदकर संदेश पहुँचाते हैं।",
+    "analogyEn": "Think of a neuron like a super-fast relay team: the dendrites are open ears catching whispers, the cell body decides 'Send it!', the insulated axon is an express bullet train, and the synapse is the final hand-off of golden chemical letters to the next teammate.",
+    "analogyHi": "न्यूरॉन को एक सुपरफ़ास्ट रिले टीम समझिए: डेंड्राइट कानों की तरह संदेश सुनते हैं, सोमा (सेल बॉडी) फैसला करता है, ऐक्सॉन एक बुलेट ट्रेन की तरह बिजली दौड़ाता है, और साइनैप्स पर सुनहरे केमिकल कूदकर अगले न्यूरॉन को खबर दे देते हैं।",
+    "sections": [
+      {
+        "headingEn": "1. Catching the Whisper: Dendrites & Soma",
+        "headingHi": "1. संदेश पकड़ना: डेंड्राइट और सोमा",
+        "bodyEn": "Your thoughts begin at the branching green roots on the left (dendrites). They sum thousands of tiny incoming electrical signals. If the combined charge crosses a threshold, the central soma triggers an unstoppable all-or-nothing electrical spike.",
+        "bodyHi": "विचार की शुरुआत बाईं तरफ़ फैली हरी शाखाओं (डेंड्राइट) से होती है। जब बहुत सारे छोटे संकेत मिलकर एक सीमा पार कर जाते हैं, तो बीच का सोमा एक ज़ोरदार इलेक्ट्रिकल सिग्नल आगे भेजता है।"
+      },
+      {
+        "headingEn": "2. Why Myelin Makes You Think Fast",
+        "headingHi": "2. माइलिन की वजह से दिमाग इतनी तेज़ क्यों सोचता है?",
+        "bodyEn": "Notice the glowing blue bead sleeves wrapped along the axon wire. That fatty insulation — myelin — lets the signal leap from gap to gap up to 120 meters per second! Learning a new skill (like piano or coding) literally wraps thicker myelin around those circuits.",
+        "bodyHi": "ऐक्सॉन तार पर लिपटी चमकती नीली परतों को देखें। इसे 'माइलिन' कहते हैं। इसकी वजह से विचार की रफ़्तार 120 मीटर प्रति सेकंड तक पहुँच जाती है! जब आप किसी चीज़ का बार-बार अभ्यास करते हैं, तो यह परत और मज़बूत हो जाती है।"
+      },
+      {
+        "headingEn": "3. The Chemical Leap Across the Synapse",
+        "headingHi": "3. साइनैप्स की खाई के पार केमिकल छलांग",
+        "bodyEn": "Neurons almost never physically touch. At the far right end, click 'Fire Thought Spark' to watch electric lightning convert into floating golden neurotransmitter packets (like dopamine or serotonin) crossing the tiny gap to wake up the next neuron.",
+        "bodyHi": "दो न्यूरॉन कभी सीधे आपस में चिपकते नहीं। दाईं ओर 'सिग्नल फ़ायर करें' बटन दबाकर देखें कि कैसे बिजली आखिर में सुनहरे केमिकल (न्यूरोट्रांसमीटर) के रूप में बदलकर खाली जगह पार करती है और अगले न्यूरॉन को जगाती है।"
+      }
+    ],
+    "steps": [
+      {
+        "titleEn": "Send an Electric Impulse",
+        "titleHi": "इलेक्ट्रिकल स्पार्क भेजें",
+        "descEn": "Launch an action potential racing smoothly along the blue myelin sheaths.",
+        "descHi": "ऐक्सॉन और माइलिन पर तेज़ी से दौड़ते चमकते सिग्नल को देखें।",
+        "action": "fire"
+      },
+      {
+        "titleEn": "Boost Signal Frequency",
+        "titleHi": "सिग्नल की रफ़्तार बढ़ाएँ",
+        "descEn": "Observe rapid-fire bursts mimicking intense focus or excitement.",
+        "descHi": "गहरे फोकस की तरह लगातार तेज़ सिग्नल चलते देखें।",
+        "action": "fire"
+      }
+    ],
+    "takeawaysEn": [
+      "The brain uses electricity inside neurons and chemicals (neurotransmitters) between them.",
+      "Myelin sheaths act like fiber-optic insulation to boost signal speed dramatically.",
+      "Repetition strengthens synaptic connections — that's the biological secret behind practice."
+    ],
+    "takeawaysHi": [
+      "न्यूरॉन के अंदर बिजली दौड़ती है, पर दो न्यूरॉन के बीच संदेश केमिकल से जाता है।",
+      "माइलिन परत तार के इंसुलेशन की तरह दिमाग की स्पीड कई गुना बढ़ा देती है।",
+      "बार-बार अभ्यास से साइनैप्स कनेक्शन मज़बूत होते हैं — यही सीखने का असली विज्ञान है।"
+    ],
+    "quiz": {
+      "questionEn": "What is the role of the fatty myelin sheath around a neuron's axon?",
+      "questionHi": "न्यूरॉन के ऐक्सॉन पर लिपटी माइलिन परत का मुख्य काम क्या है?",
+      "optionsEn": ["To dramatically speed up electrical signals", "To store blood oxygen", "To dissolve the nucleus", "To stop all thoughts"],
+      "optionsHi": ["इलेक्ट्रिकल सिग्नल की गति कई गुना बढ़ाना", "ऑक्सीजन जमा करना", "न्यूक्लियस को घोलना", "सारे विचारों को रोकना"],
+      "correctIndex": 0,
+      "explainEn": "Myelin insulates the axon so the action potential can jump rapidly from node to node instead of leaking energy.",
+      "explainHi": "माइलिन ऐक्सॉन को इंसुलेट करती है जिससे सिग्नल बिना ऊर्जा खोए बहुत तेज़ी से आगे कूदता है।"
+    }
+  },
+  {
+    "slug": "ai-transformer-self-attention",
+    "category": "ai",
+    "modelType": "neural",
+    "modelConfig": { "primaryColor": "#fbbf24", "accentColor": "#818cf8" },
+    "publishedAt": "2026-12-22",
+    "readMinutes": 6,
+    "featured": true,
+    "titleEn": "AI Transformers & Self-Attention: How ChatGPT & Gemini Think",
+    "titleHi": "AI ट्रांसफ़ॉर्मर और अटेंशन: आधुनिक AI वाक्य का अर्थ कैसे समझते हैं?",
+    "subtitleEn": "Every word shines a golden spotlight on the exact other words that give it context and meaning.",
+    "subtitleHi": "हर शब्द दूसरे ज़रूरी शब्दों पर सुनहरी रोशनी डालता है ताकि AI वाक्य का असली संदर्भ पकड़ सके।",
+    "excerptEn": "Step inside a 3D neural network, fire a forward pass, and visualize how Self-Attention turns raw words into intelligent predictions.",
+    "excerptHi": "3D न्यूरल नेटवर्क के अंदर उतरें, फ़ॉरवर्ड पास चलाएँ और देखें कि 'सेल्फ़-अटेंशन' शब्दों को समझदार जवाब में कैसे बदलता है।",
+    "analogyEn": "Read the sentence: 'The trophy didn't fit in the suitcase because IT was too big.' Your brain instantly knows 'IT' means the trophy — not the suitcase! Self-Attention lets AI do that exact spotlight trick mathematically across thousands of words simultaneously.",
+    "analogyHi": "यह वाक्य पढ़ें: 'किताब बैग में नहीं आई क्योंकि वह बहुत बड़ी थी।' आपका दिमाग तुरंत समझ जाता है कि 'वह' = किताब। सेल्फ़-अटेंशन AI को ठीक यही जादू गणित के ज़रिए एक साथ हज़ारों शब्दों पर करने की शक्ति देता है।",
+    "sections": [
+      {
+        "headingEn": "1. Words Become Geometry (Embeddings)",
+        "headingHi": "1. शब्द बनते हैं नंबर और दिशा",
+        "bodyEn": "Look at the cyan nodes on the left layer. Before an AI understands language, every word (token) is converted into a long list of numbers called an embedding — placing words with similar meanings close together inside a mathematical 3D universe.",
+        "bodyHi": "बाईं तरफ़ के नीले नोड्स को देखें। AI सीधे अक्षर नहीं पढ़ता — वह हर शब्द को नंबरों की सूची (embedding) में बदल देता है ताकि एक जैसे अर्थ वाले शब्द गणित की दुनिया में पास-पास बैठ सकें।"
+      },
+      {
+        "headingEn": "2. Golden Spotlights: Multi-Head Attention",
+        "headingHi": "2. सुनहरी रोशनी: मल्टी-हेड अटेंशन",
+        "bodyEn": "Click 'Run Forward Pass' to highlight one input token at a time. Notice the bright golden arcs connecting it strongly to key hidden nodes while fading irrelevant ones. Modern LLMs run dozens of these attention spotlights in parallel — one tracks grammar, another tracks tone, another tracks facts.",
+        "bodyHi": "'फ़ॉरवर्ड पास चलाएं' बटन दबाकर देखें। चुने हुए शब्द से निकलने वाली सुनहरी रेखाएँ सबसे ज़रूरी नोड्स को रोशन कर देती हैं और बाकी को धुँधला। बड़े AI मॉडल ऐसे दर्जनों अटेंशन स्पॉटलाइट एक साथ चलाते हैं!"
+      },
+      {
+        "headingEn": "3. Predicting the Next Brilliant Token",
+        "headingHi": "3. अगला सबसे सटीक शब्द चुनना",
+        "bodyEn": "At the final green layer, the network computes probabilities for every possible next word. Adjust the 'Attention Focus' slider to see how sharper focus locks onto high-confidence links — just like lowering Temperature makes AI answers more precise and factual.",
+        "bodyHi": "आखिरी हरी परत पर AI तय करता है कि अगला सबसे सही शब्द कौन सा होगा। 'अटेंशन फ़ोकस' स्लाइडर बदलकर देखें कि ज़्यादा फ़ोकस कैसे महत्वपूर्ण रास्तों को तेज़ करता है — ठीक वैसे ही जैसे Temperature कम करने पर AI सटीक जवाब देता है।"
+      }
+    ],
+    "steps": [
+      {
+        "titleEn": "Trigger a Token Forward Pass",
+        "titleHi": "टोकन का फ़ॉरवर्ड पास चलाएँ",
+        "descEn": "Watch one word illuminate its strongest golden attention connections across layers.",
+        "descHi": "एक शब्द की सुनहरी अटेंशन किरणें पूरी लेयर में चमकते हुए देखें।",
+        "action": "forward"
+      },
+      {
+        "titleEn": "Sharpen Attention Focus",
+        "titleHi": "अटेंशन फ़ोकस तेज़ करें",
+        "descEn": "Raise focus to spotlight critical semantic relationships cleanly.",
+        "descHi": "स्लाइडर बढ़ाकर सबसे महत्वपूर्ण रिश्तों को साफ़ देखें।",
+        "paramA": 0.95
+      },
+      {
+        "titleEn": "Shift Attention to Another Word",
+        "titleHi": "दूसरे शब्द पर ध्यान बदलें",
+        "descEn": "Fire again to see how context dynamically rewires which nodes glow brightest.",
+        "descHi": "दोबारा दबाएँ और देखें कि संदर्भ बदलते ही रोशन होने वाले रास्ते कैसे बदलते हैं।",
+        "action": "forward"
+      }
+    ],
+    "takeawaysEn": [
+      "Transformers replaced slow word-by-word reading with parallel Self-Attention.",
+      "Every word dynamically attends to context clues elsewhere in the prompt.",
+      "Higher confidence / lower temperature produces deterministic, crisp outputs."
+    ],
+    "takeawaysHi": [
+      "ट्रांसफ़ॉर्मर ने धीमे पढ़ने की जगह एक साथ सभी शब्दों को समझने वाला अटेंशन दिया।",
+      "हर शब्द अपने आसपास के शब्दों से जुड़कर सही मतलब तय करता है।",
+      "सही अटेंशन और कम तापमान (temperature) से अधिक सटीक उत्तर मिलते हैं।"
+    ],
+    "quiz": {
+      "questionEn": "What core breakthrough allows Transformers to understand pronouns like 'it' across long paragraphs?",
+      "questionHi": "ट्रांसफ़ॉर्मर AI को लंबे वाक्यों में 'वह/यह' का असली मतलब समझने की ताकत कौन सी तकनीक देती है?",
+      "optionsEn": ["Self-Attention", "Floppy Disk Compression", "Fixed If-Else Rules", "Random Pixel Shuffling"],
+      "optionsHi": ["सेल्फ़-अटेंशन (Self-Attention)", "फ़्लॉपी डिस्क", "फ़िक्स If-Else नियम", "रैंडम पिक्सल"],
+      "correctIndex": 0,
+      "explainEn": "Self-Attention lets every token compute relevance scores against every other token in the sequence simultaneously.",
+      "explainHi": "सेल्फ़-अटेंशन हर शब्द को वाक्य के बाकी सभी शब्दों से सीधे जुड़कर संदर्भ समझने देता है।"
+    }
+  }
+]
