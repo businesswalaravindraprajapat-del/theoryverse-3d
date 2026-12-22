@@ -1,59 +1,12 @@
 [
   {
-    "slug": "quantum-tunneling-ghost-walls",
-    "category": "quantum",
-    "modelType": "atom",
-    "modelConfig": { "primaryColor": "#22d3ee", "accentColor": "#a78bfa" },
-    "readMinutes": 5,
-    "titleEn": "Quantum Tunneling: How Particles Walk Through Solid Walls",
-    "titleHi": "क्वांटम टनलिंग: कण ठोस दीवार के आर-पार कैसे निकल जाते हैं?",
-    "subtitleEn": "The Sun itself only shines because protons quietly cheat energy barriers using wave physics.",
-    "subtitleHi": "सूरज भी सिर्फ़ इसलिए चमकता है क्योंकि कण क्वांटम तरंग बनकर ऊर्जा की दीवार के पार चले जाते हैं।",
-    "excerptEn": "Discover how quantum probability waves leak past impossible barriers to power stars and modern flash memory.",
-    "excerptHi": "जानिए कैसे क्वांटम तरंगें असंभव दीवारों को पार कर सूरज और आपके फोन की मेमोरी को चलाती हैं।",
-    "analogyEn": "Throw a tennis ball gently at a brick wall and it bounces back 100% of the time. Now imagine the ball turns into a fuzzy ripple of water mist — a tiny piece of that mist seeps straight through the wall and reforms on the other side!",
-    "analogyHi": "दीवार पर टेनिस की गेंद मारें तो वह हर बार वापस लौट आएगी। पर सोचिए अगर गेंद एक धुँधली तरंग बन जाए, तो उसका छोटा हिस्सा दीवार के पार रिसकर दूसरी तरफ़ प्रकट हो सकता है — यही क्वांटम टनलिंग है।",
-    "sections": [
-      {
-        "headingEn": "1. Particles Are Fuzzy Probability Waves",
-        "headingHi": "1. कण एक बिंदु नहीं, बल्कि तरंग हैं",
-        "bodyEn": "Because an electron obeys wave equations, its edge does not stop sharply at a barrier. Its wave tail decays smoothly inside the wall — and if the wall is thin enough, a nonzero chance remains on the far side.",
-        "bodyHi": "इलेक्ट्रॉन की कोई पक्की दीवार नहीं होती। उसकी संभावना तरंग बाधा के अंदर धीरे-धीरे कम होती है, और अगर बाधा पतली हो तो वह दूसरी तरफ़ सुरक्षित निकल जाता है।"
-      },
-      {
-        "headingEn": "2. Why the Sun Shines on Earth",
-        "headingHi": "2. सूरज की रोशनी का सबसे बड़ा राज़",
-        "bodyEn": "Even the blazing core of our Sun isn't quite hot enough classically to fuse protons! Quantum tunneling lets protons sneak through electrical repulsion and ignite nuclear fusion — bathing our planet in warmth.",
-        "bodyHi": "सूरज का केंद्र भी सामान्य नियमों से इतना गर्म नहीं है कि प्रोटॉन आपस में जुड़ सकें। क्वांटम टनलिंग की बदौलत ही वे दीवार पार कर जुड़ते हैं और हमें धूप व जीवन मिलता है।"
-      }
-    ],
-    "steps": [
-      { "titleEn": "Raise Energy Shell", "titleHi": "ऊर्जा स्तर बढ़ाएँ", "descEn": "Watch outer probability orbits expand.", "descHi": "बाहरी ऑर्बिटल को फैलते देखें।", "paramA": 0.9 },
-      { "titleEn": "Emit Tunneling Photon", "titleHi": "फ़ोटॉन छोड़ें", "descEn": "Release a quantum energy ripple outward.", "descHi": "बाहर निकलती ऊर्जा तरंग देखें।", "action": "photon" }
-    ],
-    "takeawaysEn": [
-      "Quantum tunneling allows particles to cross barriers higher than their classical energy.",
-      "It powers solar fusion inside stars and electron jumps in SSD/flash memory chips."
-    ],
-    "takeawaysHi": [
-      "क्वांटम टनलिंग कणों को बड़ी ऊर्जा दीवारें पार करने देती है।",
-      "यही प्रक्रिया सूरज की ऊर्जा और आधुनिक SSD चिप्स में काम करती है।"
-    ],
-    "quiz": {
-      "questionEn": "Which everyday cosmic marvel depends directly on Quantum Tunneling?",
-      "questionHi": "इनमें से कौन सा चमत्कार सीधे क्वांटम टनलिंग पर निर्भर है?",
-      "optionsEn": ["Fusion inside the Sun", "Ocean tides only", "Wind gusts", "Paper airplanes"],
-      "optionsHi": ["सूरज के अंदर फ़्यूज़न", "सिर्फ़ हवा चलना", "कागज़ का जहाज़", "बादलों का आकार"],
-      "correctIndex": 0,
-      "explainEn": "Protons inside the Sun tunnel through electrostatic repulsion to fuse and shine.",
-      "explainHi": "सूरज के भीतर प्रोटॉन क्वांटम टनलिंग से ही जुड़कर ऊर्जा पैदा करते हैं।"
-    }
-  },
-  {
     "slug": "crispr-genetic-scissors",
     "category": "biology",
     "modelType": "dna",
-    "modelConfig": { "primaryColor": "#10b981", "accentColor": "#f43f5e" },
+    "modelConfig": {
+      "primaryColor": "#10b981",
+      "accentColor": "#f43f5e"
+    },
     "readMinutes": 5,
     "titleEn": "CRISPR-Cas9: Molecular Find-and-Replace for DNA",
     "titleHi": "CRISPR-Cas9: डीएनए में शब्द बदलने वाली सूक्ष्म कैंची",
@@ -78,8 +31,20 @@
       }
     ],
     "steps": [
-      { "titleEn": "Unzip Target Region", "titleHi": "लक्ष्य स्थान खोलें", "descEn": "Open the double helix for RNA inspection.", "descHi": "जाँच के लिए दोनों धागों को अलग करें।", "paramA": 0.78 },
-      { "titleEn": "Mark Faulty Base Pair", "titleHi": "गलत कोड को चिह्नित करें", "descEn": "Spot the glowing mutation Cas9 targets.", "descHi": "चमकते म्यूटेशन बिंदु को देखें।", "action": "mutate" }
+      {
+        "titleEn": "Unzip Target Region",
+        "titleHi": "लक्ष्य स्थान खोलें",
+        "descEn": "Open the double helix for RNA inspection.",
+        "descHi": "जाँच के लिए दोनों धागों को अलग करें।",
+        "paramA": 0.78
+      },
+      {
+        "titleEn": "Mark Faulty Base Pair",
+        "titleHi": "गलत कोड को चिह्नित करें",
+        "descEn": "Spot the glowing mutation Cas9 targets.",
+        "descHi": "चमकते म्यूटेशन बिंदु को देखें।",
+        "action": "mutate"
+      }
     ],
     "takeawaysEn": [
       "Guide RNA acts as the GPS search string; Cas9 acts as the molecular scissors.",
@@ -92,8 +57,18 @@
     "quiz": {
       "questionEn": "Which molecule acts like the GPS guiding Cas9 to the exact spot in DNA?",
       "questionHi": "Cas9 को DNA की ठीक सही जगह पहुँचाने वाले GPS का काम कौन करता है?",
-      "optionsEn": ["Guide RNA", "Insulin", "Red blood cell", "Vitamin D"],
-      "optionsHi": ["गाइड RNA", "इंसुलिन", "विटामिन D", "लाल रक्त कण"],
+      "optionsEn": [
+        "Guide RNA",
+        "Insulin",
+        "Red blood cell",
+        "Vitamin D"
+      ],
+      "optionsHi": [
+        "गाइड RNA",
+        "इंसुलिन",
+        "विटामिन D",
+        "लाल रक्त कण"
+      ],
       "correctIndex": 0,
       "explainEn": "Guide RNA carries the complementary sequence that matches the exact DNA target.",
       "explainHi": "गाइड RNA का कोड लक्ष्य DNA के अक्षरों से मेल खाकर सही जगह बताता है।"
@@ -103,7 +78,10 @@
     "slug": "ai-diffusion-art-from-noise",
     "category": "ai",
     "modelType": "neural",
-    "modelConfig": { "primaryColor": "#f472b6", "accentColor": "#38bdf8" },
+    "modelConfig": {
+      "primaryColor": "#f472b6",
+      "accentColor": "#38bdf8"
+    },
     "readMinutes": 5,
     "titleEn": "Diffusion Models: How AI Sculpts Art Out of Pure Static Noise",
     "titleHi": "डिफ्यूज़न मॉडल: AI टीवी के धुँधले शोर से शानदार तस्वीरें कैसे बनाता है?",
@@ -128,8 +106,20 @@
       }
     ],
     "steps": [
-      { "titleEn": "Run Denoising Pass", "titleHi": "डीनॉइज़िंग पास चलाएँ", "descEn": "Watch text signals illuminate key sculptural pathways.", "descHi": "टेक्स्ट से निर्देशित चमकते रास्ते देखें।", "action": "forward" },
-      { "titleEn": "Tighten Prompt Guidance", "titleHi": "प्रॉम्प्ट गाइडेंस बढ़ाएँ", "descEn": "Higher focus locks visual coherence tightly.", "descHi": "अधिक फ़ोकस से तस्वीर ज़्यादा सटीक बनती है।", "paramA": 0.92 }
+      {
+        "titleEn": "Run Denoising Pass",
+        "titleHi": "डीनॉइज़िंग पास चलाएँ",
+        "descEn": "Watch text signals illuminate key sculptural pathways.",
+        "descHi": "टेक्स्ट से निर्देशित चमकते रास्ते देखें।",
+        "action": "forward"
+      },
+      {
+        "titleEn": "Tighten Prompt Guidance",
+        "titleHi": "प्रॉम्प्ट गाइडेंस बढ़ाएँ",
+        "descEn": "Higher focus locks visual coherence tightly.",
+        "descHi": "अधिक फ़ोकस से तस्वीर ज़्यादा सटीक बनती है।",
+        "paramA": 0.92
+      }
     ],
     "takeawaysEn": [
       "Diffusion models train forward (photo → noise) and generate backward (noise → photo).",
@@ -142,8 +132,18 @@
     "quiz": {
       "questionEn": "What is the starting canvas of an AI diffusion image generator?",
       "questionHi": "AI डिफ्यूज़न मॉडल नई तस्वीर बनाने की शुरुआत किस चीज़ से करता है?",
-      "optionsEn": ["Random static noise", "A finished screenshot", "Only black lines", "A blank spreadsheet"],
-      "optionsHi": ["रैंडम स्टैटिक शोर (Noise)", "पूरी बनी स्क्रीनशॉट", "सिर्फ़ काली रेखाएँ", "खाली स्प्रेडशीट"],
+      "optionsEn": [
+        "Random static noise",
+        "A finished screenshot",
+        "Only black lines",
+        "A blank spreadsheet"
+      ],
+      "optionsHi": [
+        "रैंडम स्टैटिक शोर (Noise)",
+        "पूरी बनी स्क्रीनशॉट",
+        "सिर्फ़ काली रेखाएँ",
+        "खाली स्प्रेडशीट"
+      ],
       "correctIndex": 0,
       "explainEn": "It begins with pure Gaussian noise and iteratively removes noise guided by your prompt.",
       "explainHi": "यह शुद्ध रैंडम शोर से शुरू कर धीरे-धीरे उसे साफ़ तस्वीर में बदलता है।"
@@ -153,7 +153,10 @@
     "slug": "neuroplasticity-rewiring-brain",
     "category": "biology",
     "modelType": "neuron",
-    "modelConfig": { "primaryColor": "#06b6d4", "accentColor": "#f59e0b" },
+    "modelConfig": {
+      "primaryColor": "#06b6d4",
+      "accentColor": "#f59e0b"
+    },
     "readMinutes": 5,
     "titleEn": "Neuroplasticity: How Habits Physically Reshape Your Brain",
     "titleHi": "न्यूरोप्लास्टिसिटी: आपकी आदतें दिमाग की बनावट कैसे बदलती हैं?",
@@ -178,7 +181,13 @@
       }
     ],
     "steps": [
-      { "titleEn": "Practice a Neural Spark", "titleHi": "अभ्यास स्पार्क फ़ायर करें", "descEn": "Repetition thickens synaptic efficiency.", "descHi": "दोहराव से साइनैप्स सिग्नल मज़बूत होता है।", "action": "fire" }
+      {
+        "titleEn": "Practice a Neural Spark",
+        "titleHi": "अभ्यास स्पार्क फ़ायर करें",
+        "descEn": "Repetition thickens synaptic efficiency.",
+        "descHi": "दोहराव से साइनैप्स सिग्नल मज़बूत होता है।",
+        "action": "fire"
+      }
     ],
     "takeawaysEn": [
       "Your brain stays adaptable throughout life — not just during childhood.",
@@ -191,8 +200,18 @@
     "quiz": {
       "questionEn": "When does the brain primarily consolidate and prune neural pathways after learning?",
       "questionHi": "सीखने के बाद दिमाग नए रास्तों को सबसे ज़्यादा कब पक्का करता है?",
-      "optionsEn": ["During deep sleep", "While scrolling rapidly", "When skipping meals", "Never"],
-      "optionsHi": ["गहरी नींद के दौरान", "तेज़ स्क्रॉल करते समय", "भूखे रहने पर", "कभी नहीं"],
+      "optionsEn": [
+        "During deep sleep",
+        "While scrolling rapidly",
+        "When skipping meals",
+        "Never"
+      ],
+      "optionsHi": [
+        "गहरी नींद के दौरान",
+        "तेज़ स्क्रॉल करते समय",
+        "भूखे रहने पर",
+        "कभी नहीं"
+      ],
       "correctIndex": 0,
       "explainEn": "Sleep replays freshly fired circuits to strengthen important memories and prune clutter.",
       "explainHi": "नींद के समय दिमाग नए सिग्नल दोहराकर महत्वपूर्ण यादों को मज़बूत करता है।"
@@ -202,7 +221,10 @@
     "slug": "quantum-error-correction-logical-qubits",
     "category": "quantum",
     "modelType": "entanglement",
-    "modelConfig": { "primaryColor": "#818cf8", "accentColor": "#34d399" },
+    "modelConfig": {
+      "primaryColor": "#818cf8",
+      "accentColor": "#34d399"
+    },
     "readMinutes": 6,
     "titleEn": "Quantum Error Correction: Protecting Fragile Qubits",
     "titleHi": "क्वांटम एरर करेक्शन: नाज़ुक क्यूबिट को शोर से कैसे बचाते हैं?",
@@ -221,7 +243,13 @@
       }
     ],
     "steps": [
-      { "titleEn": "Check Entangled Parity", "titleHi": "उलझे जोड़े की जाँच करें", "descEn": "Compare correlation without collapsing hidden data.", "descHi": "बिना मुख्य डेटा खोए आपसी तालमेल जाँचें।", "action": "measure" }
+      {
+        "titleEn": "Check Entangled Parity",
+        "titleHi": "उलझे जोड़े की जाँच करें",
+        "descEn": "Compare correlation without collapsing hidden data.",
+        "descHi": "बिना मुख्य डेटा खोए आपसी तालमेल जाँचें।",
+        "action": "measure"
+      }
     ],
     "takeawaysEn": [
       "Logical qubits bundle many noisy physical qubits to achieve ultra-low error rates.",
@@ -234,8 +262,18 @@
     "quiz": {
       "questionEn": "Why can't classical backup copying fix quantum errors?",
       "questionHi": "सामान्य बैकअप कॉपी क्वांटम गलतियों को क्यों नहीं सुधार सकती?",
-      "optionsEn": ["The No-Cloning Theorem forbids copying unknown qubits", "Qubits are too heavy", "Hard drives melt instantly", "Electricity stops"],
-      "optionsHi": ["नो-क्लोनिंग नियम क्यूबिट कॉपी करने से रोकता है", "क्यूबिट बहुत भारी होते हैं", "हार्ड ड्राइव पिघल जाती है", "बिजली रुक जाती है"],
+      "optionsEn": [
+        "The No-Cloning Theorem forbids copying unknown qubits",
+        "Qubits are too heavy",
+        "Hard drives melt instantly",
+        "Electricity stops"
+      ],
+      "optionsHi": [
+        "नो-क्लोनिंग नियम क्यूबिट कॉपी करने से रोकता है",
+        "क्यूबिट बहुत भारी होते हैं",
+        "हार्ड ड्राइव पिघल जाती है",
+        "बिजली रुक जाती है"
+      ],
       "correctIndex": 0,
       "explainEn": "Quantum mechanics strictly prohibits cloning arbitrary unknown quantum states.",
       "explainHi": "क्वांटम फ़िज़िक्स में किसी भी अज्ञात क्वांटम अवस्था की हूबहू कॉपी बनाना असंभव है।"
@@ -245,7 +283,10 @@
     "slug": "ai-rag-long-term-memory",
     "category": "ai",
     "modelType": "bloch",
-    "modelConfig": { "primaryColor": "#fbbf24", "accentColor": "#22d3ee" },
+    "modelConfig": {
+      "primaryColor": "#fbbf24",
+      "accentColor": "#22d3ee"
+    },
     "readMinutes": 5,
     "titleEn": "Vector Databases & RAG: Giving AI an Instant Photographic Memory",
     "titleHi": "RAG और वेक्टर डेटाबेस: AI को ताज़ा व सटीक याददाश्त कैसे मिलती है?",
@@ -264,7 +305,13 @@
       }
     ],
     "steps": [
-      { "titleEn": "Align Query Vector", "titleHi": "सवाल के तीर की दिशा मिलाएँ", "descEn": "Rotate toward matching document coordinates.", "descHi": "सही दस्तावेज़ की दिशा में तीर घुमाएँ।", "action": "gateH" }
+      {
+        "titleEn": "Align Query Vector",
+        "titleHi": "सवाल के तीर की दिशा मिलाएँ",
+        "descEn": "Rotate toward matching document coordinates.",
+        "descHi": "सही दस्तावेज़ की दिशा में तीर घुमाएँ।",
+        "action": "gateH"
+      }
     ],
     "takeawaysEn": [
       "RAG sharply reduces hallucinations by grounding answers in live retrieved documents.",
@@ -277,8 +324,18 @@
     "quiz": {
       "questionEn": "What does RAG stand for in modern AI engineering?",
       "questionHi": "आधुनिक AI में RAG का पूरा नाम क्या है?",
-      "optionsEn": ["Retrieval-Augmented Generation", "Random Algorithm Generator", "Rapid Audio Graphics", "Recursive Apple Grid"],
-      "optionsHi": ["Retrieval-Augmented Generation", "Random Algorithm Generator", "Rapid Audio Graphics", "Recursive Apple Grid"],
+      "optionsEn": [
+        "Retrieval-Augmented Generation",
+        "Random Algorithm Generator",
+        "Rapid Audio Graphics",
+        "Recursive Apple Grid"
+      ],
+      "optionsHi": [
+        "Retrieval-Augmented Generation",
+        "Random Algorithm Generator",
+        "Rapid Audio Graphics",
+        "Recursive Apple Grid"
+      ],
       "correctIndex": 0,
       "explainEn": "RAG retrieves fresh relevant facts first and feeds them into the language model to generate accurate responses.",
       "explainHi": "RAG पहले ज़रूरी तथ्य खोजता है और फिर उन्हीं के आधार पर सटीक जवाब बनाता है।"
