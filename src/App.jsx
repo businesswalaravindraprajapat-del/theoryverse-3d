@@ -19,7 +19,11 @@ import Theory3DViewer from './components/Theory3DViewer.jsx';
 import TheoryCardArt from './components/TheoryCardArt.jsx';
 import TheoryDetail from './components/TheoryDetail.jsx';
 import TheoryStudio from './components/TheoryStudio.jsx';
+import PartnerPage from './components/PartnerPage.jsx';
+import LegalPage from './components/LegalPage.jsx';
+import AdSlot from './components/AdSlot.jsx';
 import SupportModal from './components/SupportModal.jsx';
+import { injectAnalytics, injectAdSenseScript, updateSEOHead, recordPageView } from './utils/seo.js';
 
 const HERO_PRESETS = [
   { id: 'entanglement', labelEn: 'Quantum', labelHi: 'क्वांटम', color: '#22d3ee', accent: '#a78bfa' },
@@ -34,6 +38,8 @@ function parseHashRoute() {
     return { view: 'detail', slug: raw.replace('/theory/', '') };
   }
   if (raw === '/studio') return { view: 'studio' };
+  if (raw === '/partner') return { view: 'partner' };
+  if (raw === '/legal') return { view: 'legal' };
   if (raw === '/about') return { view: 'about' };
   return { view: 'home' };
 }
@@ -49,10 +55,35 @@ export default function App() {
   const [localTheories, setLocalTheories] = useState([]);
 
   useEffect(() => {
+    injectAnalytics();
+    injectAdSenseScript();
+  }, []);
+
+  useEffect(() => {
     const onHash = () => setRouteObj(parseHashRoute());
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
+
+  useEffect(() => {
+    const path = window.location.hash || '#/';
+    recordPageView(path);
+    if (routeObj.view === 'home') {
+      updateSEOHead({
+        title: 'TheoryVerse 3D — Interactive Science Theories in Hindi & English',
+        description:
+          'Explore Quantum Physics, Human Biology, and AI through interactive 3D models and easy-to-understand Hindi & English blog posts. Daily new theories.',
+        canonicalPath: '',
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: SITE_CONFIG.brandName,
+          url: `${SITE_CONFIG.siteUrl}/`,
+          inLanguage: ['en', 'hi']
+        }
+      });
+    }
+  }, [routeObj]);
 
   const showToast = (msg) => {
     setToast(msg);
@@ -87,7 +118,16 @@ export default function App() {
   }, [routeObj, allTheories]);
 
   const isHi = lang === 'hi';
-  const navRoute = routeObj.view === 'studio' ? '/studio' : routeObj.view === 'about' ? '/about' : '/';
+  const navRoute =
+    routeObj.view === 'studio'
+      ? '/studio'
+      : routeObj.view === 'partner'
+        ? '/partner'
+        : routeObj.view === 'about'
+          ? '/about'
+          : routeObj.view === 'legal'
+            ? '/legal'
+            : '/';
 
   return (
     <div>
@@ -106,6 +146,7 @@ export default function App() {
           lang={lang}
           onBack={() => navigate('/')}
           onSelectTheory={(slug) => navigate(`/theory/${slug}`)}
+          onPartnerClick={() => navigate('/partner')}
           onToast={showToast}
         />
       )}
@@ -118,6 +159,17 @@ export default function App() {
           onToast={showToast}
         />
       )}
+
+      {routeObj.view === 'partner' && (
+        <PartnerPage
+          lang={lang}
+          totalPosts={allTheories.length}
+          queuedPosts={queueData.length}
+          onToast={showToast}
+        />
+      )}
+
+      {routeObj.view === 'legal' && <LegalPage lang={lang} />}
 
       {routeObj.view === 'about' && (
         <main className="container" style={{ padding: '42px 24px 64px', maxWidth: 920 }}>
@@ -362,6 +414,11 @@ export default function App() {
             </div>
           </section>
 
+          {/* Sponsor / AdSense Slot */}
+          <div style={{ marginBottom: 34 }}>
+            <AdSlot slotKey="homeFeed" lang={lang} onPartnerClick={() => navigate('/partner')} />
+          </div>
+
           {/* Daily Auto-Publishing Status Banner */}
           <section className="daily-banner">
             <div>
@@ -408,10 +465,12 @@ export default function App() {
               {isHi ? SITE_CONFIG.taglineHi : SITE_CONFIG.taglineEn}
             </div>
           </div>
-          <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', fontSize: '0.85rem' }}>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', fontSize: '0.85rem' }}>
             <button className="nav-link" onClick={() => navigate('/')}>Explore</button>
-            <button className="nav-link" onClick={() => navigate('/studio')}>Creator Studio</button>
-            <button className="nav-link" onClick={() => navigate('/about')}>Auto Setup</button>
+            <button className="nav-link" onClick={() => navigate('/studio')}>Studio</button>
+            <button className="nav-link" onClick={() => navigate('/partner')}>Partner / Ads</button>
+            <button className="nav-link" onClick={() => navigate('/legal')}>Privacy &amp; Terms</button>
+            <a className="nav-link" href="./feed.xml" target="_blank" rel="noreferrer">RSS Feed</a>
             <button className="nav-link" onClick={() => setSupportOpen(true)}>Support</button>
           </div>
         </div>

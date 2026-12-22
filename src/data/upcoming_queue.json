@@ -3,7 +3,10 @@
     "slug": "quantum-tunneling-ghost-walls",
     "category": "quantum",
     "modelType": "atom",
-    "modelConfig": { "primaryColor": "#22d3ee", "accentColor": "#a78bfa" },
+    "modelConfig": {
+      "primaryColor": "#22d3ee",
+      "accentColor": "#a78bfa"
+    },
     "readMinutes": 5,
     "titleEn": "Quantum Tunneling: How Particles Walk Through Solid Walls",
     "titleHi": "क्वांटम टनलिंग: कण ठोस दीवार के आर-पार कैसे निकल जाते हैं?",
@@ -28,8 +31,20 @@
       }
     ],
     "steps": [
-      { "titleEn": "Raise Energy Shell", "titleHi": "ऊर्जा स्तर बढ़ाएँ", "descEn": "Watch outer probability orbits expand.", "descHi": "बाहरी ऑर्बिटल को फैलते देखें।", "paramA": 0.9 },
-      { "titleEn": "Emit Tunneling Photon", "titleHi": "फ़ोटॉन छोड़ें", "descEn": "Release a quantum energy ripple outward.", "descHi": "बाहर निकलती ऊर्जा तरंग देखें।", "action": "photon" }
+      {
+        "titleEn": "Raise Energy Shell",
+        "titleHi": "ऊर्जा स्तर बढ़ाएँ",
+        "descEn": "Watch outer probability orbits expand.",
+        "descHi": "बाहरी ऑर्बिटल को फैलते देखें।",
+        "paramA": 0.9
+      },
+      {
+        "titleEn": "Emit Tunneling Photon",
+        "titleHi": "फ़ोटॉन छोड़ें",
+        "descEn": "Release a quantum energy ripple outward.",
+        "descHi": "बाहर निकलती ऊर्जा तरंग देखें।",
+        "action": "photon"
+      }
     ],
     "takeawaysEn": [
       "Quantum tunneling allows particles to cross barriers higher than their classical energy.",
@@ -42,8 +57,18 @@
     "quiz": {
       "questionEn": "Which everyday cosmic marvel depends directly on Quantum Tunneling?",
       "questionHi": "इनमें से कौन सा चमत्कार सीधे क्वांटम टनलिंग पर निर्भर है?",
-      "optionsEn": ["Fusion inside the Sun", "Ocean tides only", "Wind gusts", "Paper airplanes"],
-      "optionsHi": ["सूरज के अंदर फ़्यूज़न", "सिर्फ़ हवा चलना", "कागज़ का जहाज़", "बादलों का आकार"],
+      "optionsEn": [
+        "Fusion inside the Sun",
+        "Ocean tides only",
+        "Wind gusts",
+        "Paper airplanes"
+      ],
+      "optionsHi": [
+        "सूरज के अंदर फ़्यूज़न",
+        "सिर्फ़ हवा चलना",
+        "कागज़ का जहाज़",
+        "बादलों का आकार"
+      ],
       "correctIndex": 0,
       "explainEn": "Protons inside the Sun tunnel through electrostatic repulsion to fuse and shine.",
       "explainHi": "सूरज के भीतर प्रोटॉन क्वांटम टनलिंग से ही जुड़कर ऊर्जा पैदा करते हैं।"
@@ -53,7 +78,10 @@
     "slug": "crispr-genetic-scissors",
     "category": "biology",
     "modelType": "dna",
-    "modelConfig": { "primaryColor": "#10b981", "accentColor": "#f43f5e" },
+    "modelConfig": {
+      "primaryColor": "#10b981",
+      "accentColor": "#f43f5e"
+    },
     "readMinutes": 5,
     "titleEn": "CRISPR-Cas9: Molecular Find-and-Replace for DNA",
     "titleHi": "CRISPR-Cas9: डीएनए में शब्द बदलने वाली सूक्ष्म कैंची",
@@ -78,8 +106,20 @@
       }
     ],
     "steps": [
-      { "titleEn": "Unzip Target Region", "titleHi": "लक्ष्य स्थान खोलें", "descEn": "Open the double helix for RNA inspection.", "descHi": "जाँच के लिए दोनों धागों को अलग करें।", "paramA": 0.78 },
-      { "titleEn": "Mark Faulty Base Pair", "titleHi": "गलत कोड को चिह्नित करें", "descEn": "Spot the glowing mutation Cas9 targets.", "descHi": "चमकते म्यूटेशन बिंदु को देखें।", "action": "mutate" }
+      {
+        "titleEn": "Unzip Target Region",
+        "titleHi": "लक्ष्य स्थान खोलें",
+        "descEn": "Open the double helix for RNA inspection.",
+        "descHi": "जाँच के लिए दोनों धागों को अलग करें।",
+        "paramA": 0.78
+      },
+      {
+        "titleEn": "Mark Faulty Base Pair",
+        "titleHi": "गलत कोड को चिह्नित करें",
+        "descEn": "Spot the glowing mutation Cas9 targets.",
+        "descHi": "चमकते म्यूटेशन बिंदु को देखें।",
+        "action": "mutate"
+      }
     ],
     "takeawaysEn": [
       "Guide RNA acts as the GPS search string; Cas9 acts as the molecular scissors.",
@@ -92,8 +132,18 @@
     "quiz": {
       "questionEn": "Which molecule acts like the GPS guiding Cas9 to the exact spot in DNA?",
       "questionHi": "Cas9 को DNA की ठीक सही जगह पहुँचाने वाले GPS का काम कौन करता है?",
-      "optionsEn": ["Guide RNA", "Insulin", "Red blood cell", "Vitamin D"],
-      "optionsHi": ["गाइड RNA", "इंसुलिन", "विटामिन D", "लाल रक्त कण"],
+      "optionsEn": [
+        "Guide RNA",
+        "Insulin",
+        "Red blood cell",
+        "Vitamin D"
+      ],
+      "optionsHi": [
+        "गाइड RNA",
+        "इंसुलिन",
+        "विटामिन D",
+        "लाल रक्त कण"
+      ],
       "correctIndex": 0,
       "explainEn": "Guide RNA carries the complementary sequence that matches the exact DNA target.",
       "explainHi": "गाइड RNA का कोड लक्ष्य DNA के अक्षरों से मेल खाकर सही जगह बताता है।"
@@ -103,7 +153,10 @@
     "slug": "ai-diffusion-art-from-noise",
     "category": "ai",
     "modelType": "neural",
-    "modelConfig": { "primaryColor": "#f472b6", "accentColor": "#38bdf8" },
+    "modelConfig": {
+      "primaryColor": "#f472b6",
+      "accentColor": "#38bdf8"
+    },
     "readMinutes": 5,
     "titleEn": "Diffusion Models: How AI Sculpts Art Out of Pure Static Noise",
     "titleHi": "डिफ्यूज़न मॉडल: AI टीवी के धुँधले शोर से शानदार तस्वीरें कैसे बनाता है?",
@@ -128,8 +181,20 @@
       }
     ],
     "steps": [
-      { "titleEn": "Run Denoising Pass", "titleHi": "डीनॉइज़िंग पास चलाएँ", "descEn": "Watch text signals illuminate key sculptural pathways.", "descHi": "टेक्स्ट से निर्देशित चमकते रास्ते देखें।", "action": "forward" },
-      { "titleEn": "Tighten Prompt Guidance", "titleHi": "प्रॉम्प्ट गाइडेंस बढ़ाएँ", "descEn": "Higher focus locks visual coherence tightly.", "descHi": "अधिक फ़ोकस से तस्वीर ज़्यादा सटीक बनती है।", "paramA": 0.92 }
+      {
+        "titleEn": "Run Denoising Pass",
+        "titleHi": "डीनॉइज़िंग पास चलाएँ",
+        "descEn": "Watch text signals illuminate key sculptural pathways.",
+        "descHi": "टेक्स्ट से निर्देशित चमकते रास्ते देखें।",
+        "action": "forward"
+      },
+      {
+        "titleEn": "Tighten Prompt Guidance",
+        "titleHi": "प्रॉम्प्ट गाइडेंस बढ़ाएँ",
+        "descEn": "Higher focus locks visual coherence tightly.",
+        "descHi": "अधिक फ़ोकस से तस्वीर ज़्यादा सटीक बनती है।",
+        "paramA": 0.92
+      }
     ],
     "takeawaysEn": [
       "Diffusion models train forward (photo → noise) and generate backward (noise → photo).",
@@ -142,8 +207,18 @@
     "quiz": {
       "questionEn": "What is the starting canvas of an AI diffusion image generator?",
       "questionHi": "AI डिफ्यूज़न मॉडल नई तस्वीर बनाने की शुरुआत किस चीज़ से करता है?",
-      "optionsEn": ["Random static noise", "A finished screenshot", "Only black lines", "A blank spreadsheet"],
-      "optionsHi": ["रैंडम स्टैटिक शोर (Noise)", "पूरी बनी स्क्रीनशॉट", "सिर्फ़ काली रेखाएँ", "खाली स्प्रेडशीट"],
+      "optionsEn": [
+        "Random static noise",
+        "A finished screenshot",
+        "Only black lines",
+        "A blank spreadsheet"
+      ],
+      "optionsHi": [
+        "रैंडम स्टैटिक शोर (Noise)",
+        "पूरी बनी स्क्रीनशॉट",
+        "सिर्फ़ काली रेखाएँ",
+        "खाली स्प्रेडशीट"
+      ],
       "correctIndex": 0,
       "explainEn": "It begins with pure Gaussian noise and iteratively removes noise guided by your prompt.",
       "explainHi": "यह शुद्ध रैंडम शोर से शुरू कर धीरे-धीरे उसे साफ़ तस्वीर में बदलता है।"
@@ -153,7 +228,10 @@
     "slug": "neuroplasticity-rewiring-brain",
     "category": "biology",
     "modelType": "neuron",
-    "modelConfig": { "primaryColor": "#06b6d4", "accentColor": "#f59e0b" },
+    "modelConfig": {
+      "primaryColor": "#06b6d4",
+      "accentColor": "#f59e0b"
+    },
     "readMinutes": 5,
     "titleEn": "Neuroplasticity: How Habits Physically Reshape Your Brain",
     "titleHi": "न्यूरोप्लास्टिसिटी: आपकी आदतें दिमाग की बनावट कैसे बदलती हैं?",
@@ -178,7 +256,13 @@
       }
     ],
     "steps": [
-      { "titleEn": "Practice a Neural Spark", "titleHi": "अभ्यास स्पार्क फ़ायर करें", "descEn": "Repetition thickens synaptic efficiency.", "descHi": "दोहराव से साइनैप्स सिग्नल मज़बूत होता है।", "action": "fire" }
+      {
+        "titleEn": "Practice a Neural Spark",
+        "titleHi": "अभ्यास स्पार्क फ़ायर करें",
+        "descEn": "Repetition thickens synaptic efficiency.",
+        "descHi": "दोहराव से साइनैप्स सिग्नल मज़बूत होता है।",
+        "action": "fire"
+      }
     ],
     "takeawaysEn": [
       "Your brain stays adaptable throughout life — not just during childhood.",
@@ -191,8 +275,18 @@
     "quiz": {
       "questionEn": "When does the brain primarily consolidate and prune neural pathways after learning?",
       "questionHi": "सीखने के बाद दिमाग नए रास्तों को सबसे ज़्यादा कब पक्का करता है?",
-      "optionsEn": ["During deep sleep", "While scrolling rapidly", "When skipping meals", "Never"],
-      "optionsHi": ["गहरी नींद के दौरान", "तेज़ स्क्रॉल करते समय", "भूखे रहने पर", "कभी नहीं"],
+      "optionsEn": [
+        "During deep sleep",
+        "While scrolling rapidly",
+        "When skipping meals",
+        "Never"
+      ],
+      "optionsHi": [
+        "गहरी नींद के दौरान",
+        "तेज़ स्क्रॉल करते समय",
+        "भूखे रहने पर",
+        "कभी नहीं"
+      ],
       "correctIndex": 0,
       "explainEn": "Sleep replays freshly fired circuits to strengthen important memories and prune clutter.",
       "explainHi": "नींद के समय दिमाग नए सिग्नल दोहराकर महत्वपूर्ण यादों को मज़बूत करता है।"
@@ -202,7 +296,10 @@
     "slug": "quantum-error-correction-logical-qubits",
     "category": "quantum",
     "modelType": "entanglement",
-    "modelConfig": { "primaryColor": "#818cf8", "accentColor": "#34d399" },
+    "modelConfig": {
+      "primaryColor": "#818cf8",
+      "accentColor": "#34d399"
+    },
     "readMinutes": 6,
     "titleEn": "Quantum Error Correction: Protecting Fragile Qubits",
     "titleHi": "क्वांटम एरर करेक्शन: नाज़ुक क्यूबिट को शोर से कैसे बचाते हैं?",
@@ -221,7 +318,13 @@
       }
     ],
     "steps": [
-      { "titleEn": "Check Entangled Parity", "titleHi": "उलझे जोड़े की जाँच करें", "descEn": "Compare correlation without collapsing hidden data.", "descHi": "बिना मुख्य डेटा खोए आपसी तालमेल जाँचें।", "action": "measure" }
+      {
+        "titleEn": "Check Entangled Parity",
+        "titleHi": "उलझे जोड़े की जाँच करें",
+        "descEn": "Compare correlation without collapsing hidden data.",
+        "descHi": "बिना मुख्य डेटा खोए आपसी तालमेल जाँचें।",
+        "action": "measure"
+      }
     ],
     "takeawaysEn": [
       "Logical qubits bundle many noisy physical qubits to achieve ultra-low error rates.",
@@ -234,8 +337,18 @@
     "quiz": {
       "questionEn": "Why can't classical backup copying fix quantum errors?",
       "questionHi": "सामान्य बैकअप कॉपी क्वांटम गलतियों को क्यों नहीं सुधार सकती?",
-      "optionsEn": ["The No-Cloning Theorem forbids copying unknown qubits", "Qubits are too heavy", "Hard drives melt instantly", "Electricity stops"],
-      "optionsHi": ["नो-क्लोनिंग नियम क्यूबिट कॉपी करने से रोकता है", "क्यूबिट बहुत भारी होते हैं", "हार्ड ड्राइव पिघल जाती है", "बिजली रुक जाती है"],
+      "optionsEn": [
+        "The No-Cloning Theorem forbids copying unknown qubits",
+        "Qubits are too heavy",
+        "Hard drives melt instantly",
+        "Electricity stops"
+      ],
+      "optionsHi": [
+        "नो-क्लोनिंग नियम क्यूबिट कॉपी करने से रोकता है",
+        "क्यूबिट बहुत भारी होते हैं",
+        "हार्ड ड्राइव पिघल जाती है",
+        "बिजली रुक जाती है"
+      ],
       "correctIndex": 0,
       "explainEn": "Quantum mechanics strictly prohibits cloning arbitrary unknown quantum states.",
       "explainHi": "क्वांटम फ़िज़िक्स में किसी भी अज्ञात क्वांटम अवस्था की हूबहू कॉपी बनाना असंभव है।"
@@ -245,7 +358,10 @@
     "slug": "ai-rag-long-term-memory",
     "category": "ai",
     "modelType": "bloch",
-    "modelConfig": { "primaryColor": "#fbbf24", "accentColor": "#22d3ee" },
+    "modelConfig": {
+      "primaryColor": "#fbbf24",
+      "accentColor": "#22d3ee"
+    },
     "readMinutes": 5,
     "titleEn": "Vector Databases & RAG: Giving AI an Instant Photographic Memory",
     "titleHi": "RAG और वेक्टर डेटाबेस: AI को ताज़ा व सटीक याददाश्त कैसे मिलती है?",
@@ -264,7 +380,13 @@
       }
     ],
     "steps": [
-      { "titleEn": "Align Query Vector", "titleHi": "सवाल के तीर की दिशा मिलाएँ", "descEn": "Rotate toward matching document coordinates.", "descHi": "सही दस्तावेज़ की दिशा में तीर घुमाएँ।", "action": "gateH" }
+      {
+        "titleEn": "Align Query Vector",
+        "titleHi": "सवाल के तीर की दिशा मिलाएँ",
+        "descEn": "Rotate toward matching document coordinates.",
+        "descHi": "सही दस्तावेज़ की दिशा में तीर घुमाएँ।",
+        "action": "gateH"
+      }
     ],
     "takeawaysEn": [
       "RAG sharply reduces hallucinations by grounding answers in live retrieved documents.",
@@ -277,11 +399,399 @@
     "quiz": {
       "questionEn": "What does RAG stand for in modern AI engineering?",
       "questionHi": "आधुनिक AI में RAG का पूरा नाम क्या है?",
-      "optionsEn": ["Retrieval-Augmented Generation", "Random Algorithm Generator", "Rapid Audio Graphics", "Recursive Apple Grid"],
-      "optionsHi": ["Retrieval-Augmented Generation", "Random Algorithm Generator", "Rapid Audio Graphics", "Recursive Apple Grid"],
+      "optionsEn": [
+        "Retrieval-Augmented Generation",
+        "Random Algorithm Generator",
+        "Rapid Audio Graphics",
+        "Recursive Apple Grid"
+      ],
+      "optionsHi": [
+        "Retrieval-Augmented Generation",
+        "Random Algorithm Generator",
+        "Rapid Audio Graphics",
+        "Recursive Apple Grid"
+      ],
       "correctIndex": 0,
       "explainEn": "RAG retrieves fresh relevant facts first and feeds them into the language model to generate accurate responses.",
       "explainHi": "RAG पहले ज़रूरी तथ्य खोजता है और फिर उन्हीं के आधार पर सटीक जवाब बनाता है।"
+    }
+  },
+  {
+    "slug": "wave-particle-duality-double-slit",
+    "category": "quantum",
+    "modelType": "entanglement",
+    "modelConfig": {
+      "primaryColor": "#38bdf8",
+      "accentColor": "#c084fc"
+    },
+    "readMinutes": 5,
+    "titleEn": "Double-Slit Mystery: How Light Acts Like a Wave & Particle",
+    "titleHi": "डबल-स्लिट रहस्य: रोशनी एक साथ तरंग और कण कैसे है?",
+    "subtitleEn": "Send a single electron through two doors — it sneaks through both until you peek!",
+    "subtitleHi": "एक अकेला इलेक्ट्रॉन दोनों दरवाज़ों से एक साथ निकलता है — जब तक आप उसे देख नहीं लेते!",
+    "excerptEn": "One of physics' greatest paradoxes explained with easy Hindi & English analogies and a 3D wave simulation.",
+    "excerptHi": "भौतिकी के सबसे हैरान करने वाले प्रयोग को आसान हिंदी व इंग्लिश उदाहरणों और 3D सिमुलेशन से समझें।",
+    "analogyEn": "Imagine shooting one marble toward a wall with two slots — yet it creates ripple rings on the far wall like ocean waves! Watch it closely with a camera, and it suddenly behaves like a boring marble again.",
+    "analogyHi": "कल्पना करें कि आप दो छेद वाली दीवार पर एक कंचा फेंकें, लेकिन पीछे पानी जैसी लहरें बन जाएँ! पर जैसे ही कैमरा लगाओ, वह फिर साधारण कंचा बन जाता है।",
+    "sections": [
+      {
+        "headingEn": "1. Interference Reveals Hidden Waves",
+        "headingHi": "1. तरंगों का टकराव",
+        "bodyEn": "Unobserved electrons interfere with themselves, painting bright and dark stripes on the detector screen.",
+        "bodyHi": "जब तक कोई देखता नहीं, इलेक्ट्रॉन खुद की संभावना तरंग से टकराकर धारियाँ बना देता है।"
+      },
+      {
+        "headingEn": "2. Observation Changes the Outcome",
+        "headingHi": "2. देखने मात्र से नतीजा बदलना",
+        "bodyEn": "Placing a detector at the slit forces the quantum wave to pick just one door — erasing the interference stripes.",
+        "bodyHi": "स्लिट पर सेंसर लगाते ही क्वांटम तरंग टूटकर एक रास्ता चुन लेती है और पैटर्न गायब हो जाता है।"
+      }
+    ],
+    "steps": [
+      {
+        "titleEn": "Observe Wave Interference",
+        "titleHi": "तरंग पैटर्न देखें",
+        "descEn": "Watch coherent ripples link both paths.",
+        "descHi": "दोनों रास्तों से जुड़ी तरंगों को देखें।",
+        "paramA": 0.75
+      }
+    ],
+    "takeawaysEn": [
+      "Matter and light share wave-particle duality.",
+      "Measurement interacts with quantum systems and collapses interference."
+    ],
+    "takeawaysHi": [
+      "प्रकाश और कण दोनों दोहरा स्वभाव रखते हैं।",
+      "मापन करने पर क्वांटम तरंग स्थिति टूट जाती है।"
+    ],
+    "quiz": {
+      "questionEn": "What happens when scientists monitor which slit the electron passes through?",
+      "questionHi": "यह देखने पर कि इलेक्ट्रॉन किस रास्ते से गया, पैटर्न का क्या होता है?",
+      "optionsEn": [
+        "The wave interference pattern vanishes",
+        "The screen melts",
+        "Two suns appear",
+        "Nothing changes"
+      ],
+      "optionsHi": [
+        "इंटरफ़ेयरेंस पैटर्न गायब हो जाता है",
+        "स्क्रीन पिघल जाती है",
+        "रंग लाल हो जाता है",
+        "कुछ नहीं बदलता"
+      ],
+      "correctIndex": 0,
+      "explainEn": "Measuring path information collapses the superposition so only two classical bands appear.",
+      "explainHi": "रास्ते की जानकारी मापने से सुपरपोज़िशन टूट जाता है।"
+    }
+  },
+  {
+    "slug": "mitochondria-atp-cell-powerplant",
+    "category": "biology",
+    "modelType": "atom",
+    "modelConfig": {
+      "primaryColor": "#34d399",
+      "accentColor": "#fbbf24"
+    },
+    "readMinutes": 5,
+    "titleEn": "Mitochondria & ATP: The Spinning Turbines Inside Every Cell",
+    "titleHi": "माइटोकॉन्ड्रिया और ATP: आपकी हर कोशिका के अंदर का बिजलीघर",
+    "subtitleEn": "You recycle your entire body weight in microscopic ATP energy coins every single day!",
+    "subtitleHi": "आपका शरीर हर दिन अपने वज़न के बराबर ऊर्जा के सिक्के (ATP) बनाकर खर्च करता है।",
+    "excerptEn": "Explore how your food turns into pure electrical biological fuel inside miniature cellular generators.",
+    "excerptHi": "जानिए कि आपका खाना शरीर के अंदर की छोटी टर्बाइनों में शुद्ध ऊर्जा ईंधन कैसे बनता है।",
+    "analogyEn": "A power grid turns coal or sunlight into electricity so every phone charger works. Mitochondria turn your roti, fruit, and oxygen into ATP energy coins that power every heartbeat and blink!",
+    "analogyHi": "जैसे बिजलीघर कोयले से बिजली बनाता है ताकि हर उपकरण चले, वैसे ही माइटोकॉन्ड्रिया आपके खाने और ऑक्सीजन से ATP सिक्के बनाता है जिनसे दिल धड़कता है।",
+    "sections": [
+      {
+        "headingEn": "1. Tiny Rotating Nanomotors",
+        "headingHi": "1. शरीर की नन्ही मोटरें",
+        "bodyEn": "ATP synthase actually spins like a microscopic hydroelectric turbine inside mitochondrial membranes.",
+        "bodyHi": "ATP सिंथेज़ वास्तव में एक सूक्ष्म पनबिजली टर्बाइन की तरह घूमता है।"
+      }
+    ],
+    "steps": [
+      {
+        "titleEn": "Release ATP Energy Pulse",
+        "titleHi": "ATP ऊर्जा छोड़ें",
+        "descEn": "Trigger an energy emission wave outward.",
+        "descHi": "ऊर्जा तरंग निकलते हुए देखें।",
+        "action": "photon"
+      }
+    ],
+    "takeawaysEn": [
+      "Mitochondria carry their own tiny DNA inherited from your mother.",
+      "ATP is the universal energy currency of life."
+    ],
+    "takeawaysHi": [
+      "माइटोकॉन्ड्रिया का अपना अलग DNA होता है जो माँ से मिलता है।",
+      "ATP जीवन की सार्वभौमिक ऊर्जा मुद्रा है।"
+    ],
+    "quiz": {
+      "questionEn": "What molecule acts as the universal energy currency of human cells?",
+      "questionHi": "मानव कोशिकाओं की मुख्य ऊर्जा मुद्रा कौन सा अणु है?",
+      "optionsEn": [
+        "ATP",
+        "Plastic",
+        "Helium",
+        "Quartz"
+      ],
+      "optionsHi": [
+        "ATP",
+        "प्लास्टिक",
+        "हीलियम",
+        "रेत"
+      ],
+      "correctIndex": 0,
+      "explainEn": "ATP (Adenosine Triphosphate) stores and releases energy rapidly for every cellular action.",
+      "explainHi": "ATP हर जैविक कार्य के लिए तुरंत ऊर्जा प्रदान करता है।"
+    }
+  },
+  {
+    "slug": "ai-agents-tool-calling-loops",
+    "category": "ai",
+    "modelType": "neural",
+    "modelConfig": {
+      "primaryColor": "#fbbf24",
+      "accentColor": "#34d399"
+    },
+    "readMinutes": 5,
+    "titleEn": "Agentic AI: How Modern AI Plans, Uses Tools & Solves Tasks",
+    "titleHi": "एजेंटिक AI: आधुनिक AI खुद योजना बनाकर काम कैसे पूरा करता है?",
+    "subtitleEn": "Moving beyond chat replies into autonomous Think -> Act -> Observe -> Verify loops.",
+    "subtitleHi": "सिर्फ़ जवाब देने से आगे बढ़कर AI अब सोचता है, टूल चलाता है और नतीजा खुद जाँचता है।",
+    "excerptEn": "Understand how tool-calling loops turn language models into software builders, researchers, and workflow assistants.",
+    "excerptHi": "समझें कि टूल-कॉलिंग लूप सामान्य चैटबॉट को समझदार डिजिटल सहायक में कैसे बदल देता है।",
+    "analogyEn": "A regular chatbot is like a friend who only gives recipe advice over the phone. An AI Agent steps into the kitchen, checks the fridge, chops vegetables, tastes the curry, and fixes the salt!",
+    "analogyHi": "साधारण चैटबॉट सिर्फ़ रेसिपी बताता है, जबकि एजेंटिक AI खुद किचन में जाकर सामान देखता है, खाना बनाता है और चखकर नमक भी ठीक करता है!",
+    "sections": [
+      {
+        "headingEn": "1. The Plan-Act-Verify Loop",
+        "headingHi": "1. योजना–कार्य–जाँच चक्र",
+        "bodyEn": "Agents break big goals into small steps, execute real code or searches, read errors, and retry until verified.",
+        "bodyHi": "AI एजेंट बड़े लक्ष्य को छोटे कदमों में तोड़ता है, टूल चलाता है और गलती दिखने पर खुद सुधारता है।"
+      }
+    ],
+    "steps": [
+      {
+        "titleEn": "Run Agent Reasoning Pass",
+        "titleHi": "रीज़निंग पास चलाएँ",
+        "descEn": "Watch signal flow across planning and output layers.",
+        "descHi": "योजना से आउटपुट तक सिग्नल प्रवाह देखें।",
+        "action": "forward"
+      }
+    ],
+    "takeawaysEn": [
+      "Tool calling connects LLMs to live APIs, browsers, and code editors.",
+      "Verification loops dramatically boost reliability on multi-step work."
+    ],
+    "takeawaysHi": [
+      "टूल-कॉलिंग AI को असली ऐप्स और वेबसाइट से जोड़ती है।",
+      "बार-बार जाँचने की प्रक्रिया सटीकता बढ़ाती है।"
+    ],
+    "quiz": {
+      "questionEn": "What makes an AI Agent different from a basic single-turn chatbot?",
+      "questionHi": "AI एजेंट सामान्य चैटबॉट से कैसे अलग है?",
+      "optionsEn": [
+        "It can plan steps, call tools, and verify outcomes",
+        "It has no neural weights",
+        "It only works offline in 1995",
+        "It cannot read text"
+      ],
+      "optionsHi": [
+        "यह योजना बना सकता है, टूल चला सकता है और नतीजे जाँच सकता है",
+        "यह टेक्स्ट नहीं पढ़ता",
+        "इसमें मॉडल नहीं होता",
+        "सिर्फ़ फोटो दिखाता है"
+      ],
+      "correctIndex": 0,
+      "explainEn": "Autonomous tool execution and feedback loops define modern agentic AI.",
+      "explainHi": "टूल चलाना और खुद की जाँच करना ही एजेंटिक AI की पहचान है।"
+    }
+  },
+  {
+    "slug": "gut-brain-axis-second-brain",
+    "category": "biology",
+    "modelType": "neuron",
+    "modelConfig": {
+      "primaryColor": "#10b981",
+      "accentColor": "#c084fc"
+    },
+    "readMinutes": 5,
+    "titleEn": "The Gut-Brain Axis: Why Your Stomach Feels Like a Second Brain",
+    "titleHi": "गट-ब्रेन एक्सिस: आपके पेट को दूसरा दिमाग क्यों कहा जाता है?",
+    "subtitleEn": "Over 500 million neurons and trillions of gut microbes chat directly with your mood every minute.",
+    "subtitleHi": "50 करोड़ से ज़्यादा न्यूरॉन और करोड़ों अच्छे बैक्टीरिया हर पल आपके मूड से सीधे बात करते हैं।",
+    "excerptEn": "Trace the bi-directional vagus nerve superhighway connecting digestion, immunity, and mental clarity.",
+    "excerptHi": "समझिए कि वेगस नर्व कैसे आपके पेट, इम्यूनिटी और खुश रहने के मूड को जोड़ती है।",
+    "analogyEn": "Your stomach and brain share a private 24/7 WhatsApp group called the vagus nerve. Nervous before an exam? That is literally your brain texting butterflies straight to your gut!",
+    "analogyHi": "पेट और दिमाग के बीच वेगस नर्व नाम की एक सीधी हॉटलाइन है। परीक्षा से पहले पेट में गुदगुदी होना इसी लाइव बातचीत का असर है!",
+    "sections": [
+      {
+        "headingEn": "1. Serotonin Factory in Your Gut",
+        "headingHi": "1. पेट में बनता है खुशी का केमिकल",
+        "bodyEn": "Roughly 90% of the body's serotonin is produced inside the digestive tract, helping regulate digestion and signaling.",
+        "bodyHi": "शरीर का लगभग 90% सेरोटोनिन पाचन तंत्र में बनता है।"
+      }
+    ],
+    "steps": [
+      {
+        "titleEn": "Fire Vagus Nerve Signal",
+        "titleHi": "वेगस नर्व सिग्नल भेजें",
+        "descEn": "Watch neural messengers surge rapidly.",
+        "descHi": "सिग्नल तेज़ी से जाते हुए देखें।",
+        "action": "fire"
+      }
+    ],
+    "takeawaysEn": [
+      "Fiber-rich fermented foods nurture beneficial gut bacteria.",
+      "Gut microbes influence immunity, energy, and stress resilience."
+    ],
+    "takeawaysHi": [
+      "दही, छाछ और फ़ाइबर युक्त भोजन अच्छे बैक्टीरिया बढ़ाते हैं।",
+      "स्वस्थ पेट मानसिक शांति और ऊर्जा को मज़बूत करता है।"
+    ],
+    "quiz": {
+      "questionEn": "Which main nerve highway carries rapid two-way messages between the gut and brain?",
+      "questionHi": "पेट और दिमाग के बीच तेज़ संदेश ले जाने वाली मुख्य नस कौन सी है?",
+      "optionsEn": [
+        "Vagus nerve",
+        "Optic nerve only",
+        "Sciatic wire",
+        "Funny bone"
+      ],
+      "optionsHi": [
+        "वेगस नर्व (Vagus nerve)",
+        "सिर्फ़ आँख की नस",
+        "कंधे की हड्डी",
+        "कोई नहीं"
+      ],
+      "correctIndex": 0,
+      "explainEn": "The vagus nerve is the primary bidirectional communication superhighway of the gut-brain axis.",
+      "explainHi": "वेगस नर्व पेट और दिमाग के बीच मुख्य संपर्क मार्ग है।"
+    }
+  },
+  {
+    "slug": "quantum-teleportation-explained",
+    "category": "quantum",
+    "modelType": "entanglement",
+    "modelConfig": {
+      "primaryColor": "#06b6d4",
+      "accentColor": "#f43f5e"
+    },
+    "readMinutes": 5,
+    "titleEn": "Quantum Teleportation: Beaming Information, Not Bodies",
+    "titleHi": "क्वांटम टेलीपोर्टेशन: इंसान नहीं, पर क्वांटम जानकारी का सफ़र",
+    "subtitleEn": "How entanglement lets scientists recreate an exact qubit state across kilometers without moving the original particle.",
+    "subtitleHi": "कैसे उलझाव के ज़रिए बिना मूल कण को हिलाए उसकी पूरी जानकारी किलोमीटरों दूर फिर बनाई जाती है।",
+    "excerptEn": "Separate sci-fi hype from real Nobel-level physics with an easy interactive 3D qubit pair guide.",
+    "excerptHi": "साइ-फ़ाई फिल्मों और असली नोबेल पुरस्कार विजेता विज्ञान के अंतर को 3D मॉडल से जानें।",
+    "analogyEn": "Think of a magical 3D fax machine: it scans an origami bird, destroys the original pattern at home, and rebuilds an identical copy across town using matching blank paper!",
+    "analogyHi": "यह एक जादुई 3D फैक्स मशीन जैसा है — एक तरफ़ का पैटर्न मिटाकर दूसरी तरफ़ हूबहू वैसा ही नया पैटर्न तैयार हो जाता है।",
+    "sections": [
+      {
+        "headingEn": "1. Two Channels Required",
+        "headingHi": "1. दो माध्यमों की ज़रूरत",
+        "bodyEn": "Teleporting a qubit requires both an entangled pair AND 2 ordinary classical bits sent at or below light speed.",
+        "bodyHi": "जानकारी भेजने के लिए उलझे क्यूबिट के साथ-साथ साधारण सिग्नल भी भेजना ज़रूरी होता है।"
+      }
+    ],
+    "steps": [
+      {
+        "titleEn": "Trigger State Transfer",
+        "titleHi": "मापन और ट्रांसफ़र करें",
+        "descEn": "Collapse the pair to transmit correlation.",
+        "descHi": "जोड़े को मापकर स्थिति बदलते देखें।",
+        "action": "measure"
+      }
+    ],
+    "takeawaysEn": [
+      "Quantum teleportation transfers quantum state info, never physical mass.",
+      "It is a building block for future global quantum internet networks."
+    ],
+    "takeawaysHi": [
+      "इसमें केवल जानकारी ट्रांसफ़र होती है, कोई भौतिक शरीर नहीं।",
+      "यह भविष्य के सुरक्षित क्वांटम इंटरनेट की नींव है।"
+    ],
+    "quiz": {
+      "questionEn": "What actually travels during real quantum teleportation?",
+      "questionHi": "असली क्वांटम टेलीपोर्टेशन में क्या ट्रांसफ़र होता है?",
+      "optionsEn": [
+        "Quantum state information",
+        "A human body",
+        "Solid gold bars",
+        "Air molecules"
+      ],
+      "optionsHi": [
+        "क्वांटम अवस्था की जानकारी",
+        "मानव शरीर",
+        "सोने की छड़",
+        "हवा"
+      ],
+      "correctIndex": 0,
+      "explainEn": "Only quantum state information is reconstructed at the receiver using entanglement + classical bits.",
+      "explainHi": "केवल क्वांटम स्थिति की जानकारी दूसरी तरफ़ दोबारा बनाई जाती है।"
+    }
+  },
+  {
+    "slug": "ai-quantization-running-llms-locally",
+    "category": "ai",
+    "modelType": "bloch",
+    "modelConfig": {
+      "primaryColor": "#818cf8",
+      "accentColor": "#fbbf24"
+    },
+    "readMinutes": 5,
+    "titleEn": "AI Quantization: Shrinking Giant Models to Fit on Your Phone",
+    "titleHi": "AI क्वांटाइज़ेशन: विशाल AI मॉडल आपके मोबाइल में कैसे समा जाते हैं?",
+    "subtitleEn": "Rounding ultra-precise numbers smartly slashes memory by 4x while keeping brilliance intact!",
+    "subtitleHi": "संख्याओं को स्मार्ट तरीके से छोटा करके AI की मेमोरी 4 गुना कम हो जाती है और समझ बनी रहती है।",
+    "excerptEn": "Discover the clever math trick bringing offline AI assistants straight onto laptops and smartphones.",
+    "excerptHi": "जानिए वह गणितीय ट्रिक जिसने बिना इंटरनेट वाले तेज़ AI को आपके फोन और लैपटॉप तक पहुँचा दिया।",
+    "analogyEn": "Instead of telling your friend a recipe needs 3.14159265 cups of water, saying ~3.14 cups tastes identical — and takes far less brain space to remember!",
+    "analogyHi": "3.14159265 चम्मच नमक बोलने की जगह लगभग 3.14 बोलने से स्वाद वही रहता है और याद रखना बहुत आसान हो जाता है!",
+    "sections": [
+      {
+        "headingEn": "1. From 16-bit to 4-bit Weights",
+        "headingHi": "1. 16-बिट से 4-बिट तक",
+        "bodyEn": "Shrinking neural weights onto tighter discrete directions drastically accelerates matrix math on everyday hardware.",
+        "bodyHi": "कम बिट का उपयोग करने से सामान्य मोबाइल व लैपटॉप प्रोसेसर भी बहुत तेज़ AI चला पाते हैं।"
+      }
+    ],
+    "steps": [
+      {
+        "titleEn": "Snap Vector to Quantized Grid",
+        "titleHi": "वेक्टर को ग्रिड पर लाएँ",
+        "descEn": "Collapse fine angles into crisp efficient steps.",
+        "descHi": "तीर को साफ-सुथरी दिशा में लॉक होते देखें।",
+        "action": "gateH"
+      }
+    ],
+    "takeawaysEn": [
+      "Quantization cuts RAM needs up to 4x with surprisingly small accuracy loss.",
+      "It enables private, offline, zero-subscription AI right on your device."
+    ],
+    "takeawaysHi": [
+      "क्वांटाइज़ेशन मेमोरी खर्च को 4 गुना तक घटा देता है।",
+      "इसी से प्राइवेट और ऑफ़लाइन AI संभव हो पाया है।"
+    ],
+    "quiz": {
+      "questionEn": "What is the biggest benefit of quantizing an AI model?",
+      "questionHi": "AI मॉडल को क्वांटाइज़ करने का सबसे बड़ा फ़ायदा क्या है?",
+      "optionsEn": [
+        "Much smaller memory footprint & faster speed",
+        "It deletes all languages",
+        "It needs bigger servers",
+        "It turns photos black"
+      ],
+      "optionsHi": [
+        "कम मेमोरी और बहुत तेज़ स्पीड",
+        "भाषाएँ मिट जाती हैं",
+        "बड़ा सर्वर चाहिए",
+        "कोई फ़ायदा नहीं"
+      ],
+      "correctIndex": 0,
+      "explainEn": "Lower-precision weights drastically shrink RAM usage and boost inference throughput.",
+      "explainHi": "कम-बिट संख्याएँ कम RAM लेती हैं और तेज़ी से चलती हैं।"
     }
   }
 ]

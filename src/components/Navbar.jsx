@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Atom, Compass, Sparkles, Info, Heart, Menu, X } from 'lucide-react';
+import { Atom, Compass, Sparkles, Info, Heart, Menu, X, Briefcase } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site.js';
 
 export default function Navbar({ route, navigate, lang, setLang, onOpenSupport }) {
@@ -36,7 +36,11 @@ export default function Navbar({ route, navigate, lang, setLang, onOpenSupport }
           </button>
           <button className={`nav-link ${route === '/studio' ? 'active' : ''}`} onClick={() => go('/studio')}>
             <Sparkles size={16} />
-            {lang === 'hi' ? 'नई थ्योरी बनाएँ' : 'Creator Studio'}
+            {lang === 'hi' ? 'नई थ्योरी' : 'Studio'}
+          </button>
+          <button className={`nav-link ${route === '/partner' ? 'active' : ''}`} onClick={() => go('/partner')}>
+            <Briefcase size={16} />
+            {lang === 'hi' ? 'विज्ञापन / प्रस्ताव' : 'Partner'}
           </button>
           <button className={`nav-link ${route === '/about' ? 'active' : ''}`} onClick={() => go('/about')}>
             <Info size={16} />

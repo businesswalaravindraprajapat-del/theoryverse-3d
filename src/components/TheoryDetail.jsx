@@ -8,23 +8,45 @@ import {
   Share2,
   HelpCircle,
   Sparkles,
-  Box
+  Box,
+  Bookmark,
+  MessageCircle
 } from 'lucide-react';
 import Theory3DViewer from './Theory3DViewer.jsx';
-import { CATEGORIES } from '../config/site.js';
+import AdSlot from './AdSlot.jsx';
+import { CATEGORIES, SITE_CONFIG } from '../config/site.js';
+import { updateSEOHead, trackTheoryBookmark, toggleTheoryBookmark } from '../utils/seo.js';
 
-export default function TheoryDetail({ theory, allTheories, lang, onBack, onSelectTheory, onToast }) {
+export default function TheoryDetail({ theory, allTheories, lang, onBack, onSelectTheory, onPartnerClick, onToast }) {
   const [activeStepIdx, setActiveStepIdx] = useState(-1);
   const [externalTrigger, setExternalTrigger] = useState(null);
   const [quizAnswer, setQuizAnswer] = useState(null);
   const [progress, setProgress] = useState(0);
+  const [saved, setSaved] = useState(() => trackTheoryBookmark(theory.slug));
 
   useEffect(() => {
     setActiveStepIdx(-1);
     setExternalTrigger(null);
     setQuizAnswer(null);
+    setSaved(trackTheoryBookmark(theory.slug));
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [theory.slug]);
+
+    updateSEOHead({
+      title: `${theory.titleEn} | ${SITE_CONFIG.brandName}`,
+      description: theory.excerptEn,
+      canonicalPath: `#/theory/${theory.slug}`,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: theory.titleEn,
+        alternativeHeadline: theory.titleHi,
+        description: theory.excerptEn,
+        datePublished: theory.publishedAt,
+        inLanguage: ['en', 'hi'],
+        publisher: { '@type': 'Organization', name: SITE_CONFIG.brandName }
+      }
+    });
+  }, [theory.slug, theory.titleEn, theory.titleHi, theory.excerptEn, theory.publishedAt]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -55,6 +77,25 @@ export default function TheoryDetail({ theory, allTheories, lang, onBack, onSele
     } catch {
       onToast(url);
     }
+  };
+
+  const handleWhatsAppShare = () => {
+    const text = encodeURIComponent(
+      `${isHi ? theory.titleHi : theory.titleEn}\n${isHi ? theory.subtitleHi : theory.subtitleEn}\n\n3D में देखें: ${window.location.href}`
+    );
+    window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleXShare = () => {
+    const text = encodeURIComponent(`${theory.titleEn} — interactive 3D explainer in Hindi & English`);
+    const url = encodeURIComponent(window.location.href);
+    window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleToggleSave = () => {
+    const nowSaved = toggleTheoryBookmark(theory.slug);
+    setSaved(nowSaved);
+    onToast(nowSaved ? (isHi ? 'बुकमार्क में सेव हो गया!' : 'Saved to your bookmarks!') : (isHi ? 'बुकमार्क हटाया गया' : 'Removed from bookmarks'));
   };
 
   return (
@@ -91,16 +132,30 @@ export default function TheoryDetail({ theory, allTheories, lang, onBack, onSele
             {isHi ? theory.subtitleHi : theory.subtitleEn}
           </p>
 
-          <div className="detail-meta-row">
+          <div className="detail-meta-row" style={{ alignItems: 'center' }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
               <Calendar size={14} /> {theory.publishedAt}
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
               <Clock size={14} /> {theory.readMinutes} min {isHi ? 'पठन' : 'read'}
             </span>
+            <button className="btn btn-secondary btn-sm" onClick={handleWhatsAppShare} style={{ borderColor: 'rgba(52,211,153,0.45)', color: '#34d399' }}>
+              <MessageCircle size={14} /> WhatsApp
+            </button>
+            <button className="btn btn-secondary btn-sm" onClick={handleXShare}>
+              𝕏 Post
+            </button>
             <button className="btn btn-secondary btn-sm" onClick={handleShare}>
               <Share2 size={14} />
-              {isHi ? 'शेयर करें' : 'Share'}
+              {isHi ? 'कॉपी' : 'Copy Link'}
+            </button>
+            <button
+              className="btn btn-secondary btn-sm"
+              onClick={handleToggleSave}
+              style={saved ? { borderColor: '#fbbf24', color: '#fbbf24' } : undefined}
+            >
+              <Bookmark size={14} fill={saved ? '#fbbf24' : 'none'} />
+              {saved ? (isHi ? 'सेव्ड' : 'Saved') : (isHi ? 'सेव' : 'Save')}
             </button>
           </div>
         </div>
@@ -162,6 +217,9 @@ export default function TheoryDetail({ theory, allTheories, lang, onBack, onSele
                 )}
               </section>
             ))}
+
+            {/* Ad / Sponsor Slot */}
+            <AdSlot slotKey="inArticle" lang={lang} onPartnerClick={onPartnerClick} />
 
             {/* Key Takeaways */}
             <section className="glass-panel">

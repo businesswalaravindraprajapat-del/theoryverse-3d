@@ -1,20 +1,75 @@
 export const SITE_CONFIG = {
   brandName: 'TheoryVerse 3D',
+  siteUrl: 'https://businesswalaravindraprajapat-del.github.io/theoryverse-3d',
   taglineEn: 'Explore Quantum, Biology & AI through Interactive 3D Models',
   taglineHi: 'क्वांटम, बायोलॉजी और AI को इंटरैक्टिव 3D मॉडल से आसान भाषा में समझें',
   githubOwner: 'businesswalaravindraprajapat-del',
   githubRepo: 'theoryverse-3d',
   branch: 'main',
   dailyPublishTimeIST: '11:30 AM IST (06:00 UTC)',
+
+  // Contact & Proposals — fill in your real business email or Formspree endpoint to receive proposals automatically
+  business: {
+    contactEmail: '', // e.g. 'hello@theoryverse.in'
+    formEndpoint: '', // e.g. 'https://formspree.io/f/xxxxxxx' or Web3Forms endpoint
+    twitterHandle: '',
+    youtubeUrl: '',
+    instagramUrl: ''
+  },
+
+  // Analytics & Search Growth — paste IDs when ready to track live views & submit to Google
+  analytics: {
+    ga4MeasurementId: '', // e.g. 'G-XXXXXXXXXX'
+    googleSiteVerification: '' // Search Console meta verification code
+  },
+
+  // Google AdSense — automatically stays hidden until you add your approved Publisher ID
+  ads: {
+    enabled: false,
+    adsenseClientId: '', // e.g. 'ca-pub-1234567890123456'
+    slots: {
+      inArticle: '',
+      sidebar: '',
+      homeFeed: ''
+    }
+  },
+
   // Monetization / Support config — replace with your live Razorpay/Stripe/UPI link when ready
   support: {
     enabled: true,
     razorpayLink: '',
     stripeLink: '',
     upiId: '',
-    buyMeACoffeeUrl: '',
-    email: ''
-  }
+    buyMeACoffeeUrl: ''
+  },
+
+  // Sponsorship rate card shown on #/partner (editable anytime)
+  sponsorTiers: [
+    {
+      id: 'article-sponsor',
+      nameEn: '3D Article Sponsor',
+      nameHi: '3D लेख प्रायोजक',
+      priceLabel: '₹4,999 / post',
+      descEn: 'Your brand featured cleanly inside 1 interactive Hindi + English 3D theory blog post.',
+      descHi: '1 इंटरैक्टिव हिंदी + इंग्लिश 3D थ्योरी लेख में आपके ब्रांड का प्रमुख उल्लेख।'
+    },
+    {
+      id: 'custom-3d-theory',
+      nameEn: 'Custom Interactive 3D Build',
+      nameHi: 'कस्टम 3D थ्योरी निर्माण',
+      priceLabel: '₹14,999 / project',
+      descEn: 'Bespoke Three.js interactive 3D explainer model explaining your product, tech, or concept.',
+      descHi: 'आपके प्रोडक्ट या तकनीक को समझाने के लिए खास इंटरैक्टिव 3D मॉडल।'
+    },
+    {
+      id: 'monthly-partner',
+      nameEn: 'Monthly Homepage Partner',
+      nameHi: 'मासिक होमपेज पार्टनर',
+      priceLabel: '₹19,999 / month',
+      descEn: 'Prime featured placement across the homepage, daily auto-published posts, and RSS newsletter.',
+      descHi: 'होमपेज, डेली पोस्ट और RSS फ़ीड पर पूरे महीने मुख्य स्थान।'
+    }
+  ]
 };
 
 export const CATEGORIES = {
