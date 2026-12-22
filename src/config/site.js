@@ -34,12 +34,12 @@ export const SITE_CONFIG = {
     }
   },
 
-  // Monetization / Support config — replace with your live Razorpay/Stripe/UPI link when ready
+  // Monetization / Support config — live UPI configured; add Razorpay/Stripe/BMC anytime
   support: {
     enabled: true,
     razorpayLink: '',
     stripeLink: '',
-    upiId: '',
+    upiId: '7014208275@axl',
     buyMeACoffeeUrl: ''
   },
 
