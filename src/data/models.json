@@ -1,0 +1,1763 @@
+[
+  {
+    "slug": "house-studio-villa-v1",
+    "sku": "TV-HSE-101",
+    "category": "house",
+    "tier": "free",
+    "version": "v1.0",
+    "modelEngine": "house_studio",
+    "publishedAt": "2026-12-23",
+    "featured": true,
+    "priceInr": 0,
+    "originalPriceInr": 0,
+    "rating": 4.8,
+    "image": "./images/models/house-studio-villa.jpg",
+    "colors": {
+      "primary": "#38bdf8",
+      "accent": "#34d399",
+      "wall": "#e2e8f0",
+      "trim": "#92400e"
+    },
+    "titleEn": "Modern 2BHK Compact Studio Villa",
+    "titleHi": "मॉडर्न 2BHK कॉम्पैक्ट स्टूडियो विला",
+    "subtitleEn": "Free Starter 3D House Model + Basic Architectural Floor Plan",
+    "subtitleHi": "फ़्री स्टार्टर 3D हाउस मॉडल और बेसिक फ़्लोर प्लान ब्लूप्रिंट",
+    "summaryEn": "Start your architectural collection free! A clean 2-story compact 2BHK concrete-and-cedar villa featuring floor-to-ceiling glazing, carport bay, and ready-to-inspect floor dimensions.",
+    "summaryHi": "अपना आर्किटेक्चर कलेक्शन फ़्री में शुरू करें! आधुनिक कंक्रीट और सीडर वुड डिज़ाइन वाला 2-मंज़िला 2BHK विला, कारपोर्ट और बेसिक कमरों के माप के साथ।",
+    "dimensions": {
+      "length": "12.0 m (39.4 ft)",
+      "width": "10.0 m (32.8 ft)",
+      "height": "6.8 m (22.3 ft)",
+      "area": "1,480 sq.ft"
+    },
+    "specs": [
+      {
+        "labelEn": "Plot Size",
+        "labelHi": "प्लॉट साइज",
+        "value": "30 × 40 ft (1,200 sq.ft)"
+      },
+      {
+        "labelEn": "Built-up Area",
+        "labelHi": "बिल्ट-अप एरिया",
+        "value": "1,480 sq.ft (G+1)"
+      },
+      {
+        "labelEn": "Bedrooms / Baths",
+        "labelHi": "बेडरूम / बाथरूम",
+        "value": "2 BHK • 2 Bath"
+      },
+      {
+        "labelEn": "Parking Bay",
+        "labelHi": "पार्किंग",
+        "value": "1 Covered Carport"
+      },
+      {
+        "labelEn": "Polygon Count",
+        "labelHi": "पॉलीगॉन काउंट",
+        "value": "18,400 tris (Optimized)"
+      },
+      {
+        "labelEn": "License",
+        "labelHi": "लाइसेंस",
+        "value": "Free Personal & Study"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "ARC-101-R1",
+      "scale": "1:100",
+      "revision": "Rev A (Free Starter)",
+      "rooms": [
+        {
+          "name": "Living & Dining",
+          "size": "4.8m × 4.2m",
+          "x": 110,
+          "y": 130,
+          "w": 230,
+          "h": 190
+        },
+        {
+          "name": "Kitchen",
+          "size": "3.2m × 2.8m",
+          "x": 340,
+          "y": 130,
+          "w": 150,
+          "h": 130
+        },
+        {
+          "name": "Bedroom 1",
+          "size": "3.8m × 3.4m",
+          "x": 110,
+          "y": 320,
+          "w": 180,
+          "h": 140
+        },
+        {
+          "name": "Bath 1",
+          "size": "2.0m × 2.2m",
+          "x": 290,
+          "y": 320,
+          "w": 90,
+          "h": 140
+        },
+        {
+          "name": "Carport / Porch",
+          "size": "3.4m × 4.4m",
+          "x": 380,
+          "y": 260,
+          "w": 150,
+          "h": 200
+        }
+      ]
+    },
+    "bom": [
+      {
+        "item": "RCC Structural Frame",
+        "spec": "M25 Grade Concrete",
+        "qty": "42 m³",
+        "est": "Included in Pro"
+      },
+      {
+        "item": "Exterior Glazing",
+        "spec": "Double-glazed Low-E",
+        "qty": "28 m²",
+        "est": "Spec sheet in Pro"
+      },
+      {
+        "item": "Cedar Wall Cladding",
+        "spec": "UV-Treated Slats",
+        "qty": "19 m²",
+        "est": "Spec sheet in Pro"
+      }
+    ],
+    "deliverables": [
+      "3D Mesh Export (.OBJ — live generated)",
+      "2D Basic Floor Plan Blueprint (.SVG)",
+      "Dimensions & Quick Spec Pack (.JSON)",
+      "Personal Use License (.TXT)"
+    ],
+    "changelog": [
+      {
+        "version": "v1.0",
+        "date": "2026-12-23",
+        "noteEn": "Initial free starter release with 3D model, floor plan SVG & specs.",
+        "noteHi": "पहला फ़्री स्टार्टर रिलीज़: 3D मॉडल, फ़्लोर प्लान SVG और बेसिक डिटेल्स।"
+      }
+    ],
+    "upgradeSlug": "house-duplex-villa-v2",
+    "estimatedBuildCostInr": 2200000,
+    "manufacturingSteps": [
+      {
+        "part": "Foundation & Plinth",
+        "method": "Excavation + PCC bed + RCC isolated footing (M25 concrete)",
+        "tool": "Transit Mixer, Vibrator"
+      },
+      {
+        "part": "Columns & Slabs",
+        "method": "Fe550D rebar tying + shuttering formwork + 28-day water curing",
+        "tool": "Bar Bender, Scaffolding"
+      },
+      {
+        "part": "Cedar Facade & Glazing",
+        "method": "Anchor steel sub-frame, install double-glazed Low-E panels & treated slats",
+        "tool": "Laser Level, Rivet Gun"
+      }
+    ]
+  },
+  {
+    "slug": "house-duplex-villa-v2",
+    "sku": "TV-HSE-202",
+    "category": "house",
+    "tier": "pro",
+    "version": "v2.0",
+    "modelEngine": "house_duplex",
+    "publishedAt": "2026-12-23",
+    "featured": true,
+    "priceInr": 499,
+    "originalPriceInr": 999,
+    "rating": 4.9,
+    "image": "./images/models/house-duplex-villa.jpg",
+    "colors": {
+      "primary": "#22d3ee",
+      "accent": "#fbbf24",
+      "wall": "#d6d3d1",
+      "trim": "#1e293b"
+    },
+    "titleEn": "Luxury Duplex Sky Villa — Full Blueprint",
+    "titleHi": "लग्ज़री डुप्लेक्स स्काई विला — फ़ुल ब्लूप्रिंट",
+    "subtitleEn": "Upgraded Pro v2.0 • Infinity Pool, Structural Grid & Complete BOQ",
+    "subtitleHi": "अपग्रेडेड Pro v2.0 • इन्फिनिटी पूल, स्ट्रक्चरल ग्रिड और पूरा मटेरियल BOQ",
+    "summaryEn": "Major v2.0 upgrade over the starter villa: cantilevered dark charcoal slabs, travertine stone facades, frameless glass balconies, illuminated infinity plunge pool, column schedule, and complete electrical/plumbing blueprint details.",
+    "summaryHi": "स्टार्टर विला का बड़ा v2.0 अपग्रेड: कैंटिलीवर स्लैब, ट्रैवर्टीन स्टोन, ग्लास बालकनी, इन्फिनिटी पूल, कॉलम शेड्यूल और बिजली-प्लंबिंग के पूरे ब्लूप्रिंट।",
+    "dimensions": {
+      "length": "16.5 m (54.1 ft)",
+      "width": "13.0 m (42.6 ft)",
+      "height": "7.9 m (25.9 ft)",
+      "area": "3,150 sq.ft"
+    },
+    "specs": [
+      {
+        "labelEn": "Plot Size",
+        "labelHi": "प्लॉट साइज",
+        "value": "45 × 60 ft (2,700 sq.ft)"
+      },
+      {
+        "labelEn": "Built-up Area",
+        "labelHi": "बिल्ट-अप एरिया",
+        "value": "3,150 sq.ft (Duplex G+1)"
+      },
+      {
+        "labelEn": "Bedrooms / Baths",
+        "labelHi": "बेडरूम / बाथरूम",
+        "value": "4 BHK + Study • 4.5 Bath"
+      },
+      {
+        "labelEn": "Pool Deck",
+        "labelHi": "स्विमिंग पूल",
+        "value": "7.2m × 3.2m Infinity Edge"
+      },
+      {
+        "labelEn": "Column Grid",
+        "labelHi": "कॉलम ग्रिड",
+        "value": "16 RCC Columns (300×450mm)"
+      },
+      {
+        "labelEn": "License",
+        "labelHi": "लाइसेंस",
+        "value": "Commercial Architecture Use"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "ARC-202-PRO",
+      "scale": "1:50",
+      "revision": "Rev B (Pro Upgrade)",
+      "rooms": [
+        {
+          "name": "Double-Height Lounge",
+          "size": "6.2m × 5.0m",
+          "x": 95,
+          "y": 115,
+          "w": 240,
+          "h": 195
+        },
+        {
+          "name": "Island Kitchen + Dining",
+          "size": "5.4m × 4.2m",
+          "x": 335,
+          "y": 115,
+          "w": 195,
+          "h": 155
+        },
+        {
+          "name": "Master Suite",
+          "size": "4.8m × 4.2m",
+          "x": 95,
+          "y": 310,
+          "w": 180,
+          "h": 155
+        },
+        {
+          "name": "Guest Suite",
+          "size": "3.8m × 3.6m",
+          "x": 275,
+          "y": 310,
+          "w": 135,
+          "h": 155
+        },
+        {
+          "name": "Infinity Pool Deck",
+          "size": "7.2m × 3.2m",
+          "x": 410,
+          "y": 270,
+          "w": 135,
+          "h": 195
+        }
+      ]
+    },
+    "bom": [
+      {
+        "item": "TMT Steel Rebar (Fe550D)",
+        "spec": "8mm–20mm Structural",
+        "qty": "11.4 Tons",
+        "est": "₹7.8L approx"
+      },
+      {
+        "item": "RCC Concrete (M25)",
+        "spec": "Columns, Beams, Cantilever",
+        "qty": "118 m³",
+        "est": "₹6.5L approx"
+      },
+      {
+        "item": "Travertine Stone Cladding",
+        "spec": "20mm Honed Panels",
+        "qty": "165 m²",
+        "est": "₹4.1L approx"
+      },
+      {
+        "item": "Toughened Glass Balustrade",
+        "spec": "12mm Laminated Frameless",
+        "qty": "38 r.m",
+        "est": "₹2.3L approx"
+      },
+      {
+        "item": "Pool Filtration & LED",
+        "spec": "Infinity Overflow System",
+        "qty": "1 Set",
+        "est": "₹3.4L approx"
+      }
+    ],
+    "deliverables": [
+      "Detailed Multi-Floor 3D Model (.OBJ / Exploded View)",
+      "Pro Architectural Blueprint Sheet (.SVG)",
+      "Complete Structural Column & BOQ Estimate (.JSON)",
+      "Electrical & Plumbing Zones Specification",
+      "Commercial Client Presentation License"
+    ],
+    "changelog": [
+      {
+        "version": "v2.0",
+        "date": "2026-12-23",
+        "noteEn": "Upgraded from v1.0 with cantilever slabs, infinity pool, structural BOQ & commercial license.",
+        "noteHi": "v1.0 से अपग्रेड: कैंटिलीवर स्लैब, इन्फिनिटी पूल, पूरा BOQ और कमर्शियल लाइसेंस।"
+      }
+    ],
+    "upgradeSlug": "house-solar-eco-v3",
+    "estimatedBuildCostInr": 6800000,
+    "manufacturingSteps": [
+      {
+        "part": "Cantilever RCC Grid",
+        "method": "16 reinforced columns (300×450mm) with post-tensioned beams",
+        "tool": "Laser Theodolite, Pump"
+      },
+      {
+        "part": "Infinity Pool Basin",
+        "method": "Waterproof gunite concrete shell + overflow weir + epoxy mosaic",
+        "tool": "Shotcrete Sprayer"
+      },
+      {
+        "part": "Travertine Cladding",
+        "method": "Mechanical dry-cladding with SS brackets & recessed LED channels",
+        "tool": "Diamond Cutter, Anchor Drill"
+      }
+    ]
+  },
+  {
+    "slug": "house-solar-eco-v3",
+    "sku": "TV-HSE-303",
+    "category": "house",
+    "tier": "master",
+    "version": "v3.0",
+    "modelEngine": "house_solar",
+    "publishedAt": "2026-12-23",
+    "featured": false,
+    "priceInr": 1299,
+    "originalPriceInr": 2499,
+    "rating": 5,
+    "image": "./images/models/house-solar-eco.jpg",
+    "colors": {
+      "primary": "#34d399",
+      "accent": "#22d3ee",
+      "wall": "#475569",
+      "trim": "#0f172a"
+    },
+    "titleEn": "Smart Solar Eco-Bungalow — Master Pack",
+    "titleHi": "स्मार्ट सोलर इको-बंगला — मास्टर पैक",
+    "subtitleEn": "Master v3.0 • 12kW Solar Roof Array, EV Carport & Rainwater Engineering",
+    "subtitleHi": "मास्टर v3.0 • 12kW सोलर रूफ़, EV कारपोर्ट और रेनवॉटर हार्वेस्टिंग",
+    "summaryEn": "Net-zero engineering flagship: tilted rooftop photovoltaic canopy, biophilic green living wall, timber lounge deck, 7.4kW EV fast-charge carport, greywater recycling diagram, and full MEP + steel schedule.",
+    "summaryHi": "नेट-ज़ीरो स्मार्ट इंजीनियरिंग मॉडल: सोलर पैनल रूफ़, ग्रीन वर्टिकल गार्डन वॉल, टिम्बर डेक, EV चार्जिंग कारपोर्ट और पूरा MEP/स्टील शेड्यूल।",
+    "dimensions": {
+      "length": "18.2 m (59.7 ft)",
+      "width": "12.4 m (40.7 ft)",
+      "height": "6.4 m (21.0 ft)",
+      "area": "2,860 sq.ft"
+    },
+    "specs": [
+      {
+        "labelEn": "Solar Capacity",
+        "labelHi": "सोलर क्षमता",
+        "value": "12.6 kW (28 × 450W Mono)"
+      },
+      {
+        "labelEn": "Battery Storage",
+        "labelHi": "बैटरी बैकअप",
+        "value": "20 kWh LiFePO4 Wall Pack"
+      },
+      {
+        "labelEn": "Rainwater Tank",
+        "labelHi": "रेनवॉटर टैंक",
+        "value": "14,000 L Underground"
+      },
+      {
+        "labelEn": "EV Charger Bay",
+        "labelHi": "EV चार्जर",
+        "value": "7.4 kW Type-2 AC Wallbox"
+      },
+      {
+        "labelEn": "Roof Pitch",
+        "labelHi": "रूफ़ झुकाव",
+        "value": "18° South-Facing Optimal"
+      },
+      {
+        "labelEn": "License",
+        "labelHi": "लाइसेंस",
+        "value": "Full Studio + Construction Use"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "ARC-303-MST",
+      "scale": "1:50",
+      "revision": "Rev C (Master Net-Zero)",
+      "rooms": [
+        {
+          "name": "Solar Living Atrium",
+          "size": "6.8m × 4.6m",
+          "x": 95,
+          "y": 115,
+          "w": 245,
+          "h": 175
+        },
+        {
+          "name": "Timber Deck & Firepit",
+          "size": "6.0m × 3.4m",
+          "x": 95,
+          "y": 290,
+          "w": 245,
+          "h": 175
+        },
+        {
+          "name": "Bio-Wall Master Wing",
+          "size": "5.2m × 4.4m",
+          "x": 340,
+          "y": 115,
+          "w": 120,
+          "h": 175
+        },
+        {
+          "name": "EV Carport + Battery",
+          "size": "5.6m × 3.8m",
+          "x": 460,
+          "y": 115,
+          "w": 90,
+          "h": 350
+        },
+        {
+          "name": "Rainwater Plant & Kitchen",
+          "size": "4.8m × 3.6m",
+          "x": 340,
+          "y": 290,
+          "w": 120,
+          "h": 175
+        }
+      ]
+    },
+    "bom": [
+      {
+        "item": "Bifacial Solar Panels (450W)",
+        "spec": "N-Type Monocrystalline",
+        "qty": "28 Units",
+        "est": "₹3.9L approx"
+      },
+      {
+        "item": "Hybrid Solar Inverter",
+        "spec": "12 kW Three-Phase MPPT",
+        "qty": "1 Unit",
+        "est": "₹1.8L approx"
+      },
+      {
+        "item": "Vertical Garden Hydro Frame",
+        "spec": "Drip-irrigated Stainless",
+        "qty": "24 m²",
+        "est": "₹1.4L approx"
+      },
+      {
+        "item": "Thermo-Treated Timber Deck",
+        "spec": "Anti-slip Exterior Grade",
+        "qty": "36 m²",
+        "est": "₹1.6L approx"
+      },
+      {
+        "item": "EV Type-2 Wallbox",
+        "spec": "7.4 kW Smart RFID",
+        "qty": "1 Unit",
+        "est": "₹0.55L approx"
+      }
+    ],
+    "deliverables": [
+      "Master Exploded 3D Model (.OBJ — roof, solar, structure)",
+      "CAD-Grade Solar + Floor Blueprint (.SVG)",
+      "Full Net-Zero Electrical & Rainwater BOM (.JSON)",
+      "Steel Roof Truss Span & Tilt Specs",
+      "Full Commercial & Resale-Ready Studio License"
+    ],
+    "changelog": [
+      {
+        "version": "v3.0",
+        "date": "2026-12-23",
+        "noteEn": "Added 12.6kW solar canopy array, EV charging carport & net-zero BOM.",
+        "noteHi": "12.6kW सोलर कैनोपी, EV चार्जिंग कारपोर्ट और नेट-ज़ीरो BOM जोड़ा गया।"
+      }
+    ],
+    "upgradeSlug": null,
+    "estimatedBuildCostInr": 9500000,
+    "manufacturingSteps": [
+      {
+        "part": "Tilted Solar Canopy",
+        "method": "South-facing 18° galvanized steel truss supporting 28 bifacial panels",
+        "tool": "Torque Wrench, DC Crimper"
+      },
+      {
+        "part": "Biophilic Living Wall",
+        "method": "Stainless mesh frame + drip hydroponic lines + moisture sensors",
+        "tool": "Manifold Pump, Controller"
+      },
+      {
+        "part": "20kWh Storage & EV Bay",
+        "method": "Wall-mount hybrid MPPT inverter + LiFePO4 racks + Type-2 EV wallbox",
+        "tool": "Megger Tester, Busbar"
+      }
+    ]
+  },
+  {
+    "slug": "car-aerolite-ev-v1",
+    "sku": "TV-CAR-101",
+    "category": "car",
+    "tier": "free",
+    "version": "v1.0",
+    "modelEngine": "car_coupe",
+    "publishedAt": "2026-12-23",
+    "featured": true,
+    "priceInr": 0,
+    "originalPriceInr": 0,
+    "rating": 4.9,
+    "image": "./images/models/car-aerolite-ev.jpg",
+    "colors": {
+      "primary": "#cbd5e1",
+      "accent": "#22d3ee",
+      "body": "#94a3b8",
+      "caliper": "#22d3ee"
+    },
+    "titleEn": "AeroLite EV City Coupe",
+    "titleHi": "एयरोलाइट EV सिटी कूपे कार",
+    "subtitleEn": "Free Starter 3D EV Car Model + Orthographic Silhouette Blueprint",
+    "subtitleHi": "फ़्री स्टार्टर 3D इलेक्ट्रिक कार और साइड/टॉप ब्लूप्रिंट",
+    "summaryEn": "Download your first electric car 3D model free! Smooth fastback city coupe profile with panoramic glass roof, LED lightbar, 19-inch aero wheels, and accurate wheelbase dimensions.",
+    "summaryHi": "अपना पहला इलेक्ट्रिक कार 3D मॉडल फ़्री में डाउनलोड करें! एयरोडायनामिक बॉडी, पैनोरमिक ग्लास रूफ़, LED हेडलाइट बार और असली व्हीलबेस माप।",
+    "dimensions": {
+      "length": "4,320 mm",
+      "width": "1,860 mm",
+      "height": "1,340 mm",
+      "wheelbase": "2,720 mm"
+    },
+    "specs": [
+      {
+        "labelEn": "Powertrain",
+        "labelHi": "पावरट्रेन",
+        "value": "Single Motor RWD (185 kW)"
+      },
+      {
+        "labelEn": "Battery Pack",
+        "labelHi": "बैटरी पैक",
+        "value": "64 kWh Underfloor LFP"
+      },
+      {
+        "labelEn": "Drag Coefficient",
+        "labelHi": "एयरो ड्रैग (Cd)",
+        "value": "0.21 Cd"
+      },
+      {
+        "labelEn": "Wheel Size",
+        "labelHi": "व्हील साइज",
+        "value": "19\" Aero Alloy"
+      },
+      {
+        "labelEn": "Range (WLTP)",
+        "labelHi": "रेंज",
+        "value": "460 km"
+      },
+      {
+        "labelEn": "License",
+        "labelHi": "लाइसेंस",
+        "value": "Free Study & Render"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "AUT-101-R1",
+      "scale": "1:20",
+      "revision": "Rev A (Free Starter)",
+      "wheelbaseMm": 2720,
+      "lengthMm": 4320,
+      "heightMm": 1340,
+      "clearanceMm": 135,
+      "drivetrain": "Single Motor RWD • 64 kWh LFP"
+    },
+    "bom": [
+      {
+        "item": "Aluminum Unibody Shell",
+        "spec": "6061-T6 Stamped Panels",
+        "qty": "1 Body",
+        "est": "Pro sheet available"
+      },
+      {
+        "item": "Underfloor Battery Tray",
+        "spec": "64 kWh Liquid-Cooled",
+        "qty": "1 Pack",
+        "est": "Pro sheet available"
+      },
+      {
+        "item": "Aero Alloy Wheel Set",
+        "spec": "19×8J Forged",
+        "qty": "4 Units",
+        "est": "Pro sheet available"
+      }
+    ],
+    "deliverables": [
+      "3D EV Coupe Mesh Export (.OBJ — live generated)",
+      "Orthographic Side & Top Blueprint (.SVG)",
+      "Exterior Dimension & Battery Specs (.JSON)",
+      "Personal Learning License (.TXT)"
+    ],
+    "changelog": [
+      {
+        "version": "v1.0",
+        "date": "2026-12-23",
+        "noteEn": "First free EV coupe model uploaded with blueprint SVG & dimension sheet.",
+        "noteHi": "पहला फ़्री EV कूपे मॉडल, ब्लूप्रिंट SVG और डायमेंशन शीट के साथ।"
+      }
+    ],
+    "upgradeSlug": "car-apex-gtx-v2",
+    "estimatedBuildCostInr": 1450000,
+    "manufacturingSteps": [
+      {
+        "part": "Aluminum Unibody",
+        "method": "6061-T6 sheet stamping + robotic MIG/friction-stir welding",
+        "tool": "Hydraulic Press, Welding Cell"
+      },
+      {
+        "part": "64kWh Battery Tray",
+        "method": "LFP prismatic cells + thermal paste + liquid cold-plate housing",
+        "tool": "Laser Welder, BMS Rig"
+      },
+      {
+        "part": "Final Trim & Calibration",
+        "method": "Glass roof urethane bonding + LED matrix alignment + Dyno test",
+        "tool": "Robotic Arm, ADAS Rig"
+      }
+    ]
+  },
+  {
+    "slug": "car-apex-gtx-v2",
+    "sku": "TV-CAR-202",
+    "category": "car",
+    "tier": "pro",
+    "version": "v2.0",
+    "modelEngine": "car_supercar",
+    "publishedAt": "2026-12-23",
+    "featured": true,
+    "priceInr": 699,
+    "originalPriceInr": 1399,
+    "rating": 4.9,
+    "image": "./images/models/car-apex-gtx.jpg",
+    "colors": {
+      "primary": "#22d3ee",
+      "accent": "#a78bfa",
+      "body": "#0f172a",
+      "caliper": "#06b6d4"
+    },
+    "titleEn": "Apex GT-X Electric Hypercar — Aero Pack",
+    "titleHi": "एपेक्स GT-X इलेक्ट्रिक सुपरकार — एयरो पैक",
+    "subtitleEn": "Upgraded Pro v2.0 • Carbon Monocoque, Diffuser & Dual-Motor Schematics",
+    "subtitleHi": "अपग्रेडेड Pro v2.0 • कार्बन मोनोकॉक, रियर डिफ्यूज़र और डुअल-मोटर ब्लूप्रिंट",
+    "summaryEn": "Track-focused electric hypercar v2.0 featuring forged carbon aero ducts, active rear wing geometry, visible exploded battery chassis, cyan ceramic brake calipers, and complete drivetrain schematics.",
+    "summaryHi": "ट्रैक के लिए तैयार इलेक्ट्रिक सुपरकार v2.0: कार्बन फाइबर एयरो वेंट्स, एक्टिव रियर विंग, एक्सप्लोडेड बैटरी चेसिस और पूरे ड्राइवट्रेन स्पेक्स।",
+    "dimensions": {
+      "length": "4,740 mm",
+      "width": "2,010 mm",
+      "height": "1,195 mm",
+      "wheelbase": "2,745 mm"
+    },
+    "specs": [
+      {
+        "labelEn": "Power Output",
+        "labelHi": "पावर आउटपुट",
+        "value": "940 kW (1,260 HP) Quad-Motor"
+      },
+      {
+        "labelEn": "0–100 km/h",
+        "labelHi": "0–100 स्पीड",
+        "value": "1.98 seconds"
+      },
+      {
+        "labelEn": "Top Speed",
+        "labelHi": "टॉप स्पीड",
+        "value": "362 km/h"
+      },
+      {
+        "labelEn": "Downforce @ 250",
+        "labelHi": "डाउनफ़ोर्स",
+        "value": "680 kg Active Aero"
+      },
+      {
+        "labelEn": "Battery Voltage",
+        "labelHi": "बैटरी वोल्टेज",
+        "value": "800V SiC Architecture (120 kWh)"
+      },
+      {
+        "labelEn": "License",
+        "labelHi": "लाइसेंस",
+        "value": "Commercial Game / Viz License"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "AUT-202-PRO",
+      "scale": "1:18",
+      "revision": "Rev B (Pro Aero Pack)",
+      "wheelbaseMm": 2745,
+      "lengthMm": 4740,
+      "heightMm": 1195,
+      "clearanceMm": 95,
+      "drivetrain": "800V Quad-Motor AWD • Active Aero"
+    },
+    "bom": [
+      {
+        "item": "Carbon-Kevlar Monocoque",
+        "spec": "Autoclave Pre-Preg 3K",
+        "qty": "1 Tub",
+        "est": "Engineering BOM"
+      },
+      {
+        "item": "800V SiC Dual Inverters",
+        "spec": "Silicon Carbide MOSFET",
+        "qty": "2 Units",
+        "est": "Engineering BOM"
+      },
+      {
+        "item": "Carbon-Ceramic Discs",
+        "spec": "410mm Front / 390mm Rear",
+        "qty": "4 Rotors",
+        "est": "Engineering BOM"
+      },
+      {
+        "item": "Active Hydraulic Wing",
+        "spec": "12°–38° DRS Pitch",
+        "qty": "1 Assembly",
+        "est": "Engineering BOM"
+      }
+    ],
+    "deliverables": [
+      "Detailed Supercar 3D Model (.OBJ + Exploded Chassis)",
+      "Multi-View Aero Orthographic Blueprint (.SVG)",
+      "800V Drivetrain & Suspension Geometry (.JSON)",
+      "Material & Torque Specification Table",
+      "Commercial Rendering & Game Asset License"
+    ],
+    "changelog": [
+      {
+        "version": "v2.0",
+        "date": "2026-12-23",
+        "noteEn": "Added active rear wing, ceramic brake calipers, 800V battery layout & aero blueprint.",
+        "noteHi": "एक्टिव रियर विंग, सेरेमिक ब्रेक, 800V बैटरी लेआउट और एयरो ब्लूप्रिंट जोड़ा गया।"
+      }
+    ],
+    "upgradeSlug": "car-nomad-4x4-v3",
+    "estimatedBuildCostInr": 8500000,
+    "manufacturingSteps": [
+      {
+        "part": "Carbon Monocoque",
+        "method": "Pre-preg 3K carbon layup + vacuum bagging + autoclave cure at 180°C",
+        "tool": "Autoclave, CNC Mold"
+      },
+      {
+        "part": "800V Quad Drivetrain",
+        "method": "Hairpin copper motor winding + SiC MOSFET inverter assembly",
+        "tool": "Coil Winder, Oil Cooler"
+      },
+      {
+        "part": "Active Aero & Brakes",
+        "method": "Hydraulic DRS rear wing calibration + 410mm carbon-ceramic rotors",
+        "tool": "Wind Tunnel Rig, Torque Bench"
+      }
+    ]
+  },
+  {
+    "slug": "car-nomad-4x4-v3",
+    "sku": "TV-CAR-303",
+    "category": "car",
+    "tier": "master",
+    "version": "v3.0",
+    "modelEngine": "car_suv",
+    "publishedAt": "2026-12-23",
+    "featured": false,
+    "priceInr": 1499,
+    "originalPriceInr": 2999,
+    "rating": 5,
+    "image": "./images/models/car-nomad-4x4.jpg",
+    "colors": {
+      "primary": "#f59e0b",
+      "accent": "#fb7185",
+      "body": "#6b6e65",
+      "caliper": "#f59e0b"
+    },
+    "titleEn": "Nomad 4x4 Overland EV SUV — Master Pack",
+    "titleHi": "नोमैड 4x4 ओवरलैंड EV SUV — मास्टर पैक",
+    "subtitleEn": "Master v3.0 • Ladder Frame, Long-Travel Suspension & Expedition Rack",
+    "subtitleHi": "मास्टर v3.0 • लैडर फ़्रेम चेसिस, ऑफ़-रोड सस्पेंशन और एक्सपीडिशन रैक",
+    "summaryEn": "Heavy-duty electric adventure SUV engineered with matte titanium armor panels, steel winch bumper, roof expedition rack with LED bar, beadlock wheels, 320mm ground clearance, and full mechanical BOM.",
+    "summaryHi": "ऑफ़-रोड इलेक्ट्रिक SUV मास्टर पैक: टाइटेनियम बॉडी, स्टील विंच बम्पर, LED रूफ़ रैक, बीडलॉक टायर, 320mm ग्राउंड क्लीयरेंस और पूरा मैकेनिकल BOM।",
+    "dimensions": {
+      "length": "4,980 mm",
+      "width": "2,060 mm",
+      "height": "1,940 mm",
+      "wheelbase": "2,980 mm"
+    },
+    "specs": [
+      {
+        "labelEn": "Drive System",
+        "labelHi": "ड्राइव सिस्टम",
+        "value": "Independent 4-Motor Torque Vector"
+      },
+      {
+        "labelEn": "Battery Capacity",
+        "labelHi": "बैटरी क्षमता",
+        "value": "142 kWh Armored Pack"
+      },
+      {
+        "labelEn": "Ground Clearance",
+        "labelHi": "ग्राउंड क्लीयरेंस",
+        "value": "320 mm (Air Adjustable)"
+      },
+      {
+        "labelEn": "Wading Depth",
+        "labelHi": "वाटर वेडिंग",
+        "value": "950 mm IP68 Sealed"
+      },
+      {
+        "labelEn": "Approach / Departure",
+        "labelHi": "एप्रोच एंगल",
+        "value": "38° / 34°"
+      },
+      {
+        "labelEn": "License",
+        "labelHi": "लाइसेंस",
+        "value": "Full Commercial & Manufacturing Ref"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "AUT-303-MST",
+      "scale": "1:20",
+      "revision": "Rev C (Master Overland)",
+      "wheelbaseMm": 2980,
+      "lengthMm": 4980,
+      "heightMm": 1940,
+      "clearanceMm": 320,
+      "drivetrain": "4-Motor Torque Vector • 142 kWh IP68"
+    },
+    "bom": [
+      {
+        "item": "Hydroformed Steel Ladder Frame",
+        "spec": "Dual-Rail Box Section",
+        "qty": "1 Chassis",
+        "est": "Full CAD Spec"
+      },
+      {
+        "item": "Beadlock All-Terrain Wheels",
+        "spec": "18\" Bronze + 35\" Tires",
+        "qty": "5 Sets",
+        "est": "Full CAD Spec"
+      },
+      {
+        "item": "Expedition Roof Rack + Lightbar",
+        "spec": "250kg Dynamic Load",
+        "qty": "1 Assembly",
+        "est": "Full CAD Spec"
+      },
+      {
+        "item": "Electric Recovery Winch",
+        "spec": "12,000 lb Synthetic Rope",
+        "qty": "1 Unit",
+        "est": "Full CAD Spec"
+      }
+    ],
+    "deliverables": [
+      "Master Exploded 4x4 3D Model (.OBJ — body, rack, frame, wheels)",
+      "CAD Elevation & Clearance Blueprint (.SVG)",
+      "Suspension Travel & Thermal Pack BOM (.JSON)",
+      "Full Commercial & Production Reference License"
+    ],
+    "changelog": [
+      {
+        "version": "v3.0",
+        "date": "2026-12-23",
+        "noteEn": "Released flagship 4x4 overland EV with armored frame & roof rack engineering.",
+        "noteHi": "फ्लैगशिप 4x4 ओवरलैंड EV SUV आर्मर्ड फ़्रेम और रूफ़ रैक के साथ जारी।"
+      }
+    ],
+    "upgradeSlug": null,
+    "estimatedBuildCostInr": 5200000,
+    "manufacturingSteps": [
+      {
+        "part": "Ladder Frame Chassis",
+        "method": "Hydroformed box-section steel rails + robotic TIG gusset welds",
+        "tool": "Tube Hydroformer, Weld Jig"
+      },
+      {
+        "part": "IP68 Armored Battery",
+        "method": "Titanium bash skid plate + dual-seal gasketed 142kWh module pack",
+        "tool": "Pressure Leak Chamber"
+      },
+      {
+        "part": "Overland Rack & Air Susp",
+        "method": "Long-travel airbag struts + anodized roof rack + 12,000 lb winch mount",
+        "tool": "Alignment Rack, Press"
+      }
+    ]
+  },
+  {
+    "slug": "elec-esp32-sensor-v1",
+    "sku": "TV-ELC-101",
+    "category": "electronics",
+    "tier": "free",
+    "version": "v1.0",
+    "modelEngine": "pcb_esp32",
+    "publishedAt": "2026-12-23",
+    "featured": true,
+    "priceInr": 0,
+    "originalPriceInr": 0,
+    "rating": 4.9,
+    "image": "./images/models/elec-esp32-sensor.jpg",
+    "colors": {
+      "primary": "#34d399",
+      "accent": "#38bdf8",
+      "pcb": "#0f3d5e",
+      "metal": "#d4af37"
+    },
+    "titleEn": "ESP32 Smart IoT Sensor Core PCB",
+    "titleHi": "ESP32 स्मार्ट IoT सेंसर कोर PCB",
+    "subtitleEn": "Free Starter 3D Electronic Part + Pinout & PCB Outline Blueprint",
+    "subtitleHi": "फ़्री स्टार्टर 3D इलेक्ट्रॉनिक पार्ट, पिनआउट और PCB ब्लूप्रिंट",
+    "summaryEn": "Start building IoT hardware free! Compact 2-layer ESP32-S3 microcontroller board featuring USB-C port, RF shield module, PCB meander antenna, gold ENIG header pins, and complete GPIO pinout reference.",
+    "summaryHi": "अपना IoT प्रोजेक्ट फ़्री में शुरू करें! USB-C पोर्ट, RF शील्ड, एंटीना और गोल्ड हेडर पिन के साथ 2-लेयर ESP32 PCB का 3D मॉडल और पिनआउट ब्लूप्रिंट।",
+    "dimensions": {
+      "length": "52.0 mm",
+      "width": "28.0 mm",
+      "height": "7.2 mm",
+      "layers": "2-Layer FR4"
+    },
+    "specs": [
+      {
+        "labelEn": "MCU Core",
+        "labelHi": "मुख्य चिप",
+        "value": "Dual-Core Wi-Fi + BLE 5.0 (240 MHz)"
+      },
+      {
+        "labelEn": "PCB Stackup",
+        "labelHi": "PCB लेयर",
+        "value": "2-Layer FR4 • 1.6mm • ENIG Gold"
+      },
+      {
+        "labelEn": "Power Input",
+        "labelHi": "पावर इनपुट",
+        "value": "5V USB-C → 3.3V LDO (800mA)"
+      },
+      {
+        "labelEn": "GPIO Headers",
+        "labelHi": "GPIO पिन",
+        "value": "20 Pins (2.54mm Pitch)"
+      },
+      {
+        "labelEn": "Mounting Holes",
+        "labelHi": "माउंटिंग होल",
+        "value": "4 × M2.5 Plated Corner Pads"
+      },
+      {
+        "labelEn": "License",
+        "labelHi": "लाइसेंस",
+        "value": "Free Maker & Education"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "PCB-101-R1",
+      "scale": "2:1",
+      "revision": "Rev A (Free Starter)",
+      "boardW": 52,
+      "boardH": 28,
+      "layers": 2,
+      "chip": "ESP32-S3-WROOM",
+      "pins": [
+        "3V3",
+        "EN",
+        "GPIO1",
+        "GPIO2",
+        "SDA",
+        "SCL",
+        "TX",
+        "RX",
+        "GND",
+        "5V"
+      ]
+    },
+    "bom": [
+      {
+        "item": "U1 — Wi-Fi/BLE RF Module",
+        "spec": "ESP32-S3-WROOM-1",
+        "qty": "1 pcs",
+        "est": "₹280"
+      },
+      {
+        "item": "J1 — USB Type-C Port",
+        "spec": "16-Pin SMD Mid-Mount",
+        "qty": "1 pcs",
+        "est": "₹25"
+      },
+      {
+        "item": "U2 — 3.3V Voltage Regulator",
+        "spec": "AMS1117-3.3 SOT-223",
+        "qty": "1 pcs",
+        "est": "₹12"
+      }
+    ],
+    "deliverables": [
+      "3D PCB Component Assembly (.OBJ — live generated)",
+      "2D PCB Outline & Pinout Blueprint (.SVG)",
+      "Quick Electrical Spec & Pin Table (.JSON)",
+      "Maker Educational License (.TXT)"
+    ],
+    "changelog": [
+      {
+        "version": "v1.0",
+        "date": "2026-12-23",
+        "noteEn": "Free starter ESP32 IoT module released with PCB pinout SVG.",
+        "noteHi": "फ़्री स्टार्टर ESP32 IoT मॉड्यूल PCB पिनआउट SVG के साथ जारी।"
+      }
+    ],
+    "upgradeSlug": "elec-edge-ai-board-v2",
+    "estimatedBuildCostInr": 650,
+    "manufacturingSteps": [
+      {
+        "part": "2-Layer FR4 Bare Board",
+        "method": "Photolithography etching + CNC drilling + ENIG gold plating",
+        "tool": "UV Plotter, CNC Drill"
+      },
+      {
+        "part": "SMD Pick & Place",
+        "method": "Solder paste stencil + ESP32/USB-C placement + reflow oven profile",
+        "tool": "Stencil Printer, Reflow Oven"
+      },
+      {
+        "part": "Firmware & QA Test",
+        "method": "USB flashing + Wi-Fi/BLE RSSI sweep + 3.3V current check",
+        "tool": "Multimeter, Spectrum Rig"
+      }
+    ]
+  },
+  {
+    "slug": "elec-edge-ai-board-v2",
+    "sku": "TV-ELC-202",
+    "category": "electronics",
+    "tier": "pro",
+    "version": "v2.0",
+    "modelEngine": "pcb_ai_board",
+    "publishedAt": "2026-12-23",
+    "featured": true,
+    "priceInr": 399,
+    "originalPriceInr": 799,
+    "rating": 4.9,
+    "image": "./images/models/elec-edge-ai-board.jpg",
+    "colors": {
+      "primary": "#818cf8",
+      "accent": "#22d3ee",
+      "pcb": "#111827",
+      "metal": "#cbd5e1"
+    },
+    "titleEn": "QuadCore Edge AI Compute Board — 6-Layer PCB",
+    "titleHi": "क्वाडकोर एज AI कंप्यूट बोर्ड — 6-लेयर PCB",
+    "subtitleEn": "Upgraded Pro v2.0 • Finned Heatsink, Dual CSI & Full Power Schematic",
+    "subtitleHi": "अपग्रेडेड Pro v2.0 • हीटसिंक, डुअल कैमरा पोर्ट और फ़ुल पावर स्कीमैटिक",
+    "summaryEn": "Pro-grade single-board AI computer upgraded to 6-layer impedance-controlled PCB: anodized aluminum finned heatsink, dual MIPI-CSI camera interfaces, Gigabit Ethernet, solid capacitors, and complete SMD BOM.",
+    "summaryHi": "6-लेयर हाई-स्पीड AI कंप्यूट बोर्ड: एल्यूमीनियम हीटसिंक, डुअल कैमरा CSI पोर्ट, गीगाबिट ईथरनेट, सॉलिड कैपेसिटर और पूरी SMD BOM लिस्ट।",
+    "dimensions": {
+      "length": "92.0 mm",
+      "width": "68.0 mm",
+      "height": "22.5 mm",
+      "layers": "6-Layer High-Tg"
+    },
+    "specs": [
+      {
+        "labelEn": "NPU Performance",
+        "labelHi": "NPU पावर",
+        "value": "16 TOPS INT8 Neural Accelerator"
+      },
+      {
+        "labelEn": "Stackup Impedance",
+        "labelHi": "इम्पीडेंस कंट्रोल",
+        "value": "6-Layer • 90Ω Diff USB/CSI"
+      },
+      {
+        "labelEn": "Memory Bus",
+        "labelHi": "रैम बस",
+        "value": "8 GB LPDDR5 (6400 MT/s)"
+      },
+      {
+        "labelEn": "Thermal Block",
+        "labelHi": "हीटसिंक",
+        "value": "CNC Anodized 6063 Finned (18W)"
+      },
+      {
+        "labelEn": "Power Rails",
+        "labelHi": "पावर रेल",
+        "value": "12V/5V/3.3V/1.8V/0.85V Buck"
+      },
+      {
+        "labelEn": "License",
+        "labelHi": "लाइसेंस",
+        "value": "Commercial Enclosure & Proto Use"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "PCB-202-PRO",
+      "scale": "1.5:1",
+      "revision": "Rev B (6-Layer Pro)",
+      "boardW": 92,
+      "boardH": 68,
+      "layers": 6,
+      "chip": "QUAD-AI NPU 16T",
+      "pins": [
+        "12V",
+        "5V",
+        "3V3",
+        "CSI0",
+        "CSI1",
+        "ETH",
+        "USB3",
+        "UART",
+        "I2C",
+        "GND"
+      ]
+    },
+    "bom": [
+      {
+        "item": "U1 — Edge AI SoC / NPU",
+        "spec": "BGA-624 16 TOPS",
+        "qty": "1 pcs",
+        "est": "₹3,450"
+      },
+      {
+        "item": "HS1 — Finned Heatsink",
+        "spec": "CNC 6063-T5 Black",
+        "qty": "1 pcs",
+        "est": "₹290"
+      },
+      {
+        "item": "C1–C4 — Solid Polymer Caps",
+        "spec": "470µF 16V Low-ESR",
+        "qty": "4 pcs",
+        "est": "₹120"
+      },
+      {
+        "item": "J2/J3 — MIPI-CSI Connectors",
+        "spec": "22-Pin 0.5mm Pitch FPC",
+        "qty": "2 pcs",
+        "est": "₹90"
+      }
+    ],
+    "deliverables": [
+      "6-Layer Board + Heatsink 3D Model (.OBJ — Exploded View)",
+      "Full Power-Rail & Stackup Blueprint (.SVG)",
+      "Complete SMD BOM with Part Specifications (.JSON)",
+      "Thermal Clearance & Mounting Guide",
+      "Commercial Prototyping License"
+    ],
+    "changelog": [
+      {
+        "version": "v2.0",
+        "date": "2026-12-23",
+        "noteEn": "Upgraded to 6-layer impedance stackup, CNC heatsink & dual camera ports.",
+        "noteHi": "6-लेयर PCB, CNC हीटसिंक और डुअल कैमरा पोर्ट में अपग्रेड।"
+      }
+    ],
+    "upgradeSlug": "elec-drone-fc-v3",
+    "estimatedBuildCostInr": 7500,
+    "manufacturingSteps": [
+      {
+        "part": "6-Layer Impedance PCB",
+        "method": "Controlled 90Ω differential pair lamination + laser micro-vias",
+        "tool": "Lamination Press, X-Ray"
+      },
+      {
+        "part": "BGA SoC & Polymer Caps",
+        "method": "High-precision pick-and-place + nitrogen reflow + X-ray ball inspection",
+        "tool": "BGA Rework, AOI Camera"
+      },
+      {
+        "part": "CNC Heatsink Mounting",
+        "method": "Anodized 6063 fin machining + phase-change thermal pad torqueing",
+        "tool": "5-Axis CNC Mill"
+      }
+    ]
+  },
+  {
+    "slug": "elec-drone-fc-v3",
+    "sku": "TV-ELC-303",
+    "category": "electronics",
+    "tier": "master",
+    "version": "v3.0",
+    "modelEngine": "pcb_drone_stack",
+    "publishedAt": "2026-12-23",
+    "featured": false,
+    "priceInr": 999,
+    "originalPriceInr": 1999,
+    "rating": 5,
+    "image": "./images/models/elec-drone-fc.jpg",
+    "colors": {
+      "primary": "#f59e0b",
+      "accent": "#34d399",
+      "pcb": "#064e3b",
+      "metal": "#d97706"
+    },
+    "titleEn": "BLDC Drone FC + 4-in-1 ESC Stack — Master Kit",
+    "titleHi": "BLDC ड्रोन फ़्लाइट कंट्रोलर + ESC स्टैक — मास्टर",
+    "subtitleEn": "Master v3.0 • Dual-Board 60A MOSFET Array, Brass Standoffs & Wiring Map",
+    "subtitleHi": "मास्टर v3.0 • डुअल-बोर्ड 60A MOSFET, ब्रास स्टैंडऑफ़ और वायरिंग ब्लूप्रिंट",
+    "summaryEn": "Complete autonomous UAV electronics stack: upper STM32H7 Flight Controller PCB with dual IMU gyro isolation, lower 60A 4-in-1 BLDC MOSFET ESC board with heavy copper battery pads, toroidal inductor coil, and brass hex standoff hardware.",
+    "summaryHi": "ऑटोनॉमस ड्रोन इलेक्ट्रॉनिक्स मास्टर किट: ऊपर STM32H7 फ़्लाइट कंट्रोलर, नीचे 60A 4-in-1 ESC बोर्ड, कॉपर पावर पैड, कॉइल और पूरी वायरिंग डिटेल्स।",
+    "dimensions": {
+      "length": "45.0 mm",
+      "width": "45.0 mm",
+      "height": "20.5 mm",
+      "layers": "8-Layer (3oz Cu)"
+    },
+    "specs": [
+      {
+        "labelEn": "Flight MCU",
+        "labelHi": "फ़्लाइट चिप",
+        "value": "STM32H743 (480 MHz) + Dual Gyro"
+      },
+      {
+        "labelEn": "ESC Continuous",
+        "labelHi": "ESC करंट",
+        "value": "4 × 60A (80A Burst) • 6S LiPo"
+      },
+      {
+        "labelEn": "Copper Weight",
+        "labelHi": "कॉपर थिकनेस",
+        "value": "3 oz Heavy Copper ESC Layer"
+      },
+      {
+        "labelEn": "Mount Pattern",
+        "labelHi": "माउंटिंग पैटर्न",
+        "value": "30.5 × 30.5 mm (M3 Brass Hex)"
+      },
+      {
+        "labelEn": "Telemetry",
+        "labelHi": "टेलीमेट्री",
+        "value": "CAN / MAVLink / Blackbox 128MB"
+      },
+      {
+        "labelEn": "License",
+        "labelHi": "लाइसेंस",
+        "value": "Full Commercial Drone Mfg Ref"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "PCB-303-MST",
+      "scale": "2:1",
+      "revision": "Rev C (Master UAV Stack)",
+      "boardW": 45,
+      "boardH": 45,
+      "layers": 8,
+      "chip": "STM32H743 + 4x60A ESC",
+      "pins": [
+        "BAT+",
+        "BAT-",
+        "M1-A",
+        "M2-B",
+        "M3-C",
+        "M4-D",
+        "GPS",
+        "VTX",
+        "RC",
+        "CAN"
+      ]
+    },
+    "bom": [
+      {
+        "item": "U1 — Flight MCU",
+        "spec": "STM32H743VIT6 LQFP-100",
+        "qty": "1 pcs",
+        "est": "₹980"
+      },
+      {
+        "item": "Q1–Q24 — Power MOSFETs",
+        "spec": "40V 1.2mΩ DFN5x6",
+        "qty": "24 pcs",
+        "est": "₹1,140"
+      },
+      {
+        "item": "L1 — Toroidal Choke Inductor",
+        "spec": "15µH High-Current Copper",
+        "qty": "1 pcs",
+        "est": "₹160"
+      },
+      {
+        "item": "H1–H4 — Brass Hex Standoffs",
+        "spec": "M3 × 14mm Anti-Vibration",
+        "qty": "4 Sets",
+        "est": "₹85"
+      }
+    ],
+    "deliverables": [
+      "Dual-Stack Exploded 3D Model (.OBJ — FC + ESC + Standoffs)",
+      "High-Current Wiring & Pinout Blueprint (.SVG)",
+      "3oz Copper Stackup & MOSFET BOM (.JSON)",
+      "Firmware Pin-Mapping Reference Table",
+      "Full Commercial Manufacturing Reference License"
+    ],
+    "changelog": [
+      {
+        "version": "v3.0",
+        "date": "2026-12-23",
+        "noteEn": "Complete 60A 4-in-1 ESC + STM32H7 dual-board stack with brass standoffs.",
+        "noteHi": "60A ESC + STM32H7 डुअल-बोर्ड स्टैक और ब्रास स्टैंडऑफ़ मास्टर रिलीज़।"
+      }
+    ],
+    "upgradeSlug": null,
+    "estimatedBuildCostInr": 5800,
+    "manufacturingSteps": [
+      {
+        "part": "3oz Heavy Copper ESC",
+        "method": "High-current copper etching + thermal via stitching for 60A rails",
+        "tool": "Copper Plating Tank"
+      },
+      {
+        "part": "Dual-Board Standoff Stack",
+        "method": "M3 brass hex standoffs + silicone anti-vibration gyro grommets",
+        "tool": "Torque Driver, Microscope"
+      },
+      {
+        "part": "Motor Phase Test",
+        "method": "Bench smoke-stopper check + oscilloscope PWM waveform tuning",
+        "tool": "Oscilloscope, Load Bank"
+      }
+    ]
+  },
+  {
+    "slug": "engine-electric-turbine-v2",
+    "sku": "TV-ENG-401",
+    "category": "engines",
+    "tier": "pro",
+    "version": "v2.0",
+    "modelEngine": "engine_turbine",
+    "publishedAt": "2026-12-23",
+    "featured": true,
+    "priceInr": 4999,
+    "originalPriceInr": 9999,
+    "estimatedBuildCostInr": 1850000,
+    "rating": 4.9,
+    "image": "./images/models/engine-electric-turbine.jpg",
+    "colors": {
+      "primary": "#fb7185",
+      "accent": "#f59e0b"
+    },
+    "titleEn": "Next-Gen Electric Ducted Fan Turbine Engine",
+    "titleHi": "नेक्स्ट-जेन इलेक्ट्रिक डक्टेड फ़ैन जेट इंजन",
+    "subtitleEn": "Zero-Emission Aerospace Propulsion • Copper Stator & Carbon Blades",
+    "subtitleHi": "ज़ीरो-एमिशन इलेक्ट्रिक जेट इंजन • कॉपर स्टेटर और कार्बन ब्लेड ब्लूप्रिंट",
+    "summaryEn": "Clean-aviation electric turbine concept featuring titanium ducted housing, high-density copper stator windings, ceramic ball bearings, and 12-blade carbon compressor rotor.",
+    "summaryHi": "भविष्य के इलेक्ट्रिक विमानों के लिए टाइटेनियम शroud, कॉपर इलेक्ट्रोमैग्नेटिक कॉइल और कार्बन ब्लेड वाला क्लीन जेट इंजन मॉडल।",
+    "dimensions": {
+      "length": "1,420 mm",
+      "width": "980 mm",
+      "height": "980 mm",
+      "thrust": "18.5 kN Electric"
+    },
+    "specs": [
+      {
+        "labelEn": "Peak Power",
+        "labelHi": "अधिकतम पावर",
+        "value": "2.4 MW Continuous EM Drive"
+      },
+      {
+        "labelEn": "Rotor RPM",
+        "labelHi": "रोटर स्पीड",
+        "value": "14,200 RPM (Ceramic Bearings)"
+      },
+      {
+        "labelEn": "Fan Blades",
+        "labelHi": "फ़ैन ब्लेड",
+        "value": "12 × Autoclave Carbon Fiber"
+      },
+      {
+        "labelEn": "Cooling",
+        "labelHi": "कूलिंग",
+        "value": "Closed-Loop Glycol Stator Jacket"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "ENG-401-PRO",
+      "scale": "1:10",
+      "revision": "Rev B (Clean Aviation)"
+    },
+    "bom": [
+      {
+        "item": "Outer Titanium Housing",
+        "spec": "Ti-6Al-4V Machined Ring",
+        "qty": "1 Shroud",
+        "est": "Engineering Spec"
+      },
+      {
+        "item": "Copper Stator Winding",
+        "spec": "Oxygen-Free Hairpin Coil",
+        "qty": "120 Slots",
+        "est": "Engineering Spec"
+      },
+      {
+        "item": "Carbon Compressor Blades",
+        "spec": "Twill Pre-Preg Carbon",
+        "qty": "12 Blades",
+        "est": "Engineering Spec"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Titanium Outer Duct",
+        "method": "Forged Ti-6Al-4V billet CNC turning + acoustic liner bonding",
+        "tool": "5-Axis CNC Lathe"
+      },
+      {
+        "part": "EM Stator Core",
+        "method": "Stacked silicon-steel laminations + robotic hairpin copper winding + vacuum varnish",
+        "tool": "Winding Machine, Oven"
+      },
+      {
+        "part": "Dynamic Spin Balance",
+        "method": "Blade mass matching + high-RPM balancing rig to <0.5 g·mm vibration",
+        "tool": "Laser Balance Bench"
+      }
+    ],
+    "deliverables": [
+      "Cutaway 3D Turbine (.OBJ — Exploded View)",
+      "Cross-Section Blueprint (.SVG)",
+      "BOM & Manufacturing Process (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v2.0",
+        "date": "2026-12-23",
+        "noteEn": "Electric turbine concept with copper stator & manufacturing guide.",
+        "noteHi": "इलेक्ट्रिक टर्बाइन इंजन और मैन्युफैक्चरिंग स्टेप्स जारी।"
+      }
+    ],
+    "upgradeSlug": "fusion-tokamak-concept-v3"
+  },
+  {
+    "slug": "rocket-orbital-v1",
+    "sku": "TV-SPC-501",
+    "category": "aerospace",
+    "tier": "pro",
+    "version": "v1.5",
+    "modelEngine": "rocket_orbital",
+    "publishedAt": "2026-12-23",
+    "featured": true,
+    "priceInr": 12999,
+    "originalPriceInr": 24999,
+    "estimatedBuildCostInr": 45000000,
+    "rating": 5,
+    "image": "./images/models/rocket-orbital-launcher.jpg",
+    "colors": {
+      "primary": "#818cf8",
+      "accent": "#22d3ee"
+    },
+    "titleEn": "Reusable Orbital Satellite Launcher (Civilian)",
+    "titleHi": "रीयूसबल ऑर्बिटल सैटेलाइट रॉकेट (सिविलियन कॉन्सेप्ट)",
+    "subtitleEn": "Educational Aerospace Concept • Two-Stage LOX/Methane Launcher",
+    "subtitleHi": "शैक्षिक एयरोस्पेस कॉन्सेप्ट • रीयूसबल सैटेलाइट लॉन्च वाहन ब्लूप्रिंट",
+    "summaryEn": "Peaceful civilian satellite-delivery launch vehicle concept illustrating reusable booster tanks, grid fins, landing legs, payload fairing, and staging separation architecture.",
+    "summaryHi": "शांतिपूर्ण सैटेलाइट लॉन्चिंग के लिए रीयूसबल बूस्टर, ग्रिड फ़िन्स, लैंडिंग लेग्स और पेलोड फ़ेयरिंग वाला एजुकेशनल रॉकेट कॉन्सेप्ट।",
+    "dimensions": {
+      "length": "48.0 m",
+      "width": "3.7 m dia",
+      "height": "48.0 m",
+      "payload": "4,200 kg LEO Concept"
+    },
+    "specs": [
+      {
+        "labelEn": "Architecture",
+        "labelHi": "आर्किटेक्चर",
+        "value": "2-Stage Reusable Satellite Launcher"
+      },
+      {
+        "labelEn": "Hull Material",
+        "labelHi": "बॉडी मटेरियल",
+        "value": "304L Stainless / Carbon Fairing"
+      },
+      {
+        "labelEn": "Purpose",
+        "labelHi": "उद्देश्य",
+        "value": "Educational / Civilian LEO Research"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "SPC-501-EDU",
+      "scale": "1:100",
+      "revision": "Rev A (Concept Only)"
+    },
+    "bom": [
+      {
+        "item": "Cryogenic Tank Rings",
+        "spec": "304L Welded Stainless Steel",
+        "qty": "18 Rings",
+        "est": "Concept Estimate"
+      },
+      {
+        "item": "Grid Fin Set",
+        "spec": "Cast Titanium Aero Paddles",
+        "qty": "4 Units",
+        "est": "Concept Estimate"
+      },
+      {
+        "item": "Payload Fairing",
+        "spec": "Honeycomb Carbon Composite",
+        "qty": "2 Halves",
+        "est": "Concept Estimate"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Tank Cylinder Rings",
+        "method": "Sheet rolling + automated laser seam welding + hydrostatic leak inspection",
+        "tool": "Roller, Laser Welder"
+      },
+      {
+        "part": "Payload Fairing Shells",
+        "method": "Aluminum honeycomb core bonded between carbon skins in cleanroom oven",
+        "tool": "Autoclave, Cleanroom"
+      },
+      {
+        "part": "Stage Integration",
+        "method": "Vertical stacking + avionics harness check + non-destructive X-ray weld scan",
+        "tool": "Gantry Crane, NDT Rig"
+      }
+    ],
+    "deliverables": [
+      "3D Conceptual Rocket (.OBJ)",
+      "Elevation Staging Blueprint (.SVG)",
+      "Educational Structure Specs (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v1.5",
+        "date": "2026-12-23",
+        "noteEn": "Conceptual civilian orbital launcher added for aerospace education.",
+        "noteHi": "एजुकेशनल सिविलियन सैटेलाइट लॉन्चर कॉन्सेप्ट जोड़ा गया।"
+      }
+    ],
+    "upgradeSlug": "space-lunar-habitat-v2"
+  },
+  {
+    "slug": "space-lunar-habitat-v2",
+    "sku": "TV-SPC-602",
+    "category": "aerospace",
+    "tier": "master",
+    "version": "v2.0",
+    "modelEngine": "space_habitat",
+    "publishedAt": "2026-12-23",
+    "featured": true,
+    "priceInr": 24999,
+    "originalPriceInr": 49999,
+    "estimatedBuildCostInr": 90000000,
+    "rating": 5,
+    "image": "./images/models/space-lunar-habitat.jpg",
+    "colors": {
+      "primary": "#38bdf8",
+      "accent": "#fbbf24"
+    },
+    "titleEn": "Modular Lunar Research Habitat & Bio-Dome",
+    "titleHi": "मॉड्यूलर लूनर स्पेस हैबिटैट और बायो-डोम",
+    "subtitleEn": "Human Civilization Expansion • Hydroponics, Airlocks & 180kW Solar",
+    "subtitleHi": "मानव सभ्यता विस्तार • हाइड्रोपोनिक डोम, एयरलॉक और सोलर पावर स्टेशन",
+    "summaryEn": "Self-sustaining off-world civilian habitat blueprint featuring pressurized titanium airlocks, golden MLI thermal shielding, regolith radiation berms, and closed-loop hydroponic oxygen gardens.",
+    "summaryHi": "चांद पर इंसानों के रहने के लिए प्रेशराइज़्ड एयरलॉक, हाइड्रोपोनिक ऑक्सीजन डोम, सोलर विंग और रेडिएशन शील्डिंग वाला स्पेस स्टेशन कॉन्सेप्ट।",
+    "dimensions": {
+      "length": "28.0 m",
+      "width": "24.0 m",
+      "height": "9.5 m",
+      "crew": "12 Scientists"
+    },
+    "specs": [
+      {
+        "labelEn": "Internal Pressure",
+        "labelHi": "वायु दाब",
+        "value": "101.3 kPa (Earth Sea-Level)"
+      },
+      {
+        "labelEn": "Power Array",
+        "labelHi": "सोलर पावर",
+        "value": "180 kW Tracking Solar + Fuel Cell"
+      },
+      {
+        "labelEn": "Life Support",
+        "labelHi": "ऑक्सीजन सिस्टम",
+        "value": "96% Closed-Loop Hydroponic + O2"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "SPC-602-MST",
+      "scale": "1:100",
+      "revision": "Rev B (Future Civilization)"
+    },
+    "bom": [
+      {
+        "item": "Geodesic Dome Ribs",
+        "spec": "Titanium-Aluminum Alloy Struts",
+        "qty": "120 Struts",
+        "est": "Concept Estimate"
+      },
+      {
+        "item": "MLI Thermal Foil",
+        "spec": "Multi-Layer Gold Kapton",
+        "qty": "420 m²",
+        "est": "Concept Estimate"
+      },
+      {
+        "item": "Hydroponic Tower Pods",
+        "spec": "LED Full-Spectrum Closed Loop",
+        "qty": "24 Towers",
+        "est": "Concept Estimate"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Pressurized Airlock Hulls",
+        "method": "Machined Al-Li alloy cylinder rings + triple redundant silicone hatch seals",
+        "tool": "Friction Stir Welder"
+      },
+      {
+        "part": "Radiation Shielding",
+        "method": "Sintered lunar regolith brick berm stacked robotically around crew modules",
+        "tool": "Autonomous Rover 3D Printer"
+      },
+      {
+        "part": "Bio-Dome Life Support",
+        "method": "LED grow racks + CO2 scrubber + greywater distillation loop commissioning",
+        "tool": "ECLSS Test Rack"
+      }
+    ],
+    "deliverables": [
+      "Master Exploded Lunar Base (.OBJ)",
+      "Site Plan Blueprint (.SVG)",
+      "Civilization R&D Specs (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v2.0",
+        "date": "2026-12-23",
+        "noteEn": "Added modular lunar base with hydroponic oxygen core.",
+        "noteHi": "हाइड्रोपोनिक डोम के साथ लूनर रिसर्च हैबिटैट रिलीज़।"
+      }
+    ],
+    "upgradeSlug": "fusion-tokamak-concept-v3"
+  },
+  {
+    "slug": "fusion-tokamak-concept-v3",
+    "sku": "TV-FUS-701",
+    "category": "fusion",
+    "tier": "master",
+    "version": "v3.0",
+    "modelEngine": "fusion_tokamak",
+    "publishedAt": "2026-12-23",
+    "featured": true,
+    "priceInr": 49999,
+    "originalPriceInr": 79999,
+    "estimatedBuildCostInr": 150000000,
+    "rating": 5,
+    "image": "./images/models/fusion-tokamak-reactor.jpg",
+    "colors": {
+      "primary": "#e879f9",
+      "accent": "#22d3ee"
+    },
+    "titleEn": "Compact Clean Fusion Tokamak Reactor Concept",
+    "titleHi": "क्लीन न्यूक्लियर फ़्यूज़न टोकामाक रिएक्टर कॉन्सेप्ट",
+    "subtitleEn": "Type-I Civilization Energy • HTS Superconducting Coils & Plasma Vessel",
+    "subtitleHi": "मानव सभ्यता की क्लीन एनर्जी • सुपरकंडक्टिंग मैग्नेट और प्लाज़्मा चैंबर",
+    "summaryEn": "Educational high-level research model illustrating how clean magnetic-confinement fusion energy works: D-shaped HTS superconducting coils, central solenoid, vacuum vessel, and tungsten divertor heat capture.",
+    "summaryHi": "भविष्य की असीमित क्लीन एनर्जी का वैज्ञानिक मॉडल: सुपरकंडक्टिंग कॉइल, मैग्नेटिक प्लाज़्मा रिंग और हीट एक्सचेंजर की पूरी जानकारी।",
+    "dimensions": {
+      "length": "14.0 m dia",
+      "width": "14.0 m dia",
+      "height": "12.5 m",
+      "output": "200 MW Thermal Concept"
+    },
+    "specs": [
+      {
+        "labelEn": "Plasma Core Temp",
+        "labelHi": "प्लाज़्मा तापमान",
+        "value": "150 Million °C (Magnetic Trap)"
+      },
+      {
+        "labelEn": "Magnet Field",
+        "labelHi": "मैग्नेटिक फ़ील्ड",
+        "value": "12 Tesla HTS REBCO Coils"
+      },
+      {
+        "labelEn": "Fuel Cycle",
+        "labelHi": "ईंधन",
+        "value": "Deuterium (Seawater) + Lithium Blanket"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "FUS-701-MST",
+      "scale": "1:50",
+      "revision": "Rev C (Civilization R&D)"
+    },
+    "bom": [
+      {
+        "item": "HTS Toroidal Field Coils",
+        "spec": "Niobium/REBCO Cryo-Tape (20K)",
+        "qty": "10 D-Coils",
+        "est": "Research Concept"
+      },
+      {
+        "item": "Vacuum Chamber Vessel",
+        "spec": "Double-Wall SS316L + Tungsten Tiles",
+        "qty": "1 Torus",
+        "est": "Research Concept"
+      },
+      {
+        "item": "Cryostat & Helium Plant",
+        "spec": "Liquid Helium Closed Cooling Loop",
+        "qty": "1 Plant",
+        "est": "Research Concept"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Toroidal Vacuum Vessel",
+        "method": "Precision curved SS316L sector welding + ultra-high vacuum leak testing",
+        "tool": "E-Beam Welder, Mass Spec"
+      },
+      {
+        "part": "Superconducting D-Coils",
+        "method": "REBCO tape winding inside steel jackets + cryogenic cool-down verification",
+        "tool": "Cryo Coil Rig, Magnetometer"
+      },
+      {
+        "part": "Divertor & Heat Exchanger",
+        "method": "Tungsten armor tiles bonded to copper cooling pipes feeding steam turbines",
+        "tool": "HIP Furnace, Robotics"
+      }
+    ],
+    "deliverables": [
+      "3D Tokamak Cutaway (.OBJ — Exploded View)",
+      "Magnetic Cross-Section Blueprint (.SVG)",
+      "Fusion R&D Whitepaper Data (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v3.0",
+        "date": "2026-12-23",
+        "noteEn": "Flagship clean fusion energy educational model published.",
+        "noteHi": "फ़्यूज़न टोकामाक क्लीन एनर्जी रिसर्च मॉडल रिलीज़।"
+      }
+    ],
+    "upgradeSlug": null
+  }
+]

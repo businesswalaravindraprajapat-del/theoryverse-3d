@@ -1,0 +1,215 @@
+[
+  {
+    "slug": "house-prefab-cabin-v1",
+    "sku": "TV-HSE-104",
+    "category": "house",
+    "tier": "pro",
+    "version": "v2.1",
+    "modelEngine": "house_solar",
+    "featured": false,
+    "priceInr": 399,
+    "originalPriceInr": 799,
+    "rating": 4.8,
+    "image": "./images/models/house-solar-eco.jpg",
+    "colors": { "primary": "#38bdf8", "accent": "#fbbf24", "wall": "#e2e8f0", "trim": "#334155" },
+    "titleEn": "A-Frame Modular Prefab Cabin — Pro Pack",
+    "titleHi": "मॉड्यूलर प्री-फैब केबिन हाउस — Pro पैक",
+    "subtitleEn": "Daily Auto-Upgrade • Off-Grid Foundation & Timber Frame Blueprint",
+    "subtitleHi": "डेली ऑटो-अपग्रेड • ऑफ़-ग्रिड फाउंडेशन और टिम्बर फ़्रेम ब्लूप्रिंट",
+    "summaryEn": "Fast-build hill-station prefab house designed for bolt-together steel framing, triple-pane glass gables, and rooftop solar battery integration.",
+    "summaryHi": "हिल-स्टेशन और फार्महाउस के लिए तेज़ी से बनने वाला मॉड्यूलर केबिन — स्टील फ़्रेम और सोलर बैटरी के साथ।",
+    "dimensions": { "length": "10.8 m", "width": "7.4 m", "height": "6.2 m", "area": "1,020 sq.ft" },
+    "specs": [
+      { "labelEn": "Assembly Time", "labelHi": "बनने का समय", "value": "14 Days On-Site Prefab" },
+      { "labelEn": "Roof System", "labelHi": "रूफ़ सिस्टम", "value": "Insulated Metal + 4kW Solar" },
+      { "labelEn": "License", "labelHi": "लाइसेंस", "value": "Commercial Prefab Use" }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "ARC-104-PRO",
+      "scale": "1:50",
+      "revision": "Rev A (Auto Release)",
+      "rooms": [
+        { "name": "Great Room", "size": "5.2m × 4.2m", "x": 100, "y": 120, "w": 240, "h": 200 },
+        { "name": "Kitchenette", "size": "2.8m × 2.6m", "x": 340, "y": 120, "w": 170, "h": 140 },
+        { "name": "Timber Loft Deck", "size": "5.2m × 2.8m", "x": 100, "y": 320, "w": 410, "h": 140 }
+      ]
+    },
+    "bom": [
+      { "item": "Galvanized A-Frame Truss", "spec": "ISMB-150 Structural", "qty": "6 Frames", "est": "₹2.8L approx" },
+      { "item": "PUF Insulated Wall Panels", "spec": "75mm Acoustic Grade", "qty": "112 m²", "est": "₹2.1L approx" }
+    ],
+    "deliverables": ["3D Model (.OBJ)", "Prefab Blueprint (.SVG)", "Assembly Spec Pack (.JSON)"],
+    "changelog": [{ "version": "v2.1", "date": "scheduled", "noteEn": "Auto-published daily release from TheoryVerse pipeline.", "noteHi": "डेली ऑटो पब्लिश पाइपलाइन से जारी।" }],
+    "upgradeSlug": null
+  },
+  {
+    "slug": "car-urban-drift-kart-v2",
+    "sku": "TV-CAR-204",
+    "category": "car",
+    "tier": "pro",
+    "version": "v2.2",
+    "modelEngine": "car_supercar",
+    "featured": false,
+    "priceInr": 499,
+    "originalPriceInr": 999,
+    "rating": 4.9,
+    "image": "./images/models/car-apex-gtx.jpg",
+    "colors": { "primary": "#f59e0b", "accent": "#22d3ee", "body": "#1e293b", "caliper": "#ef4444" },
+    "titleEn": "VoltTrack EV Concept Coupe — Track Spec",
+    "titleHi": "वोल्टट्रैक EV कॉन्सेप्ट कूपे — ट्रैक स्पेक",
+    "subtitleEn": "Daily Auto-Upgrade • Widebody Aero Kit & Brake Cooling Ducts",
+    "subtitleHi": "डेली ऑटो-अपग्रेड • वाइडबॉडी एयरो किट और ब्रेक कूलिंग डक्ट्स",
+    "summaryEn": "Track-tuned electric coupe concept featuring flared carbon wheel arches, ventilated front splitter, rear diffuser fins, and swappable 48kWh battery module.",
+    "summaryHi": "वाइडबॉडी कार्बन आर्च, फ्रंट स्प्लिटर और रियर डिफ्यूज़र के साथ ट्रैक-ट्यून इलेक्ट्रिक कार कॉन्सेप्ट।",
+    "dimensions": { "length": "4,510 mm", "width": "1,980 mm", "height": "1,230 mm", "wheelbase": "2,690 mm" },
+    "specs": [
+      { "labelEn": "Power Output", "labelHi": "पावर", "value": "520 kW Dual-Motor AWD" },
+      { "labelEn": "0–100 km/h", "labelHi": "0–100 स्पीड", "value": "2.4 seconds" },
+      { "labelEn": "License", "labelHi": "लाइसेंस", "value": "Commercial Game & Viz" }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "AUT-204-PRO",
+      "scale": "1:20",
+      "revision": "Rev B (Auto Release)",
+      "wheelbaseMm": 2690,
+      "lengthMm": 4510,
+      "heightMm": 1230,
+      "clearanceMm": 102,
+      "drivetrain": "Dual-Motor AWD • Track Spec"
+    },
+    "bom": [
+      { "item": "Widebody Carbon Kit", "spec": "Vacuum-Infused CF", "qty": "1 Set", "est": "Engineering BOM" },
+      { "item": "Swappable Track Pack", "spec": "48 kWh High-Discharge", "qty": "1 Pack", "est": "Engineering BOM" }
+    ],
+    "deliverables": ["3D Model (.OBJ)", "Widebody Blueprint (.SVG)", "Chassis Specs (.JSON)"],
+    "changelog": [{ "version": "v2.2", "date": "scheduled", "noteEn": "Auto-published track aero update.", "noteHi": "डेली ऑटो-अपडेट: ट्रैक एयरो मॉडल।" }],
+    "upgradeSlug": null
+  },
+  {
+    "slug": "elec-solar-mppt-v2",
+    "sku": "TV-ELC-204",
+    "category": "electronics",
+    "tier": "pro",
+    "version": "v2.1",
+    "modelEngine": "pcb_ai_board",
+    "featured": false,
+    "priceInr": 349,
+    "originalPriceInr": 699,
+    "rating": 4.9,
+    "image": "./images/models/elec-edge-ai-board.jpg",
+    "colors": { "primary": "#34d399", "accent": "#fbbf24", "pcb": "#064e3b", "metal": "#d4af37" },
+    "titleEn": "Smart 48V MPPT Solar Inverter PCB",
+    "titleHi": "स्मार्ट 48V MPPT सोलर इन्वर्टर PCB",
+    "subtitleEn": "Daily Auto-Upgrade • 4-Layer Power Board & Thermal Layout",
+    "subtitleHi": "डेली ऑटो-अपग्रेड • 4-लेयर पावर बोर्ड और थर्मल लेआउट",
+    "summaryEn": "High-efficiency MPPT charge controller PCB blueprint designed for 48V home solar battery banks with Wi-Fi telemetry port and MOSFET heatsink zones.",
+    "summaryHi": "48V होम सोलर बैटरी बैंक के लिए हाई-एफिशिएंसी MPPT चार्ज कंट्रोलर PCB का ब्लूप्रिंट और 3D मॉडल।",
+    "dimensions": { "length": "120.0 mm", "width": "85.0 mm", "height": "28.0 mm", "layers": "4-Layer (2oz Cu)" },
+    "specs": [
+      { "labelEn": "Efficiency", "labelHi": "एफिशिएंसी", "value": "98.2% Peak MPPT Tracking" },
+      { "labelEn": "Max PV Input", "labelHi": "मैक्स PV इनपुट", "value": "150V DC / 60A" },
+      { "labelEn": "License", "labelHi": "लाइसेंस", "value": "Commercial Prototyping" }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "PCB-204-PRO",
+      "scale": "1:1",
+      "revision": "Rev B (Auto Release)",
+      "boardW": 120,
+      "boardH": 85,
+      "layers": 4,
+      "chip": "DSP MPPT CTRL",
+      "pins": ["PV+", "PV-", "BAT+", "BAT-", "TEMP", "WIFI", "RS485", "GND"]
+    },
+    "bom": [
+      { "item": "Q1–Q8 — Power MOSFETs", "spec": "200V Low-RDS(on)", "qty": "8 pcs", "est": "₹640" },
+      { "item": "L1 — MPPT Power Inductor", "spec": "47µH Sendust Core", "qty": "1 pcs", "est": "₹320" }
+    ],
+    "deliverables": ["3D PCB Model (.OBJ)", "Power Blueprint (.SVG)", "BOM & Specs (.JSON)"],
+    "changelog": [{ "version": "v2.1", "date": "scheduled", "noteEn": "Auto-published MPPT power board.", "noteHi": "डेली ऑटो-अपडेट: MPPT पावर बोर्ड।" }],
+    "upgradeSlug": null
+  },
+  {
+    "slug": "house-courtyard-mansion-v3",
+    "sku": "TV-HSE-305",
+    "category": "house",
+    "tier": "master",
+    "version": "v3.1",
+    "modelEngine": "house_duplex",
+    "featured": false,
+    "priceInr": 1199,
+    "originalPriceInr": 2199,
+    "rating": 5.0,
+    "image": "./images/models/house-duplex-villa.jpg",
+    "colors": { "primary": "#38bdf8", "accent": "#f59e0b", "wall": "#e2e8f0", "trim": "#0f172a" },
+    "titleEn": "Modern Courtyard Mansion — Master Blueprint",
+    "titleHi": "मॉडर्न कोर्टयार्ड मेंशन — मास्टर ब्लूप्रिंट",
+    "subtitleEn": "Daily Auto-Upgrade • Central Atrium, 5BHK + Home Theater",
+    "subtitleHi": "डेली ऑटो-अपग्रेड • सेंट्रल आंगन, 5BHK और होम थिएटर",
+    "summaryEn": "Ultra-luxury Indian courtyard villa engineered for natural cross-ventilation, double-height sky atrium, shaded verandah, and underground utility vault.",
+    "summaryHi": "नेचुरल क्रॉस-वेंटिलेशन, डबल-हाइट एट्रियम और होम थिएटर के साथ लग्ज़री 5BHK कोर्टयार्ड मेंशन।",
+    "dimensions": { "length": "21.0 m", "width": "16.0 m", "height": "8.5 m", "area": "4,600 sq.ft" },
+    "specs": [
+      { "labelEn": "Plot Size", "labelHi": "प्लॉट साइज", "value": "60 × 80 ft (4,800 sq.ft)" },
+      { "labelEn": "Bedrooms", "labelHi": "बेडरूम", "value": "5 BHK + Theater + Gym" },
+      { "labelEn": "License", "labelHi": "लाइसेंस", "value": "Full Studio Commercial" }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "ARC-305-MST",
+      "scale": "1:50",
+      "revision": "Rev C (Auto Release)",
+      "rooms": [
+        { "name": "Grand Courtyard", "size": "7.0m × 6.0m", "x": 160, "y": 150, "w": 240, "h": 200 },
+        { "name": "Home Theater", "size": "5.0m × 4.2m", "x": 90, "y": 350, "w": 170, "h": 110 },
+        { "name": "Formal Living", "size": "6.0m × 4.8m", "x": 260, "y": 350, "w": 260, "h": 110 }
+      ]
+    },
+    "bom": [
+      { "item": "Structural Steel Frame", "spec": "Fe550D + RCC Core", "qty": "16.5 Tons", "est": "₹11.2L approx" }
+    ],
+    "deliverables": ["Master 3D Model (.OBJ)", "Full 5BHK Blueprint (.SVG)", "BOQ Schedule (.JSON)"],
+    "changelog": [{ "version": "v3.1", "date": "scheduled", "noteEn": "Auto-published luxury courtyard mansion.", "noteHi": "डेली ऑटो-अपडेट: कोर्टयार्ड मेंशन।" }],
+    "upgradeSlug": null
+  },
+  {
+    "slug": "elec-lidar-scanner-v3",
+    "sku": "TV-ELC-305",
+    "category": "electronics",
+    "tier": "master",
+    "version": "v3.1",
+    "modelEngine": "pcb_drone_stack",
+    "featured": false,
+    "priceInr": 899,
+    "originalPriceInr": 1699,
+    "rating": 4.9,
+    "image": "./images/models/elec-drone-fc.jpg",
+    "colors": { "primary": "#22d3ee", "accent": "#a78bfa", "pcb": "#1e1b4b", "metal": "#e2e8f0" },
+    "titleEn": "360° Robotics LiDAR Driver Stack — Master",
+    "titleHi": "360° रोबोटिक्स LiDAR ड्राइवर स्टैक — मास्टर",
+    "subtitleEn": "Daily Auto-Upgrade • Optical Motor Control & High-Speed UART PCB",
+    "subtitleHi": "डेली ऑटो-अपग्रेड • ऑप्टिकल मोटर कंट्रोल और हाई-स्पीड PCB",
+    "summaryEn": "Precision robotics laser-scanner dual PCB reference stack with rotary slip-ring power pads, optical encoder interface, and low-noise photodiode amplifier layout.",
+    "summaryHi": "ऑटोनॉमस रोबोट और ड्रोन के लिए 360° LiDAR सेंसर ड्राइवर डुअल PCB स्टैक का पूरा ब्लूप्रिंट।",
+    "dimensions": { "length": "58.0 mm", "width": "58.0 mm", "height": "24.0 mm", "layers": "6-Layer Blind Via" },
+    "specs": [
+      { "labelEn": "Scan Rate", "labelHi": "स्कैन रेट", "value": "15 Hz / 12,000 pts/sec" },
+      { "labelEn": "Detection Range", "labelHi": "रेंज", "value": "0.15 m – 24 m" },
+      { "labelEn": "License", "labelHi": "लाइसेंस", "value": "Commercial Robotics Mfg" }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "PCB-305-MST",
+      "scale": "2:1",
+      "revision": "Rev C (Auto Release)",
+      "boardW": 58,
+      "boardH": 58,
+      "layers": 6,
+      "chip": "ToF LASER DSP",
+      "pins": ["5V", "GND", "TX", "RX", "PWM", "ENC_A", "ENC_B", "SYNC"]
+    },
+    "bom": [
+      { "item": "905nm Laser Diode Driver", "spec": "High-Speed Pulsed IC", "qty": "1 pcs", "est": "₹420" }
+    ],
+    "deliverables": ["Dual PCB 3D Model (.OBJ)", "Optical Stack Blueprint (.SVG)", "BOM & Pin Table (.JSON)"],
+    "changelog": [{ "version": "v3.1", "date": "scheduled", "noteEn": "Auto-published robotics LiDAR stack.", "noteHi": "डेली ऑटो-अपडेट: LiDAR ड्राइवर स्टैक।" }],
+    "upgradeSlug": null
+  }
+]

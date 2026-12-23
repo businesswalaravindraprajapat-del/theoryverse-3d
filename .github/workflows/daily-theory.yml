@@ -27,10 +27,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Generate and publish today's 3D theory
+      - name: Generate and publish today's 3D model & theory
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
+          node scripts/publish-daily-model.mjs
           node scripts/publish-daily-theory.mjs
           node scripts/generate-seo.mjs
       - name: Commit & push if updated
@@ -39,8 +40,8 @@ jobs:
           if [ -n "$(git status --porcelain src/data/ public/)" ]; then
             git config user.name "TheoryVerse Auto-Publisher"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add src/data/theories.json src/data/upcoming_queue.json public/sitemap.xml public/feed.xml public/robots.txt
-            git commit -m "chore: auto-publish daily bilingual 3D theory + SEO ($(date -u +%Y-%m-%d))"
+            git add src/data/models.json src/data/models_queue.json src/data/theories.json src/data/upcoming_queue.json public/sitemap.xml public/feed.xml public/robots.txt
+            git commit -m "chore: auto-publish daily 3D model + theory + SEO ($(date -u +%Y-%m-%d))"
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else

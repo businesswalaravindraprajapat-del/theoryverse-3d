@@ -3,19 +3,33 @@ import {
   Search,
   Sparkles,
   ArrowRight,
-  Clock,
-  Calendar,
+  Download,
+  ShoppingCart,
+  ShieldCheck,
+  Check,
   Bot,
-  Key,
+  Gift,
+  Layers,
+  Star,
+  Rocket,
+  X,
+  Trash2,
   CreditCard,
-  Globe,
-  CheckCircle2
+  Clock,
+  Calendar
 } from 'lucide-react';
+import modelsData from './data/models.json';
+import modelsQueueData from './data/models_queue.json';
 import theoriesData from './data/theories.json';
 import queueData from './data/upcoming_queue.json';
-import { CATEGORIES, SITE_CONFIG } from './config/site.js';
+import { MARKET_CATEGORIES, TIER_META, CATEGORIES, SITE_CONFIG, AI_PRICING_CONFIG } from './config/site.js';
 import Navbar from './components/Navbar.jsx';
-import Theory3DViewer from './components/Theory3DViewer.jsx';
+import Engineering3DViewer from './components/Engineering3DViewer.jsx';
+import ModelDetail from './components/ModelDetail.jsx';
+import AiBlueprintBuilder from './components/AiBlueprintBuilder.jsx';
+import FutureCivilizationHub from './components/FutureCivilizationHub.jsx';
+import CeoDashboard from './components/CeoDashboard.jsx';
+import CheckoutModal from './components/CheckoutModal.jsx';
 import TheoryCardArt from './components/TheoryCardArt.jsx';
 import TheoryDetail from './components/TheoryDetail.jsx';
 import TheoryStudio from './components/TheoryStudio.jsx';
@@ -23,36 +37,43 @@ import PartnerPage from './components/PartnerPage.jsx';
 import LegalPage from './components/LegalPage.jsx';
 import AdSlot from './components/AdSlot.jsx';
 import SupportModal from './components/SupportModal.jsx';
+import { downloadFreeStarterBundle } from './utils/downloads.js';
+import { getStoreState, trackModelDownload } from './utils/storeMetrics.js';
 import { injectAnalytics, injectAdSenseScript, updateSEOHead, recordPageView } from './utils/seo.js';
-
-const HERO_PRESETS = [
-  { id: 'entanglement', labelEn: 'Quantum', labelHi: 'क्वांटम', color: '#22d3ee', accent: '#a78bfa' },
-  { id: 'dna', labelEn: 'DNA 3D', labelHi: 'डीएनए', color: '#34d399', accent: '#fb7185' },
-  { id: 'neuron', labelEn: 'Neuron', labelHi: 'न्यूरॉन', color: '#34d399', accent: '#fbbf24' },
-  { id: 'neural', labelEn: 'AI Net', labelHi: 'AI नेटवर्क', color: '#fbbf24', accent: '#818cf8' }
-];
 
 function parseHashRoute() {
   const raw = window.location.hash.replace(/^#/, '') || '/';
-  if (raw.startsWith('/theory/')) {
-    return { view: 'detail', slug: raw.replace('/theory/', '') };
-  }
+  if (raw.startsWith('/model/')) return { view: 'model', slug: raw.replace('/model/', '') };
+  if (raw.startsWith('/theory/')) return { view: 'theory', slug: raw.replace('/theory/', '') };
+  if (raw === '/ai-builder') return { view: 'ai-builder' };
+  if (raw === '/future') return { view: 'future' };
+  if (raw === '/free') return { view: 'home', onlyFree: true };
+  if (raw === '/ceo') return { view: 'ceo' };
+  if (raw === '/theories') return { view: 'theories' };
   if (raw === '/studio') return { view: 'studio' };
   if (raw === '/partner') return { view: 'partner' };
   if (raw === '/legal') return { view: 'legal' };
-  if (raw === '/about') return { view: 'about' };
-  return { view: 'home' };
+  if (raw === '/about') return { view: 'ceo' };
+  return { view: 'home', onlyFree: false };
 }
 
 export default function App() {
   const [routeObj, setRouteObj] = useState(parseHashRoute);
-  const [lang, setLang] = useState('dual'); // 'en' | 'hi' | 'dual'
+  const [lang, setLang] = useState('dual');
   const [category, setCategory] = useState('all');
+  const [tierFilter, setTierFilter] = useState('all');
   const [query, setQuery] = useState('');
-  const [heroModel, setHeroModel] = useState(HERO_PRESETS[0]);
+  const [heroIdx, setHeroIdx] = useState(0);
+  const [cart, setCart] = useState([]);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [checkoutItems, setCheckoutItems] = useState(null);
   const [supportOpen, setSupportOpen] = useState(false);
   const [toast, setToast] = useState('');
+  const [priceOverrides, setPriceOverrides] = useState(() => getStoreState().priceOverrides || {});
+  const [aiPercent, setAiPercent] = useState(AI_PRICING_CONFIG.blueprintPercentOfBuildCost);
   const [localTheories, setLocalTheories] = useState([]);
+
+  const isHi = lang === 'hi';
 
   useEffect(() => {
     injectAnalytics();
@@ -66,28 +87,60 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const path = window.location.hash || '#/';
-    recordPageView(path);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    recordPageView(window.location.hash || '#/');
     if (routeObj.view === 'home') {
+      setTierFilter(routeObj.onlyFree ? 'free' : 'all');
       updateSEOHead({
-        title: 'TheoryVerse 3D — Interactive Science Theories in Hindi & English',
+        title: routeObj.onlyFree
+          ? 'Free 3D Starter Models & Blueprints | TheoryVerse 3D'
+          : 'TheoryVerse 3D — House, Car & Electronics 3D Models + Blueprints',
         description:
-          'Explore Quantum Physics, Human Biology, and AI through interactive 3D models and easy-to-understand Hindi & English blog posts. Daily new theories.',
-        canonicalPath: '',
-        jsonLd: {
-          '@context': 'https://schema.org',
-          '@type': 'WebSite',
-          name: SITE_CONFIG.brandName,
-          url: `${SITE_CONFIG.siteUrl}/`,
-          inLanguage: ['en', 'hi']
-        }
+          'Download Free Starter 3D models & CAD blueprints for House, Car, and Electronics. Upgrade to Pro & Master engineering packs with full BOM & specs. Daily new releases.',
+        canonicalPath: routeObj.onlyFree ? '#/free' : ''
+      });
+    } else if (routeObj.view === 'ceo') {
+      updateSEOHead({
+        title: 'CEO Command Center | TheoryVerse 3D',
+        description: 'Manage 3D models, pricing, daily auto-publish queue, UPI order references, and viral growth scripts.',
+        canonicalPath: '#/ceo'
+      });
+    } else if (routeObj.view === 'theories') {
+      updateSEOHead({
+        title: 'Interactive 3D Science Lab | TheoryVerse 3D',
+        description: 'Explore Quantum Physics, Biology, and AI in Hindi & English with interactive 3D models.',
+        canonicalPath: '#/theories'
+      });
+    } else if (routeObj.view === 'partner') {
+      updateSEOHead({
+        title: 'Partner & Sponsorships | TheoryVerse 3D',
+        description: 'Sponsor interactive 3D models, blueprints, and bilingual science explainers.',
+        canonicalPath: '#/partner'
+      });
+    } else if (routeObj.view === 'ai-builder') {
+      updateSEOHead({
+        title: 'AI Blueprint & Cost Estimator Studio | TheoryVerse 3D',
+        description: 'Preview any House, EV, Engine, Electronic PCB, or Fusion concept free, then unlock full blueprints and build steps.',
+        canonicalPath: '#/ai-builder'
+      });
+    } else if (routeObj.view === 'future') {
+      updateSEOHead({
+        title: 'Future Civilization & Fusion Research Lab | TheoryVerse 3D',
+        description: 'Explore clean fusion tokamaks, lunar habitats, electric turbines, and human civilization expansion.',
+        canonicalPath: '#/future'
+      });
+    } else if (routeObj.view === 'legal') {
+      updateSEOHead({
+        title: 'Privacy, Terms & Disclosure | TheoryVerse 3D',
+        description: 'Privacy policy, licensing terms, and advertising disclosure for TheoryVerse 3D.',
+        canonicalPath: '#/legal'
       });
     }
   }, [routeObj]);
 
   const showToast = (msg) => {
     setToast(msg);
-    setTimeout(() => setToast(''), 3400);
+    setTimeout(() => setToast(''), 3200);
   };
 
   const navigate = (path) => {
@@ -95,39 +148,94 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const allTheories = useMemo(() => [...localTheories, ...theoriesData], [localTheories]);
+  const allModels = useMemo(() => {
+    return modelsData.map((m) => ({
+      ...m,
+      priceInr: priceOverrides[m.slug] !== undefined ? Number(priceOverrides[m.slug]) : m.priceInr
+    }));
+  }, [priceOverrides]);
 
-  const filteredTheories = useMemo(() => {
-    return allTheories.filter((t) => {
-      const catOk = category === 'all' || t.category === category;
-      if (!catOk) return false;
+  const heroModels = useMemo(() => [
+    allModels.find((m) => m.slug === 'fusion-tokamak-concept-v3') || allModels[0],
+    allModels.find((m) => m.slug === 'house-duplex-villa-v2') || allModels[0],
+    allModels.find((m) => m.slug === 'car-apex-gtx-v2') || allModels[1],
+    allModels.find((m) => m.slug === 'engine-electric-turbine-v2') || allModels[2]
+  ], [allModels]);
+
+  const freeStarters = useMemo(() => allModels.filter((m) => m.tier === 'free'), [allModels]);
+
+  const filteredModels = useMemo(() => {
+    return allModels.filter((m) => {
+      if (category !== 'all' && m.category !== category) return false;
+      if (tierFilter !== 'all' && m.tier !== tierFilter) return false;
       if (!query.trim()) return true;
       const q = query.toLowerCase();
       return (
-        t.titleEn.toLowerCase().includes(q) ||
-        t.titleHi.toLowerCase().includes(q) ||
-        t.excerptEn.toLowerCase().includes(q) ||
-        t.category.toLowerCase().includes(q)
+        m.titleEn.toLowerCase().includes(q) ||
+        m.titleHi.toLowerCase().includes(q) ||
+        m.category.toLowerCase().includes(q) ||
+        m.sku.toLowerCase().includes(q)
       );
     });
-  }, [allTheories, category, query]);
+  }, [allModels, category, tierFilter, query]);
 
+  const activeModel = useMemo(() => {
+    if (routeObj.view !== 'model') return null;
+    return allModels.find((m) => m.slug === routeObj.slug) || allModels[0];
+  }, [routeObj, allModels]);
+
+  const allTheories = useMemo(() => [...localTheories, ...theoriesData], [localTheories]);
   const activeTheory = useMemo(() => {
-    if (routeObj.view !== 'detail') return null;
+    if (routeObj.view !== 'theory') return null;
     return allTheories.find((t) => t.slug === routeObj.slug) || allTheories[0];
   }, [routeObj, allTheories]);
 
-  const isHi = lang === 'hi';
+  const handleAddToCart = (item) => {
+    if (item.priceInr === 0) {
+      downloadFreeStarterBundle(item);
+      trackModelDownload(item.slug);
+      showToast(isHi ? 'फ़्री पैक डाउनलोड शुरू!' : `Downloading free pack: ${item.slug}`);
+      return;
+    }
+    setCart((prev) => {
+      if (prev.some((x) => (x.slug || x.id) === (item.slug || item.id))) {
+        showToast(isHi ? 'यह मॉडल पहले से कार्ट में है!' : 'Already in your cart!');
+        return prev;
+      }
+      showToast(isHi ? 'कार्ट में जोड़ दिया गया!' : `Added ${item.titleEn} to cart!`);
+      return [...prev, item];
+    });
+  };
+
+  const handleBuyNow = (item) => {
+    setCheckoutItems([item]);
+  };
+
+  const handleBuyBundle = () => {
+    setCheckoutItems([{
+      id: SITE_CONFIG.bundle.id,
+      slug: SITE_CONFIG.bundle.id,
+      titleEn: SITE_CONFIG.bundle.titleEn,
+      titleHi: SITE_CONFIG.bundle.titleHi,
+      priceInr: SITE_CONFIG.bundle.priceInr
+    }]);
+  };
+
+  const cartTotal = cart.reduce((sum, it) => sum + Number(it.priceInr || 0), 0);
   const navRoute =
-    routeObj.view === 'studio'
-      ? '/studio'
-      : routeObj.view === 'partner'
-        ? '/partner'
-        : routeObj.view === 'about'
-          ? '/about'
-          : routeObj.view === 'legal'
-            ? '/legal'
-            : '/';
+    routeObj.view === 'home' && routeObj.onlyFree
+      ? '/free'
+      : routeObj.view === 'ai-builder'
+        ? '/ai-builder'
+        : routeObj.view === 'future'
+          ? '/future'
+          : routeObj.view === 'ceo'
+            ? '/ceo'
+            : routeObj.view === 'theories' || routeObj.view === 'theory'
+              ? '/theories'
+              : routeObj.view === 'partner'
+                ? '/partner'
+                : '/';
 
   return (
     <div>
@@ -136,19 +244,117 @@ export default function App() {
         navigate={navigate}
         lang={lang}
         setLang={setLang}
+        cartCount={cart.length}
+        onOpenCart={() => setCartOpen(true)}
         onOpenSupport={() => setSupportOpen(true)}
       />
 
-      {routeObj.view === 'detail' && activeTheory && (
+      {/* AI BLUEPRINT STUDIO */}
+      {routeObj.view === 'ai-builder' && (
+        <AiBlueprintBuilder
+          lang={lang}
+          ceoPercent={aiPercent}
+          onBuyCustomBlueprint={handleBuyNow}
+          onNavigateFuture={() => navigate('/future')}
+        />
+      )}
+
+      {/* FUTURE CIVILIZATION & FUSION R&D LAB */}
+      {routeObj.view === 'future' && (
+        <FutureCivilizationHub
+          lang={lang}
+          onSelectModel={(slug) => navigate(`/model/${slug}`)}
+          onOpenAiBuilder={() => navigate('/ai-builder')}
+        />
+      )}
+
+      {/* PRODUCT DETAIL */}
+      {routeObj.view === 'model' && activeModel && (
+        <ModelDetail
+          model={activeModel}
+          allModels={allModels}
+          lang={lang}
+          onBack={() => navigate('/')}
+          onSelectModel={(slug) => navigate(`/model/${slug}`)}
+          onAddToCart={handleAddToCart}
+          onBuyNow={handleBuyNow}
+          onToast={showToast}
+        />
+      )}
+
+      {/* CEO DASHBOARD */}
+      {routeObj.view === 'ceo' && (
+        <CeoDashboard
+          models={allModels}
+          queue={modelsQueueData}
+          lang={lang}
+          aiPercent={aiPercent}
+          onAiPercentChange={(val) => {
+            setAiPercent(val);
+            showToast(isHi ? `AI प्राइसिंग नियम अपडेट: ${val}%` : `CEO AI Blueprint fee updated to ${val}% of build cost`);
+          }}
+          onSelectModel={(slug) => navigate(`/model/${slug}`)}
+          onPricesUpdated={(overrides) => setPriceOverrides({ ...overrides })}
+          onToast={showToast}
+        />
+      )}
+
+      {/* PRESERVED SCIENCE THEORY LAB */}
+      {routeObj.view === 'theory' && activeTheory && (
         <TheoryDetail
           theory={activeTheory}
           allTheories={allTheories}
           lang={lang}
-          onBack={() => navigate('/')}
+          onBack={() => navigate('/theories')}
           onSelectTheory={(slug) => navigate(`/theory/${slug}`)}
           onPartnerClick={() => navigate('/partner')}
           onToast={showToast}
         />
+      )}
+
+      {routeObj.view === 'theories' && (
+        <main className="container" style={{ padding: '38px 24px 72px' }}>
+          <span className="eyebrow"><Sparkles size={14} /> Interactive 3D Science Lab</span>
+          <h1 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.5rem)', marginBottom: 8 }}>
+            {isHi ? 'क्वांटम, बायोलॉजी और AI 3D थ्योरी लाइब्रेरी' : 'Quantum, Biology & AI 3D Science Theories'}
+          </h1>
+          <p style={{ color: '#94a3b8', marginBottom: 24 }}>
+            {isHi ? 'हमारे सभी इंटरैक्टिव विज्ञान ब्लॉग यहाँ सुरक्षित और लाइव हैं।' : 'All interactive bilingual science theories remain live and accessible here.'}
+          </p>
+          <div className="theory-grid">
+            {allTheories.map((item) => {
+              const cat = CATEGORIES[item.category] || CATEGORIES.quantum;
+              return (
+                <article
+                  key={item.slug}
+                  className="theory-card"
+                  style={{ '--card-accent': cat.color }}
+                  onClick={() => navigate(`/theory/${item.slug}`)}
+                >
+                  <div className="card-preview">
+                    <div className="card-preview-badges">
+                      <span className="badge" style={{ color: cat.color, borderColor: cat.color }}>{isHi ? cat.labelHi : cat.labelEn}</span>
+                    </div>
+                    <TheoryCardArt
+                      modelType={item.modelType}
+                      primary={item.modelConfig?.primaryColor || cat.color}
+                      accent={item.modelConfig?.accentColor || cat.accent}
+                    />
+                  </div>
+                  <div className="card-body">
+                    <div className="card-meta">
+                      <span><Calendar size={12} /> {item.publishedAt}</span>
+                      <span><Clock size={12} /> {item.readMinutes} min</span>
+                    </div>
+                    <h3 className="card-title">{isHi ? item.titleHi : item.titleEn}</h3>
+                    <p className="card-excerpt">{isHi ? item.excerptHi : item.excerptEn}</p>
+                    <div className="card-footer"><span>Explore 3D</span><ArrowRight size={15} /></div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </main>
       )}
 
       {routeObj.view === 'studio' && (
@@ -163,72 +369,15 @@ export default function App() {
       {routeObj.view === 'partner' && (
         <PartnerPage
           lang={lang}
-          totalPosts={allTheories.length}
-          queuedPosts={queueData.length}
+          totalPosts={allModels.length + allTheories.length}
+          queuedPosts={modelsQueueData.length}
           onToast={showToast}
         />
       )}
 
       {routeObj.view === 'legal' && <LegalPage lang={lang} />}
 
-      {routeObj.view === 'about' && (
-        <main className="container" style={{ padding: '42px 24px 64px', maxWidth: 920 }}>
-          <span className="eyebrow">
-            <Bot size={14} /> Automated Daily Publishing Engine
-          </span>
-          <h1 style={{ fontSize: 'clamp(1.9rem, 3.4vw, 2.7rem)', marginBottom: 14 }}>
-            {isHi ? 'आपकी वेबसाइट खुद कैसे रोज़ नई थ्योरी पोस्ट करेगी?' : 'How Daily Automatic Theory Publishing Works'}
-          </h1>
-          <p className={isHi ? 'hindi-text' : ''} style={{ color: '#94a3b8', fontSize: '1.05rem', marginBottom: 28 }}>
-            {isHi
-              ? 'यह वेबसाइट पूरी तरह मुफ़्त GitHub Pages और GitHub Actions पर सेटअप है। हर दिन सुबह 11:30 AM IST पर एक ऑटोमैटिक बॉट नई यूनिक 3D थ्योरी (हिंदी + इंग्लिश) पब्लिश करता है।'
-              : 'This platform runs completely free on GitHub Pages + GitHub Actions. Every single day at 11:30 AM IST (06:00 UTC), an automated workflow publishes a fresh bilingual 3D theory post and redeploys your site.'}
-          </p>
-
-          <div style={{ display: 'grid', gap: 18 }}>
-            <div className="glass-panel">
-              <h3 style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-                <CheckCircle2 size={18} style={{ color: '#34d399' }} />
-                1. Ready Out-of-the-Box (Zero Cost, Zero API Keys)
-              </h3>
-              <p style={{ color: '#cbd5e1', margin: 0 }}>
-                {queueData.length} brand-new interactive bilingual theories are already queued inside <code>src/data/upcoming_queue.json</code>. Each day the scheduled action moves the next one live to your homepage automatically!
-              </p>
-            </div>
-
-            <div className="glass-panel">
-              <h3 style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-                <Key size={18} style={{ color: '#22d3ee' }} />
-                2. Infinite AI-Generated Theories (Optional Gemini API)
-              </h3>
-              <p style={{ color: '#cbd5e1', margin: 0 }}>
-                Want endless brand-new theories forever? Add a free <code>GEMINI_API_KEY</code> under your GitHub repo&apos;s <strong>Settings → Secrets and variables → Actions</strong>. The daily workflow automatically detects it and invents fresh Hindi + English 3D theories every day!
-              </p>
-            </div>
-
-            <div className="glass-panel">
-              <h3 style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-                <CreditCard size={18} style={{ color: '#fbbf24' }} />
-                3. Payments &amp; Monetization (Razorpay / Stripe / UPI)
-              </h3>
-              <p style={{ color: '#cbd5e1', margin: 0 }}>
-                No fake checkout! Open <code>src/config/site.js</code> and add your real Razorpay link, Stripe link, Buy Me a Coffee URL, or UPI ID anytime you are ready to accept payments or sponsorships.
-              </p>
-            </div>
-
-            <div className="glass-panel">
-              <h3 style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-                <Globe size={18} style={{ color: '#a78bfa' }} />
-                4. Connect Your Own Custom Domain Anytime
-              </h3>
-              <p style={{ color: '#cbd5e1', margin: 0 }}>
-                Currently hosted on your free <code>github.io</code> domain. Later, you can plug in any custom domain (like <code>theoryverse.in</code>) directly inside GitHub Pages Settings with free HTTPS!
-              </p>
-            </div>
-          </div>
-        </main>
-      )}
-
+      {/* FLAGSHIP 3D MODELS & BLUEPRINTS MARKETPLACE HOME */}
       {routeObj.view === 'home' && (
         <main className="container">
           {/* Hero */}
@@ -238,76 +387,74 @@ export default function App() {
                 <div className="eyebrow">
                   <span className="pulse-dot" />
                   {isHi
-                    ? 'रोज़ 1 नई इंटरैक्टिव 3D थ्योरी • हिंदी + English'
-                    : 'Daily Auto-Published 3D Theories • Hindi + English'}
+                    ? '3 फ़्री स्टार्टर मॉडल लाइव • रोज़ 1 नया ऑटो वर्ज़न'
+                    : '3 Free Starters Live • Daily Auto-Upgraded Releases'}
                 </div>
 
                 <h1 className="hero-title">
                   {isHi ? (
                     <>
-                      विज्ञान को <span className="gradient">3D मॉडल</span> से आसान भाषा में समझें
+                      हाउस, कार और इलेक्ट्रॉनिक्स के <span className="gradient">3D मॉडल &amp; ब्लूप्रिंट</span>
                     </>
                   ) : (
                     <>
-                      Understand Science Through <span className="gradient">Living 3D Models</span>
+                      Realistic <span className="gradient">3D Models &amp; Blueprints</span> Ready to Build
                     </>
                   )}
                 </h1>
 
                 <p className={`hero-subtitle ${isHi ? 'hindi-text' : ''}`}>
                   {isHi
-                    ? 'क्वांटम फ़िज़िक्स, मानव शरीर और आधुनिक AI के सबसे गहरे सिद्धांत — घुमाएँ, एक्सप्लोर करें और आसान हिंदी व English में पढ़ें।'
-                    : 'Explore Quantum Physics, Human Biology, and Artificial Intelligence through interactive WebGL models, real-world analogies, and effortless Hindi + English explanations.'}
+                    ? 'हर कैटेगरी में 1-1 मॉडल बिल्कुल फ़्री शुरू करें! अपग्रेडेड Pro और Master वर्ज़न में रियलिस्टिक फोटो, एक्सप्लोडेड 3D व्यू, पूरे 2D CAD ब्लूप्रिंट और BOM मटेरियल डिटेल्स पाएँ।'
+                    : 'Start with 1 FREE starter 3D model in House, Car, and Electronics. Upgrade to Pro & Master Blueprint packs with photorealistic renders, exploded WebGL viewers, 2D CAD sheets, and full engineering BOMs.'}
                 </p>
 
                 <div className="hero-cta">
-                  <button
-                    className="btn btn-primary"
-                    onClick={() => navigate(`/theory/${allTheories[0].slug}`)}
-                  >
+                  <button className="btn btn-primary" onClick={() => navigate('/ai-builder')}>
                     <Sparkles size={16} />
-                    {isHi ? 'पहली 3D थ्योरी शुरू करें' : 'Launch First 3D Theory'}
+                    {isHi ? 'AI ब्लूप्रिंट बनाएँ' : 'Launch AI Builder'}
                   </button>
-                  <button className="btn btn-secondary" onClick={() => navigate('/studio')}>
-                    {isHi ? 'नई थ्योरी बनाएँ' : 'Open Creator Studio'}
+                  <button className="btn btn-secondary" onClick={() => navigate('/future')}>
+                    <Rocket size={16} />
+                    {isHi ? 'फ्यूज़न & स्पेस R&D' : 'Fusion & Space Lab'}
                   </button>
                 </div>
 
                 <div className="hero-stats">
                   <div className="stat-box">
-                    <div className="stat-value">{allTheories.length}</div>
-                    <div className="stat-label">{isHi ? 'लाइव 3D थ्योरी' : 'Live 3D Posts'}</div>
+                    <div className="stat-value">3 FREE</div>
+                    <div className="stat-label">{isHi ? 'हाउस • कार • PCB' : 'House • Car • PCB'}</div>
                   </div>
                   <div className="stat-box">
-                    <div className="stat-value">{queueData.length}+</div>
-                    <div className="stat-label">{isHi ? 'ऑटो क्यू में' : 'Daily Queued'}</div>
+                    <div className="stat-value">{allModels.length}</div>
+                    <div className="stat-label">{isHi ? 'लाइव 3D मॉडल' : 'Live 3D Assets'}</div>
                   </div>
                   <div className="stat-box">
-                    <div className="stat-value">EN / हिं</div>
-                    <div className="stat-label">{isHi ? 'दोनों भाषाएँ' : 'Bilingual Mode'}</div>
+                    <div className="stat-value">{modelsQueueData.length}+</div>
+                    <div className="stat-label">{isHi ? 'डेली ऑटो क्यू' : 'Daily Releases'}</div>
                   </div>
                 </div>
               </div>
 
               <div className="hero-stage">
-                <Theory3DViewer
-                  modelType={heroModel.id}
-                  modelConfig={{ primaryColor: heroModel.color, accentColor: heroModel.accent }}
-                  lang={isHi ? 'hi' : 'en'}
-                  compact
-                />
+                <Engineering3DViewer model={heroModels[heroIdx]} lang={lang} compact />
                 <div className="hero-stage-caption">
-                  <span style={{ color: '#cbd5e1', fontWeight: 500 }}>
-                    {isHi ? 'मॉडल बदलें:' : 'Switch 3D Engine:'}
+                  <span style={{ color: '#cbd5e1', fontWeight: 500, fontSize: '0.84rem' }}>
+                    {isHi ? '3D प्रीव्यू:' : 'Live Showcase:'}
                   </span>
                   <div className="stage-switcher">
-                    {HERO_PRESETS.map((p) => (
+                    {[
+                      { label: isHi ? 'फ़्यूज़न' : 'Fusion', idx: 0 },
+                      { label: isHi ? 'विला' : 'Villa', idx: 1 },
+                      { label: isHi ? 'सुपरकार' : 'Hypercar', idx: 2 },
+                      { label: isHi ? 'इंजन' : 'Turbine', idx: 3 }
+                    ].map((s) => (
                       <button
-                        key={p.id}
-                        className={`stage-chip ${heroModel.id === p.id ? 'active' : ''}`}
-                        onClick={() => setHeroModel(p)}
+                        key={s.label}
+                        className={`stage-chip ${heroIdx === s.idx ? 'active' : ''}`}
+                        onClick={() => setHeroIdx(s.idx)}
                       >
-                        {isHi ? p.labelHi : p.labelEn}
+                        {s.label}
                       </button>
                     ))}
                   </div>
@@ -316,11 +463,54 @@ export default function App() {
             </div>
           </section>
 
-          {/* Filter Toolbar */}
-          <section id="explore">
+          {/* FREE STARTER LAUNCH SECTION */}
+          {!routeObj.onlyFree && (
+            <section className="free-launch-strip">
+              <div className="section-head" style={{ marginBottom: 16 }}>
+                <div>
+                  <h2 className="section-title" style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+                    <Gift size={22} style={{ color: '#34d399' }} />
+                    {isHi ? 'शुरुआत फ़्री में करें — हर कैटेगरी का 1-1 मॉडल ₹0' : 'Start Free — 1 Starter Model per Category (₹0)'}
+                  </h2>
+                  <p className="section-desc" style={{ margin: '4px 0 0' }}>
+                    {isHi
+                      ? 'हाउस, कार और इलेक्ट्रॉनिक्स — तीनों के वर्किंग 3D .OBJ, ब्लूप्रिंट .SVG और स्पेक्स बिना पेमेंट डाउनलोड करें!'
+                      : 'Test our quality first! Real .OBJ 3D mesh, 2D blueprint SVG, and spec JSON included free.'}
+                  </p>
+                </div>
+              </div>
+              <div className="free-three-grid">
+                {freeStarters.map((m) => (
+                  <div key={m.slug} className="free-mini-card" onClick={() => navigate(`/model/${m.slug}`)}>
+                    <img src={m.image} alt={m.titleEn} />
+                    <div className="free-mini-body">
+                      <span className="badge free-badge">FREE • {m.category.toUpperCase()}</span>
+                      <h4>{isHi ? m.titleHi : m.titleEn}</h4>
+                      <button
+                        type="button"
+                        className="btn btn-primary btn-sm"
+                        style={{ marginTop: 8, width: '100%' }}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          trackModelDownload(m.slug);
+                          downloadFreeStarterBundle(m);
+                          showToast(isHi ? 'फ़्री पैक डाउनलोड शुरू!' : `Downloading ${m.slug} free pack!`);
+                        }}
+                      >
+                        <Download size={14} /> {isHi ? 'तुरंत डाउनलोड (.OBJ + .SVG)' : 'Download Free Pack'}
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* FILTER BAR & FULL MARKETPLACE CATALOG */}
+          <section id="catalog" style={{ marginTop: 42 }}>
             <div className="toolbar">
               <div className="category-pills">
-                {Object.values(CATEGORIES).map((cat) => (
+                {Object.values(MARKET_CATEGORIES).map((cat) => (
                   <button
                     key={cat.id}
                     className={`category-pill ${category === cat.id ? 'active' : ''}`}
@@ -333,79 +523,91 @@ export default function App() {
                 ))}
               </div>
 
-              <div className="search-box">
-                <Search size={16} />
-                <input
-                  className="search-input"
-                  placeholder={isHi ? 'थ्योरी खोजें (जैसे DNA, Quantum)...' : 'Search theories (DNA, Quantum, AI)...'}
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                />
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+                <div className="tier-pills">
+                  {['all', 'free', 'pro', 'master'].map((tf) => (
+                    <button
+                      key={tf}
+                      className={`stage-chip ${tierFilter === tf ? 'active' : ''}`}
+                      onClick={() => setTierFilter(tf)}
+                    >
+                      {tf.toUpperCase()}
+                    </button>
+                  ))}
+                </div>
+                <div className="search-box">
+                  <Search size={16} />
+                  <input
+                    className="search-input"
+                    placeholder={isHi ? 'हाउस, कार, PCB खोजें...' : 'Search house, car, PCB...'}
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                  />
+                </div>
               </div>
             </div>
 
-            <div className="section-head">
-              <div>
-                <h2 className="section-title">
-                  {isHi ? 'इंटरैक्टिव 3D थ्योरी ब्लॉग्स' : 'Interactive 3D Theory Library'}
-                </h2>
-                <p className="section-desc" style={{ margin: '4px 0 0' }}>
-                  {isHi
-                    ? 'किसी भी कार्ड पर क्लिक करें, 3D मॉडल के साथ खेलें और आसान क्विज़ हल करें।'
-                    : 'Click any card to manipulate its 3D simulation, switch between Hindi/English/Dual modes, and take the quick quiz.'}
-                </p>
-              </div>
-              <span style={{ color: '#94a3b8', fontSize: '0.88rem' }}>
-                {filteredTheories.length} {isHi ? 'पोस्ट' : 'theories'}
-              </span>
-            </div>
+            <div className="model-grid">
+              {filteredModels.map((m) => {
+                const cat = MARKET_CATEGORIES[m.category] || MARKET_CATEGORIES.house;
+                const tier = TIER_META[m.tier] || TIER_META.free;
+                const isFree = m.tier === 'free' || m.priceInr === 0;
+                const pctOff = m.originalPriceInr > m.priceInr ? Math.round((1 - m.priceInr / m.originalPriceInr) * 100) : 0;
 
-            <div className="theory-grid">
-              {filteredTheories.map((item) => {
-                const cat = CATEGORIES[item.category] || CATEGORIES.quantum;
                 return (
-                  <article
-                    key={item.slug}
-                    className="theory-card"
-                    style={{ '--card-accent': cat.color }}
-                    onClick={() => navigate(`/theory/${item.slug}`)}
-                  >
-                    <div className="card-preview">
-                      <div className="card-preview-badges">
-                        <span className="badge" style={{ color: cat.color, borderColor: cat.color }}>
-                          <span className="dot" style={{ background: cat.color }} />
-                          {isHi ? cat.labelHi : cat.labelEn}
+                  <article key={m.slug} className="model-card" onClick={() => navigate(`/model/${m.slug}`)}>
+                    <div className="model-card-img">
+                      <img src={m.image} alt={m.titleEn} loading="lazy" />
+                      <div className="model-card-badges">
+                        <span className="badge" style={{ color: tier.color, background: 'rgba(7,11,20,0.85)', borderColor: tier.border }}>
+                          {isHi ? tier.labelHi : tier.labelEn}
                         </span>
-                        <span className="badge">3D • {item.modelType.toUpperCase()}</span>
+                        <span className="badge" style={{ background: 'rgba(7,11,20,0.82)' }}>{m.version}</span>
                       </div>
-                      <TheoryCardArt
-                        modelType={item.modelType}
-                        primary={item.modelConfig?.primaryColor || cat.color}
-                        accent={item.modelConfig?.accentColor || cat.accent}
-                      />
+                      {pctOff > 0 && <span className="model-discount-flag">-{pctOff}%</span>}
                     </div>
 
-                    <div className="card-body">
-                      <div className="card-meta">
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                          <Calendar size={12} /> {item.publishedAt}
+                    <div className="model-card-body">
+                      <div className="card-meta" style={{ justifyContent: 'space-between' }}>
+                        <span style={{ color: cat.color, fontWeight: 600 }}>{isHi ? cat.labelHi : cat.labelEn}</span>
+                        <span style={{ color: '#fbbf24', display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+                          <Star size={12} fill="#fbbf24" /> {m.rating}
                         </span>
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                          <Clock size={12} /> {item.readMinutes} min
-                        </span>
-                        <span>EN • हिं</span>
                       </div>
 
-                      <h3 className="card-title">{isHi ? item.titleHi : item.titleEn}</h3>
-                      {lang === 'dual' && <div className="card-subtitle-hi">{item.titleHi}</div>}
+                      <h3 className="model-card-title">{isHi ? m.titleHi : m.titleEn}</h3>
+                      {lang === 'dual' && <div className="card-subtitle-hi">{m.titleHi}</div>}
+                      <p className="model-card-desc">{isHi ? m.subtitleHi : m.subtitleEn}</p>
 
-                      <p className={`card-excerpt ${isHi ? 'hindi-text' : ''}`}>
-                        {isHi ? item.excerptHi : item.excerptEn}
-                      </p>
-
-                      <div className="card-footer">
-                        <span>{isHi ? '3D मॉडल के साथ पढ़ें' : 'Explore Interactive 3D'}</span>
-                        <ArrowRight size={16} />
+                      <div className="model-card-footer">
+                        <div>
+                          {isFree ? (
+                            <span className="card-price free">FREE</span>
+                          ) : (
+                            <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
+                              <span className="card-price">₹{m.priceInr}</span>
+                              {m.originalPriceInr > m.priceInr && <span className="card-price-old">₹{m.originalPriceInr}</span>}
+                            </div>
+                          )}
+                        </div>
+                        <button
+                          type="button"
+                          className={`btn btn-sm ${isFree ? 'btn-secondary' : 'btn-primary'}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            if (isFree) {
+                              navigate(`/model/${m.slug}`);
+                            } else {
+                              handleAddToCart(m);
+                            }
+                          }}
+                        >
+                          {isFree ? (
+                            <><Layers size={14} /> View 3D</>
+                          ) : (
+                            <><ShoppingCart size={14} /> Add</>
+                          )}
+                        </button>
                       </div>
                     </div>
                   </article>
@@ -414,49 +616,126 @@ export default function App() {
             </div>
           </section>
 
-          {/* Sponsor / AdSense Slot */}
-          <div style={{ marginBottom: 34 }}>
-            <AdSlot slotKey="homeFeed" lang={lang} onPartnerClick={() => navigate('/partner')} />
-          </div>
+          {/* TIER PRICING COMPARISON (Blueprint & Details Depth) */}
+          <section className="pricing-tiers-section">
+            <div style={{ textAlign: 'center', marginBottom: 26 }}>
+              <span className="eyebrow"><ShieldCheck size={14} /> Transparent Blueprint Pricing</span>
+              <h2 className="section-title" style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.2rem)' }}>
+                {isHi ? 'ब्लूप्रिंट और डिटेल्स के हिसाब से सही पैक चुनें' : 'Pricing Built Around Blueprint & Engineering Depth'}
+              </h2>
+            </div>
 
-          {/* Daily Auto-Publishing Status Banner */}
-          <section className="daily-banner">
+            <div className="tier-compare-grid">
+              <div className="tier-box">
+                <div className="tier-name" style={{ color: '#34d399' }}>FREE STARTER (v1.0)</div>
+                <div className="tier-price">₹0</div>
+                <ul>
+                  <li><Check size={15} /> 1 Free Model per Category (House / Car / PCB)</li>
+                  <li><Check size={15} /> Basic 3D .OBJ Mesh Export</li>
+                  <li><Check size={15} /> 2D Outline Blueprint (.SVG)</li>
+                  <li><Check size={15} /> Key Dimensions JSON Pack</li>
+                </ul>
+                <button className="btn btn-secondary" onClick={() => navigate('/free')} style={{ width: '100%' }}>
+                  {isHi ? 'फ़्री पैक देखें' : 'Grab Free Starters'}
+                </button>
+              </div>
+
+              <div className="tier-box featured">
+                <div className="tier-badge">MOST POPULAR</div>
+                <div className="tier-name" style={{ color: '#38bdf8' }}>PRO BLUEPRINT (v2.0)</div>
+                <div className="tier-price">₹399 – ₹699</div>
+                <ul>
+                  <li><Check size={15} /> Upgraded Realistic Renders &amp; Exploded 3D</li>
+                  <li><Check size={15} /> Detailed Multi-View Blueprint (.SVG)</li>
+                  <li><Check size={15} /> Full Material BOM &amp; Column/Power Specs</li>
+                  <li><Check size={15} /> Commercial Client Use License</li>
+                </ul>
+                <button className="btn btn-primary" onClick={() => setTierFilter('pro')} style={{ width: '100%' }}>
+                  {isHi ? 'Pro मॉडल देखें' : 'Browse Pro Packs'}
+                </button>
+              </div>
+
+              <div className="tier-box">
+                <div className="tier-name" style={{ color: '#fbbf24' }}>MASTER ENGINEERING (v3.0)</div>
+                <div className="tier-price">₹999 – ₹1,499</div>
+                <ul>
+                  <li><Check size={15} /> Flagship Solar / 4x4 / 8-Layer PCB Assemblies</li>
+                  <li><Check size={15} /> Full Exploded Sub-Assemblies + MEP / Drivetrain</li>
+                  <li><Check size={15} /> Complete BOQ, Cost Estimate &amp; Pinout Schedule</li>
+                  <li><Check size={15} /> Studio &amp; Manufacturing Reference License</li>
+                </ul>
+                <button className="btn btn-support" onClick={handleBuyBundle} style={{ width: '100%' }}>
+                  {isHi ? `पूरा बंडल ₹${SITE_CONFIG.bundle.priceInr}` : `All-Access Bundle ₹${SITE_CONFIG.bundle.priceInr}`}
+                </button>
+              </div>
+            </div>
+          </section>
+
+          {/* ALL-ACCESS BUNDLE BANNER */}
+          <section className="bundle-banner">
+            <div>
+              <span className="discount-chip" style={{ marginBottom: 10 }}>{SITE_CONFIG.bundle.discountLabel}</span>
+              <h2 style={{ fontSize: 'clamp(1.45rem, 2.6vw, 2.1rem)', marginBottom: 8 }}>
+                {isHi ? SITE_CONFIG.bundle.titleHi : SITE_CONFIG.bundle.titleEn}
+              </h2>
+              <p style={{ color: '#cbd5e1', maxWidth: 620, margin: 0 }}>
+                {isHi ? SITE_CONFIG.bundle.descHi : SITE_CONFIG.bundle.descEn}
+              </p>
+            </div>
+            <div style={{ textAlign: 'right', flexShrink: 0 }}>
+              <div style={{ color: '#94a3b8', textDecoration: 'line-through', fontSize: '0.95rem' }}>
+                ₹{SITE_CONFIG.bundle.originalPriceInr}
+              </div>
+              <div style={{ fontSize: '2.2rem', fontWeight: 700, color: '#fbbf24', fontFamily: 'var(--font-display)' }}>
+                ₹{SITE_CONFIG.bundle.priceInr}
+              </div>
+              <button className="btn btn-primary" onClick={handleBuyBundle} style={{ marginTop: 8 }}>
+                <CreditCard size={16} /> {isHi ? 'UPI से बंडल अनलॉक करें' : 'Unlock Bundle via UPI'}
+              </button>
+            </div>
+          </section>
+
+          {/* DAILY AUTO-PUBLISHING BANNER */}
+          <section className="daily-banner" style={{ marginTop: 34 }}>
             <div>
               <span className="eyebrow" style={{ marginBottom: 12 }}>
-                <Bot size={14} /> GitHub Actions Auto-Publisher
+                <Bot size={14} /> GitHub Actions Daily Auto-Release
               </span>
-              <h2 style={{ fontSize: '1.6rem', marginBottom: 10 }}>
-                {isHi
-                  ? 'हर रोज़ अपने आप 1 नई 3D थ्योरी अपलोड होती है'
-                  : 'Automated Daily Theory Publishing'}
+              <h2 style={{ fontSize: '1.55rem', marginBottom: 10 }}>
+                {isHi ? 'हर दिन अपने आप नया 3D मॉडल व अपग्रेड अपलोड होता है' : 'Daily Automatic New 3D Version Publishing'}
               </h2>
-              <p className={isHi ? 'hindi-text' : ''} style={{ color: '#cbd5e1', marginBottom: 16 }}>
+              <p style={{ color: '#cbd5e1', marginBottom: 14 }}>
                 {isHi
-                  ? `हमारा शेड्यूल्ड बॉट रोज़ाना ${SITE_CONFIG.dailyPublishTimeIST} पर नई हिंदी + इंग्लिश 3D थ्योरी जोड़कर वेबसाइट लाइव अपडेट करता है।`
-                  : `Every day at ${SITE_CONFIG.dailyPublishTimeIST}, our automated workflow publishes a brand-new unique bilingual theory straight to this site — zero manual work needed.`}
+                  ? `हमारा ऑटोमैटिक बॉट रोज़ ${SITE_CONFIG.dailyPublishTimeIST} पर अगला अपग्रेडेड मॉडल और ब्लूप्रिंट लाइव करता है।`
+                  : `Every day at ${SITE_CONFIG.dailyPublishTimeIST}, GitHub Actions auto-publishes the next upgraded model + SEO sitemap straight to this live store.`}
               </p>
-              <button className="btn btn-secondary btn-sm" onClick={() => navigate('/about')}>
-                {isHi ? 'API और पेमेंट सेटअप देखें' : 'View Automation & API Setup'}
+              <button className="btn btn-secondary btn-sm" onClick={() => navigate('/ceo')}>
+                <Rocket size={14} /> {isHi ? 'CEO कमांड सेंटर खोलें' : 'Open CEO Command Center'}
               </button>
             </div>
 
             <div className="queue-preview">
               <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#94a3b8', letterSpacing: '0.05em' }}>
-                {isHi ? 'आने वाली थ्योरी (AUTO QUEUE)' : 'NEXT UP IN AUTO QUEUE'}
+                {isHi ? 'अगले ऑटो रिलीज़ (UPCOMING)' : 'NEXT AUTO-RELEASES IN QUEUE'}
               </div>
-              {queueData.slice(0, 3).map((q, idx) => (
+              {modelsQueueData.slice(0, 3).map((q, idx) => (
                 <div key={q.slug} className="queue-item">
                   <span>
-                    <strong style={{ color: '#22d3ee' }}>#{idx + 1}</strong>{' '}
-                    {isHi ? q.titleHi : q.titleEn}
+                    <strong style={{ color: '#38bdf8' }}>Day +{idx + 1}</strong>{' '}
+                    {isHi ? q.titleHi : q.titleEn} <em style={{ color: '#64748b' }}>({q.version})</em>
                   </span>
                 </div>
               ))}
             </div>
           </section>
+
+          <div style={{ marginTop: 28 }}>
+            <AdSlot slotKey="homeFeed" lang={lang} onPartnerClick={() => navigate('/partner')} />
+          </div>
         </main>
       )}
 
+      {/* FOOTER */}
       <footer className="footer">
         <div className="container footer-grid">
           <div>
@@ -466,15 +745,81 @@ export default function App() {
             </div>
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', fontSize: '0.85rem' }}>
-            <button className="nav-link" onClick={() => navigate('/')}>Explore</button>
-            <button className="nav-link" onClick={() => navigate('/studio')}>Studio</button>
-            <button className="nav-link" onClick={() => navigate('/partner')}>Partner / Ads</button>
+            <button className="nav-link" onClick={() => navigate('/')}>Models</button>
+            <button className="nav-link" onClick={() => navigate('/free')}>Free Packs</button>
+            <button className="nav-link" onClick={() => navigate('/ceo')}>CEO Hub</button>
+            <button className="nav-link" onClick={() => navigate('/theories')}>Science Lab</button>
             <button className="nav-link" onClick={() => navigate('/legal')}>Privacy &amp; Terms</button>
             <a className="nav-link" href="./feed.xml" target="_blank" rel="noreferrer">RSS Feed</a>
-            <button className="nav-link" onClick={() => setSupportOpen(true)}>Support</button>
           </div>
         </div>
       </footer>
+
+      {/* SHOPPING CART DRAWER */}
+      {cartOpen && (
+        <div className="modal-backdrop" onClick={() => setCartOpen(false)}>
+          <div className="cart-drawer" onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
+              <h3>{isHi ? `आपका कार्ट (${cart.length})` : `Your Cart (${cart.length})`}</h3>
+              <button className="modal-close" style={{ position: 'static' }} onClick={() => setCartOpen(false)}>
+                <X size={16} />
+              </button>
+            </div>
+            {cart.length === 0 ? (
+              <div style={{ color: '#94a3b8', textAlign: 'center', padding: '40px 10px' }}>
+                <ShoppingCart size={34} style={{ opacity: 0.4, marginBottom: 10 }} />
+                <div>{isHi ? 'आपका कार्ट खाली है।' : 'Your cart is empty.'}</div>
+              </div>
+            ) : (
+              <>
+                <div style={{ flex: 1, overflowY: 'auto', display: 'grid', gap: 10, alignContent: 'start' }}>
+                  {cart.map((it) => (
+                    <div key={it.slug || it.id} className="cart-item">
+                      {it.image && <img src={it.image} alt={it.titleEn} />}
+                      <div style={{ flex: 1 }}>
+                        <div style={{ fontWeight: 600, fontSize: '0.88rem' }}>{isHi ? it.titleHi : it.titleEn}</div>
+                        <div style={{ color: '#34d399', fontWeight: 700, fontSize: '0.9rem' }}>₹{it.priceInr}</div>
+                      </div>
+                      <button
+                        type="button"
+                        className="cart-remove"
+                        onClick={() => setCart((p) => p.filter((x) => (x.slug || x.id) !== (it.slug || it.id)))}
+                      >
+                        <Trash2 size={15} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                <div style={{ borderTop: '1px solid var(--border)', paddingTop: 14, marginTop: 14 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12, fontSize: '1.05rem' }}>
+                    <span>Total:</span>
+                    <strong style={{ color: '#34d399' }}>₹{cartTotal}</strong>
+                  </div>
+                  <button
+                    className="btn btn-primary"
+                    style={{ width: '100%' }}
+                    onClick={() => {
+                      setCartOpen(false);
+                      setCheckoutItems(cart);
+                    }}
+                  >
+                    <ShieldCheck size={16} /> {isHi ? 'UPI से चेकआउट करें' : 'Checkout via UPI'}
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+
+      <CheckoutModal
+        open={Boolean(checkoutItems)}
+        items={checkoutItems || []}
+        totalInr={(checkoutItems || []).reduce((s, i) => s + Number(i.priceInr || 0), 0)}
+        lang={lang}
+        onClose={() => setCheckoutItems(null)}
+        onToast={showToast}
+      />
 
       <SupportModal open={supportOpen} onClose={() => setSupportOpen(false)} lang={lang} />
       {toast && <div className="toast">{toast}</div>}

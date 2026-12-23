@@ -1,18 +1,122 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>TheoryVerse 3D — Interactive Science in Hindi &amp; English</title>
+    <title>TheoryVerse 3D — House, Car &amp; Electronics 3D Models + Blueprints</title>
     <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/</link>
-    <description>Daily interactive 3D theories covering Quantum Physics, Human Biology, and AI in easy Hindi and English.</description>
+    <description>Daily 3D models, CAD blueprints, BOM specs, and interactive science explainers in Hindi &amp; English.</description>
     <language>en-IN</language>
-    <lastBuildDate>Tue, 22 Dec 2026 08:01:38 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 05:27:44 GMT</lastBuildDate>
+    <item>
+      <title>Modern 2BHK Compact Studio Villa (v1.0) — FREE</title>
+      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/house-studio-villa-v1</link>
+      <guid isPermaLink="false">house-studio-villa-v1</guid>
+      <pubDate>Wed, 23 Dec 2026 06:00:00 GMT</pubDate>
+      <category>house</category>
+      <description>Free Starter 3D House Model + Basic Architectural Floor Plan — Start your architectural collection free! A clean 2-story compact 2BHK concrete-and-cedar villa featuring floor-to-ceiling glazing, carport bay, and ready-to-inspect floor dimensions.</description>
+    </item>
+    <item>
+      <title>Luxury Duplex Sky Villa — Full Blueprint (v2.0) — ₹499</title>
+      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/house-duplex-villa-v2</link>
+      <guid isPermaLink="false">house-duplex-villa-v2</guid>
+      <pubDate>Wed, 23 Dec 2026 06:00:00 GMT</pubDate>
+      <category>house</category>
+      <description>Upgraded Pro v2.0 • Infinity Pool, Structural Grid &amp; Complete BOQ — Major v2.0 upgrade over the starter villa: cantilevered dark charcoal slabs, travertine stone facades, frameless glass balconies, illuminated infinity plunge pool, column schedule, and complete electrical/plumbing blueprint details.</description>
+    </item>
+    <item>
+      <title>Smart Solar Eco-Bungalow — Master Pack (v3.0) — ₹1299</title>
+      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/house-solar-eco-v3</link>
+      <guid isPermaLink="false">house-solar-eco-v3</guid>
+      <pubDate>Wed, 23 Dec 2026 06:00:00 GMT</pubDate>
+      <category>house</category>
+      <description>Master v3.0 • 12kW Solar Roof Array, EV Carport &amp; Rainwater Engineering — Net-zero engineering flagship: tilted rooftop photovoltaic canopy, biophilic green living wall, timber lounge deck, 7.4kW EV fast-charge carport, greywater recycling diagram, and full MEP + steel schedule.</description>
+    </item>
+    <item>
+      <title>AeroLite EV City Coupe (v1.0) — FREE</title>
+      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/car-aerolite-ev-v1</link>
+      <guid isPermaLink="false">car-aerolite-ev-v1</guid>
+      <pubDate>Wed, 23 Dec 2026 06:00:00 GMT</pubDate>
+      <category>car</category>
+      <description>Free Starter 3D EV Car Model + Orthographic Silhouette Blueprint — Download your first electric car 3D model free! Smooth fastback city coupe profile with panoramic glass roof, LED lightbar, 19-inch aero wheels, and accurate wheelbase dimensions.</description>
+    </item>
+    <item>
+      <title>Apex GT-X Electric Hypercar — Aero Pack (v2.0) — ₹699</title>
+      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/car-apex-gtx-v2</link>
+      <guid isPermaLink="false">car-apex-gtx-v2</guid>
+      <pubDate>Wed, 23 Dec 2026 06:00:00 GMT</pubDate>
+      <category>car</category>
+      <description>Upgraded Pro v2.0 • Carbon Monocoque, Diffuser &amp; Dual-Motor Schematics — Track-focused electric hypercar v2.0 featuring forged carbon aero ducts, active rear wing geometry, visible exploded battery chassis, cyan ceramic brake calipers, and complete drivetrain schematics.</description>
+    </item>
+    <item>
+      <title>Nomad 4x4 Overland EV SUV — Master Pack (v3.0) — ₹1499</title>
+      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/car-nomad-4x4-v3</link>
+      <guid isPermaLink="false">car-nomad-4x4-v3</guid>
+      <pubDate>Wed, 23 Dec 2026 06:00:00 GMT</pubDate>
+      <category>car</category>
+      <description>Master v3.0 • Ladder Frame, Long-Travel Suspension &amp; Expedition Rack — Heavy-duty electric adventure SUV engineered with matte titanium armor panels, steel winch bumper, roof expedition rack with LED bar, beadlock wheels, 320mm ground clearance, and full mechanical BOM.</description>
+    </item>
+    <item>
+      <title>ESP32 Smart IoT Sensor Core PCB (v1.0) — FREE</title>
+      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/elec-esp32-sensor-v1</link>
+      <guid isPermaLink="false">elec-esp32-sensor-v1</guid>
+      <pubDate>Wed, 23 Dec 2026 06:00:00 GMT</pubDate>
+      <category>electronics</category>
+      <description>Free Starter 3D Electronic Part + Pinout &amp; PCB Outline Blueprint — Start building IoT hardware free! Compact 2-layer ESP32-S3 microcontroller board featuring USB-C port, RF shield module, PCB meander antenna, gold ENIG header pins, and complete GPIO pinout reference.</description>
+    </item>
+    <item>
+      <title>QuadCore Edge AI Compute Board — 6-Layer PCB (v2.0) — ₹399</title>
+      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/elec-edge-ai-board-v2</link>
+      <guid isPermaLink="false">elec-edge-ai-board-v2</guid>
+      <pubDate>Wed, 23 Dec 2026 06:00:00 GMT</pubDate>
+      <category>electronics</category>
+      <description>Upgraded Pro v2.0 • Finned Heatsink, Dual CSI &amp; Full Power Schematic — Pro-grade single-board AI computer upgraded to 6-layer impedance-controlled PCB: anodized aluminum finned heatsink, dual MIPI-CSI camera interfaces, Gigabit Ethernet, solid capacitors, and complete SMD BOM.</description>
+    </item>
+    <item>
+      <title>BLDC Drone FC + 4-in-1 ESC Stack — Master Kit (v3.0) — ₹999</title>
+      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/elec-drone-fc-v3</link>
+      <guid isPermaLink="false">elec-drone-fc-v3</guid>
+      <pubDate>Wed, 23 Dec 2026 06:00:00 GMT</pubDate>
+      <category>electronics</category>
+      <description>Master v3.0 • Dual-Board 60A MOSFET Array, Brass Standoffs &amp; Wiring Map — Complete autonomous UAV electronics stack: upper STM32H7 Flight Controller PCB with dual IMU gyro isolation, lower 60A 4-in-1 BLDC MOSFET ESC board with heavy copper battery pads, toroidal inductor coil, and brass hex standoff hardware.</description>
+    </item>
+    <item>
+      <title>Next-Gen Electric Ducted Fan Turbine Engine (v2.0) — ₹4999</title>
+      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/engine-electric-turbine-v2</link>
+      <guid isPermaLink="false">engine-electric-turbine-v2</guid>
+      <pubDate>Wed, 23 Dec 2026 06:00:00 GMT</pubDate>
+      <category>engines</category>
+      <description>Zero-Emission Aerospace Propulsion • Copper Stator &amp; Carbon Blades — Clean-aviation electric turbine concept featuring titanium ducted housing, high-density copper stator windings, ceramic ball bearings, and 12-blade carbon compressor rotor.</description>
+    </item>
+    <item>
+      <title>Reusable Orbital Satellite Launcher (Civilian) (v1.5) — ₹12999</title>
+      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/rocket-orbital-v1</link>
+      <guid isPermaLink="false">rocket-orbital-v1</guid>
+      <pubDate>Wed, 23 Dec 2026 06:00:00 GMT</pubDate>
+      <category>aerospace</category>
+      <description>Educational Aerospace Concept • Two-Stage LOX/Methane Launcher — Peaceful civilian satellite-delivery launch vehicle concept illustrating reusable booster tanks, grid fins, landing legs, payload fairing, and staging separation architecture.</description>
+    </item>
+    <item>
+      <title>Modular Lunar Research Habitat &amp; Bio-Dome (v2.0) — ₹24999</title>
+      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/space-lunar-habitat-v2</link>
+      <guid isPermaLink="false">space-lunar-habitat-v2</guid>
+      <pubDate>Wed, 23 Dec 2026 06:00:00 GMT</pubDate>
+      <category>aerospace</category>
+      <description>Human Civilization Expansion • Hydroponics, Airlocks &amp; 180kW Solar — Self-sustaining off-world civilian habitat blueprint featuring pressurized titanium airlocks, golden MLI thermal shielding, regolith radiation berms, and closed-loop hydroponic oxygen gardens.</description>
+    </item>
+    <item>
+      <title>Compact Clean Fusion Tokamak Reactor Concept (v3.0) — ₹49999</title>
+      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/fusion-tokamak-concept-v3</link>
+      <guid isPermaLink="false">fusion-tokamak-concept-v3</guid>
+      <pubDate>Wed, 23 Dec 2026 06:00:00 GMT</pubDate>
+      <category>fusion</category>
+      <description>Type-I Civilization Energy • HTS Superconducting Coils &amp; Plasma Vessel — Educational high-level research model illustrating how clean magnetic-confinement fusion energy works: D-shaped HTS superconducting coils, central solenoid, vacuum vessel, and tungsten divertor heat capture.</description>
+    </item>
     <item>
       <title>Quantum Tunneling: How Particles Walk Through Solid Walls | क्वांटम टनलिंग: कण ठोस दीवार के आर-पार कैसे निकल जाते हैं?</title>
       <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/theory/quantum-tunneling-ghost-walls</link>
       <guid isPermaLink="false">quantum-tunneling-ghost-walls</guid>
       <pubDate>Tue, 22 Dec 2026 06:00:00 GMT</pubDate>
       <category>quantum</category>
-      <description>Discover how quantum probability waves leak past impossible barriers to power stars and modern flash memory. — जानिए कैसे क्वांटम तरंगें असंभव दीवारों को पार कर सूरज और आपके फोन की मेमोरी को चलाती हैं।</description>
+      <description>Discover how quantum probability waves leak past impossible barriers to power stars and modern flash memory.</description>
     </item>
     <item>
       <title>Quantum Entanglement: The Spooky Mirror of the Universe | क्वांटम उलझाव: ब्रह्मांड का जादुई दर्पण</title>
@@ -20,7 +124,7 @@
       <guid isPermaLink="false">quantum-entanglement-mirror</guid>
       <pubDate>Tue, 22 Dec 2026 06:00:00 GMT</pubDate>
       <category>quantum</category>
-      <description>Understand Einstein&apos;s famous &apos;spooky action at a distance&apos; with an interactive pair of entangled 3D qubits connected by a live wave bridge. — आइंस्टीन के मशहूर &apos;जादुई दूरस्थ प्रभाव&apos; को इंटरैक्टिव 3D क्यूबिट जोड़ी और तरंग ब्रिज के ज़रिए आसान भाषा में समझें।</description>
+      <description>Understand Einstein&apos;s famous &apos;spooky action at a distance&apos; with an interactive pair of entangled 3D qubits connected by a live wave bridge.</description>
     </item>
     <item>
       <title>Qubits &amp; Bloch Sphere: Living Between 0 and 1 | क्यूबिट और ब्लॉक स्फीयर: &apos;0&apos; और &apos;1&apos; के बीच की जादुई दुनिया</title>
@@ -28,7 +132,7 @@
       <guid isPermaLink="false">qubit-bloch-sphere-superposition</guid>
       <pubDate>Tue, 22 Dec 2026 06:00:00 GMT</pubDate>
       <category>quantum</category>
-      <description>Apply real quantum logic gates (H, X, Z) to a 3D Bloch Sphere and see superposition collapse right before your eyes. — 3D ब्लॉक स्फीयर पर असली क्वांटम गेट (H, X, Z) लगाकर सुपरपोज़िशन और मेज़रमेंट को लाइव होते देखें।</description>
+      <description>Apply real quantum logic gates (H, X, Z) to a 3D Bloch Sphere and see superposition collapse right before your eyes.</description>
     </item>
     <item>
       <title>DNA Double Helix: The Living Source Code Inside You | डीएनए डबल हेलिक्स: आपके शरीर की जीवित कंप्यूटर कोडिंग</title>
@@ -36,7 +140,7 @@
       <guid isPermaLink="false">dna-double-helix-living-code</guid>
       <pubDate>Tue, 22 Dec 2026 06:00:00 GMT</pubDate>
       <category>biology</category>
-      <description>Unzip an interactive 3D DNA strand to discover how just four chemical letters — A, T, G, and C — write the entire blueprint of human life. — इंटरैक्टिव 3D डीएनए को ज़िप की तरह खोलकर समझें कि सिर्फ़ 4 अक्षर — A, T, G और C — पूरा मानव जीवन कैसे लिखते हैं।</description>
+      <description>Unzip an interactive 3D DNA strand to discover how just four chemical letters — A, T, G, and C — write the entire blueprint of human life.</description>
     </item>
     <item>
       <title>Neurons &amp; Synapses: How a Single Thought Sparks to Life | न्यूरॉन और साइनैप्स: आपके दिमाग में एक &apos;विचार&apos; कैसे जन्म लेता है?</title>
@@ -44,7 +148,7 @@
       <guid isPermaLink="false">human-neuron-synaptic-thought</guid>
       <pubDate>Tue, 22 Dec 2026 06:00:00 GMT</pubDate>
       <category>biology</category>
-      <description>Fire an electric action potential down a 3D myelinated neuron and watch golden neurotransmitters leap across the synaptic gap. — 3D न्यूरॉन में इलेक्ट्रिक सिग्नल फ़ायर करें और देखें कि कैसे सुनहरे केमिकल साइनैप्स के पार कूदकर संदेश पहुँचाते हैं।</description>
+      <description>Fire an electric action potential down a 3D myelinated neuron and watch golden neurotransmitters leap across the synaptic gap.</description>
     </item>
     <item>
       <title>AI Transformers &amp; Self-Attention: How ChatGPT &amp; Gemini Think | AI ट्रांसफ़ॉर्मर और अटेंशन: आधुनिक AI वाक्य का अर्थ कैसे समझते हैं?</title>
@@ -52,7 +156,7 @@
       <guid isPermaLink="false">ai-transformer-self-attention</guid>
       <pubDate>Tue, 22 Dec 2026 06:00:00 GMT</pubDate>
       <category>ai</category>
-      <description>Step inside a 3D neural network, fire a forward pass, and visualize how Self-Attention turns raw words into intelligent predictions. — 3D न्यूरल नेटवर्क के अंदर उतरें, फ़ॉरवर्ड पास चलाएँ और देखें कि &apos;सेल्फ़-अटेंशन&apos; शब्दों को समझदार जवाब में कैसे बदलता है।</description>
+      <description>Step inside a 3D neural network, fire a forward pass, and visualize how Self-Attention turns raw words into intelligent predictions.</description>
     </item>
   </channel>
 </rss>

@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Atom, Compass, Sparkles, Info, Heart, Menu, X, Briefcase } from 'lucide-react';
+import { Box, Rocket, Atom, ShoppingCart, Heart, Menu, X, Briefcase, Gift } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site.js';
 
-export default function Navbar({ route, navigate, lang, setLang, onOpenSupport }) {
+export default function Navbar({ route, navigate, lang, setLang, cartCount, onOpenCart, onOpenSupport }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const go = (path) => {
@@ -22,7 +22,7 @@ export default function Navbar({ route, navigate, lang, setLang, onOpenSupport }
           }}
         >
           <span className="brand-icon">
-            <Atom size={20} />
+            <Box size={20} />
           </span>
           <span>
             Theory<span className="accent">Verse 3D</span>
@@ -31,20 +31,28 @@ export default function Navbar({ route, navigate, lang, setLang, onOpenSupport }
 
         <nav className={`nav-links ${mobileOpen ? 'mobile-open' : ''}`}>
           <button className={`nav-link ${route === '/' ? 'active' : ''}`} onClick={() => go('/')}>
-            <Compass size={16} />
-            {lang === 'hi' ? 'थ्योरी देखें' : 'Explore'}
+            <Box size={15} />
+            {lang === 'hi' ? '3D स्टोर' : 'Models'}
           </button>
-          <button className={`nav-link ${route === '/studio' ? 'active' : ''}`} onClick={() => go('/studio')}>
-            <Sparkles size={16} />
-            {lang === 'hi' ? 'नई थ्योरी' : 'Studio'}
+          <button className={`nav-link ${route === '/ai-builder' ? 'active' : ''}`} onClick={() => go('/ai-builder')}>
+            <Box size={15} />
+            {lang === 'hi' ? 'AI ब्लूप्रिंट' : 'AI Builder'}
+          </button>
+          <button className={`nav-link ${route === '/future' ? 'active' : ''}`} onClick={() => go('/future')}>
+            <Atom size={15} />
+            {lang === 'hi' ? 'फ्यूचर R&D' : 'Future Lab'}
+          </button>
+          <button className={`nav-link ${route === '/ceo' ? 'active' : ''}`} onClick={() => go('/ceo')}>
+            <Rocket size={15} />
+            {lang === 'hi' ? 'CEO हब' : 'CEO Hub'}
+          </button>
+          <button className={`nav-link ${route === '/free' ? 'active' : ''}`} onClick={() => go('/free')}>
+            <Gift size={15} />
+            {lang === 'hi' ? 'फ़्री पैक' : 'Free'}
           </button>
           <button className={`nav-link ${route === '/partner' ? 'active' : ''}`} onClick={() => go('/partner')}>
-            <Briefcase size={16} />
-            {lang === 'hi' ? 'विज्ञापन / प्रस्ताव' : 'Partner'}
-          </button>
-          <button className={`nav-link ${route === '/about' ? 'active' : ''}`} onClick={() => go('/about')}>
-            <Info size={16} />
-            {lang === 'hi' ? 'ऑटो सेटअप' : 'Auto Setup'}
+            <Briefcase size={15} />
+            {lang === 'hi' ? 'पार्टनर' : 'Partner'}
           </button>
         </nav>
 
@@ -65,8 +73,13 @@ export default function Navbar({ route, navigate, lang, setLang, onOpenSupport }
             ))}
           </div>
 
+          <button className="btn btn-secondary btn-sm cart-trigger" onClick={onOpenCart} title="Open Cart">
+            <ShoppingCart size={15} />
+            <span className="cart-badge">{cartCount}</span>
+          </button>
+
           {SITE_CONFIG.support.enabled && (
-            <button className="btn btn-support btn-sm" onClick={onOpenSupport} title="Support & Sponsor">
+            <button className="btn btn-support btn-sm" onClick={onOpenSupport} title="Support">
               <Heart size={14} />
               <span className="label">{lang === 'hi' ? 'सपोर्ट' : 'Support'}</span>
             </button>

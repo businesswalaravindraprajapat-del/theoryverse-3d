@@ -8,10 +8,12 @@
     "generate:seo": "node scripts/generate-seo.mjs",
     "build": "node scripts/generate-seo.mjs && vite build",
     "preview": "vite preview --host 0.0.0.0 --port 4173",
-    "publish:daily": "node scripts/publish-daily-theory.mjs"
+    "publish:daily": "node scripts/publish-daily-theory.mjs",
+    "publish:model": "node scripts/publish-daily-model.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",
+    "qrcode": "^1.5.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "three": "^0.176.0"
