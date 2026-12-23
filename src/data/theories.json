@@ -1,5 +1,82 @@
 [
   {
+    "slug": "crispr-genetic-scissors",
+    "category": "biology",
+    "modelType": "dna",
+    "modelConfig": {
+      "primaryColor": "#10b981",
+      "accentColor": "#f43f5e"
+    },
+    "readMinutes": 5,
+    "titleEn": "CRISPR-Cas9: Molecular Find-and-Replace for DNA",
+    "titleHi": "CRISPR-Cas9: डीएनए में शब्द बदलने वाली सूक्ष्म कैंची",
+    "subtitleEn": "Borrowed from ancient bacteria, CRISPR acts like Ctrl+F and Edit directly on living genetic code.",
+    "subtitleHi": "बैक्टीरिया से सीखी यह तकनीक जीवित DNA में ठीक 'Ctrl+F और Edit' की तरह काम करती है।",
+    "excerptEn": "Learn how guide RNA steers Cas9 scissors straight to a mutated DNA letter inside an interactive 3D helix.",
+    "excerptHi": "इंटरैक्टिव 3D हेलिक्स के साथ समझें कि गाइड RNA कैसे DNA के गलत अक्षर को ढूँढकर सही करता है।",
+    "analogyEn": "Imagine editing a single spelling mistake inside a 3-billion-letter book without ripping a single page. CRISPR brings a built-in GPS bookmark (guide RNA) plus laser-precision scissors (Cas9).",
+    "analogyHi": "3 अरब अक्षरों की किताब में बिना पन्ना फाड़े एक गलत स्पेलिंग सुधारने की कल्पना कीजिए। CRISPR में GPS (गाइड RNA) और सटीक कैंची (Cas9) दोनों एक साथ होते हैं।",
+    "sections": [
+      {
+        "headingEn": "1. Searching the Spiral Library",
+        "headingHi": "1. डीएनए लाइब्रेरी में सही पता ढूँढना",
+        "bodyEn": "Scientists design a short RNA sequence matching the exact faulty gene. That RNA scans along the unzipped DNA helix until it locks onto the matching target letters.",
+        "bodyHi": "वैज्ञानिक एक छोटा RNA कोड बनाते हैं जो खराब जीन से मेल खाता है। यह DNA पर चलते हुए सही जगह पहुँचते ही लॉक हो जाता है।"
+      },
+      {
+        "headingEn": "2. Precision Cut & Cellular Repair",
+        "headingHi": "2. सटीक कटाई और शरीर की मरम्मत",
+        "bodyEn": "Cas9 snips both strands cleanly, allowing the cell's own repair toolkit to silence defective code or patch in a healthy sequence — opening breakthroughs for sickle cell anemia and inherited blindness.",
+        "bodyHi": "Cas9 दोनों धागों को साफ-साफ काटता है और फिर कोशिका का मरम्मत सिस्टम वहाँ स्वस्थ कोड लगा देता है — जिससे कई आनुवंशिक बीमारियों का इलाज संभव हो रहा है।"
+      }
+    ],
+    "steps": [
+      {
+        "titleEn": "Unzip Target Region",
+        "titleHi": "लक्ष्य स्थान खोलें",
+        "descEn": "Open the double helix for RNA inspection.",
+        "descHi": "जाँच के लिए दोनों धागों को अलग करें।",
+        "paramA": 0.78
+      },
+      {
+        "titleEn": "Mark Faulty Base Pair",
+        "titleHi": "गलत कोड को चिह्नित करें",
+        "descEn": "Spot the glowing mutation Cas9 targets.",
+        "descHi": "चमकते म्यूटेशन बिंदु को देखें।",
+        "action": "mutate"
+      }
+    ],
+    "takeawaysEn": [
+      "Guide RNA acts as the GPS search string; Cas9 acts as the molecular scissors.",
+      "CRISPR revolutionized medicine by making gene editing fast, accurate, and affordable."
+    ],
+    "takeawaysHi": [
+      "गाइड RNA सही पता ढूँढता है और Cas9 कैंची की तरह काटता है।",
+      "CRISPR ने आनुवंशिक चिकित्सा को तेज़ और सटीक बना दिया है।"
+    ],
+    "quiz": {
+      "questionEn": "Which molecule acts like the GPS guiding Cas9 to the exact spot in DNA?",
+      "questionHi": "Cas9 को DNA की ठीक सही जगह पहुँचाने वाले GPS का काम कौन करता है?",
+      "optionsEn": [
+        "Guide RNA",
+        "Insulin",
+        "Red blood cell",
+        "Vitamin D"
+      ],
+      "optionsHi": [
+        "गाइड RNA",
+        "इंसुलिन",
+        "विटामिन D",
+        "लाल रक्त कण"
+      ],
+      "correctIndex": 0,
+      "explainEn": "Guide RNA carries the complementary sequence that matches the exact DNA target.",
+      "explainHi": "गाइड RNA का कोड लक्ष्य DNA के अक्षरों से मेल खाकर सही जगह बताता है।"
+    },
+    "publishedAt": "2026-12-23",
+    "featured": false
+  },
+  {
     "slug": "quantum-tunneling-ghost-walls",
     "category": "quantum",
     "modelType": "atom",

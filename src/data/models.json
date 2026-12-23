@@ -1,5 +1,78 @@
 [
   {
+    "slug": "tower-vertical-farm-v2",
+    "sku": "TV-ARC-425",
+    "category": "house",
+    "tier": "pro",
+    "version": "v2.0",
+    "modelEngine": "tower_minar",
+    "featured": true,
+    "badge": "NEW UPDATE",
+    "priceInr": 1499,
+    "originalPriceInr": 2999,
+    "estimatedBuildCostInr": 18500000,
+    "rating": 4.9,
+    "image": "./images/models/tower-sky-minar.svg",
+    "colors": {
+      "primary": "#34d399",
+      "accent": "#38bdf8"
+    },
+    "titleEn": "SkyHarvest 15-Floor Vertical Hydroponic Farm Tower",
+    "titleHi": "स्काईहार्वेस्ट 15-मंज़िला वर्टिकल फ़ार्म टावर",
+    "subtitleEn": "Daily Auto-Upgrade • Indoor LED Crops & Rainwater Recycling",
+    "subtitleHi": "डेली ऑटो-अपग्रेड • शहर के अंदर साफ़ सब्ज़ी उगाने वाला टावर",
+    "summaryEn": "Urban food-security tower featuring 15 stacked aeroponic growing decks, full-spectrum LED grow rings, automated mist pumps, and rooftop solar array.",
+    "summaryHi": "कम पानी और बिना ज़मीन के शहर में फ़सल उगाने वाली 15-मंज़िला वर्टिकल फ़ार्म बिल्डिंग।",
+    "dimensions": {
+      "length": "24.0 m",
+      "width": "24.0 m",
+      "height": "58.0 m",
+      "yield": "180 Tons / Year"
+    },
+    "specs": [
+      {
+        "labelEn": "Water Saved",
+        "labelHi": "पानी बचत",
+        "value": "95% Less Than Soil Farming"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "ARC-425-FRM",
+      "scale": "1:100",
+      "revision": "Rev A (Auto Release)"
+    },
+    "bom": [
+      {
+        "item": "Aeroponic Tower Pods",
+        "spec": "Food-Grade HDPE Columns",
+        "qty": "1,200 Pods",
+        "est": "Engineering BOM"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Modular Steel Frame",
+        "method": "Bolted galvanized steel frame + insulated glass facade",
+        "tool": "Tower Crane, Laser Level"
+      }
+    ],
+    "deliverables": [
+      "3D Farm Tower (.OBJ)",
+      "Hydroponic Blueprint (.SVG)",
+      "Specs (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v2.0",
+        "date": "2026-12-23",
+        "noteEn": "Auto-published vertical farming tower.",
+        "noteHi": "डेली ऑटो-अपडेट: वर्टिकल फ़ार्म टावर।"
+      }
+    ],
+    "upgradeSlug": null,
+    "publishedAt": "2026-12-23"
+  },
+  {
     "slug": "water-ro-solar-v2",
     "sku": "TV-WTR-201",
     "category": "water",
