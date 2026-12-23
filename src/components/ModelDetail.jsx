@@ -46,9 +46,30 @@ export default function ModelDetail({
     updateSEOHead({
       title: `${model.titleEn} (${model.version}) — 3D Model & Blueprint | TheoryVerse 3D`,
       description: model.summaryEn,
-      canonicalPath: `#/model/${model.slug}`
+      canonicalPath: `#/model/${model.slug}`,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: model.titleEn,
+        sku: model.sku,
+        description: model.summaryEn,
+        image: `https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/${model.image.replace(/^\.\//, '')}`,
+        brand: { '@type': 'Brand', name: 'TheoryVerse 3D' },
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: String(model.rating || 4.9),
+          reviewCount: '12'
+        },
+        offers: {
+          '@type': 'Offer',
+          priceCurrency: 'INR',
+          price: String(model.priceInr),
+          availability: 'https://schema.org/InStock',
+          url: `https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/${model.slug}`
+        }
+      }
     });
-  }, [model.slug, model.titleEn, model.version, model.summaryEn]);
+  }, [model.slug, model.titleEn, model.version, model.summaryEn, model.sku, model.image, model.rating, model.priceInr]);
 
   const handleFreeDownload = () => {
     trackModelDownload(model.slug);

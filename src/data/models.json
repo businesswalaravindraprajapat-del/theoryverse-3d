@@ -1,5 +1,451 @@
 [
   {
+    "slug": "water-ro-solar-v2",
+    "sku": "TV-WTR-201",
+    "category": "water",
+    "tier": "pro",
+    "version": "v2.0",
+    "modelEngine": "water_ro",
+    "publishedAt": "2026-12-23",
+    "featured": true,
+    "badge": "BESTSELLER",
+    "priceInr": 899,
+    "originalPriceInr": 1799,
+    "estimatedBuildCostInr": 85000,
+    "rating": 4.9,
+    "image": "./images/models/water-ro-desalination.jpg",
+    "colors": {
+      "primary": "#06b6d4",
+      "accent": "#34d399"
+    },
+    "titleEn": "Solar RO Water Purifier & Desalination Unit",
+    "titleHi": "सोलर RO वाटर प्यूरीफायर और डीसैलिनेशन मशीन",
+    "subtitleEn": "Clean Drinking Water Machine • Off-Grid Solar + UV + 500 LPH RO",
+    "subtitleHi": "ऑफ-ग्रिड सोलर RO प्लांट • 500 LPH साफ़ पानी और UV स्टेरलाइज़र",
+    "summaryEn": "World-changing clean water machine for homes, villages, and coastal communities. Combines tilted rooftop solar array, dual stainless RO membrane vessels, UV quartz chamber, and digital TDS monitoring.",
+    "summaryHi": "गांवों, घरों और तटीय इलाकों के लिए साफ़ पानी बनाने वाली सोलर RO मशीन — डबल स्टेनलेस प्रेशर वेसल, UV चैंबर और स्मार्ट TDS मीटर के साथ।",
+    "dimensions": {
+      "length": "1,650 mm",
+      "width": "920 mm",
+      "height": "1,480 mm",
+      "output": "500 Liters / Hour"
+    },
+    "specs": [
+      {
+        "labelEn": "Purification Stages",
+        "labelHi": "फ़िल्टर स्टेज",
+        "value": "7-Stage (Sediment + Carbon + RO + UV)"
+      },
+      {
+        "labelEn": "Output Capacity",
+        "labelHi": "पानी क्षमता",
+        "value": "500 LPH Clean Drinking Water"
+      },
+      {
+        "labelEn": "Power Source",
+        "labelHi": "पावर सप्लाई",
+        "value": "1.2 kW Rooftop Solar + 24V DC Pump"
+      },
+      {
+        "labelEn": "TDS Reduction",
+        "labelHi": "TDS शुद्धिकरण",
+        "value": "Up to 98% (2,500 → <100 ppm)"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "WTR-201-PRO",
+      "scale": "1:15",
+      "revision": "Rev B (Clean Water Tech)"
+    },
+    "bom": [
+      {
+        "item": "SS304 RO Pressure Vessels",
+        "spec": "4040 Spiral Membrane Housing",
+        "qty": "2 Units",
+        "est": "₹16,500"
+      },
+      {
+        "item": "High-Pressure DC Booster Pump",
+        "spec": "24V BLDC Solar Direct",
+        "qty": "1 Unit",
+        "est": "₹14,200"
+      },
+      {
+        "item": "Quartz UV Sterilizer Chamber",
+        "spec": "36W Stainless Flow Cell",
+        "qty": "1 Unit",
+        "est": "₹7,800"
+      },
+      {
+        "item": "Solar Canopy Array",
+        "spec": "3 × 400W Mono Panels",
+        "qty": "1.2 kW",
+        "est": "₹32,000"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "SS304 Frame Skid",
+        "method": "TIG welding brushed square steel tubes + vibration-mount feet",
+        "tool": "TIG Welder, Grinder"
+      },
+      {
+        "part": "Membrane & UV Manifold",
+        "method": "Braided stainless plumbing + O-ring pressure leak check at 10 bar",
+        "tool": "Hydro Pump, Torque Wrench"
+      },
+      {
+        "part": "Solar MPPT Control Box",
+        "method": "Wire float switches, TDS probe & DC pump controller in IP65 panel",
+        "tool": "Multimeter, Crimper"
+      }
+    ],
+    "deliverables": [
+      "3D RO Machine (.OBJ — Exploded View)",
+      "Flow & Layout Blueprint (.SVG)",
+      "Complete BOM & Build Steps (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v2.0",
+        "date": "2026-12-23",
+        "noteEn": "Launched solar off-grid RO desalination blueprint.",
+        "noteHi": "सोलर RO डीसैलिनेशन मशीन ब्लूप्रिंट जारी।"
+      }
+    ],
+    "upgradeSlug": null
+  },
+  {
+    "slug": "tower-sky-minar-v2",
+    "sku": "TV-ARC-420",
+    "category": "house",
+    "tier": "master",
+    "version": "v2.5",
+    "modelEngine": "tower_minar",
+    "publishedAt": "2026-12-23",
+    "featured": true,
+    "badge": "NEW UPDATE",
+    "priceInr": 2999,
+    "originalPriceInr": 5999,
+    "estimatedBuildCostInr": 420000000,
+    "rating": 5,
+    "image": "./images/models/tower-sky-minar.svg",
+    "colors": {
+      "primary": "#38bdf8",
+      "accent": "#34d399"
+    },
+    "titleEn": "Aether Eco-Minar Skyscraper Tower (42 Floors)",
+    "titleHi": "एथर इको-मीनार स्काईस्क्रैपर टावर (42 मंज़िल)",
+    "subtitleEn": "Iconic Landmark Building • Twisted Glass Curtain Wall & Sky Gardens",
+    "subtitleHi": "आइकॉनिक मीनार व बिल्डिंग • ट्विस्टेड ग्लास, स्काई गार्डन और विंड स्पायर",
+    "summaryEn": "A futuristic landmark tower blending twisted aerodynamic geometry, terraced sky gardens every 6 floors, integrated roof wind-spire turbines, and earthquake-damped RCC core.",
+    "summaryHi": "आधुनिक शहर की पहचान बनने वाली 42-मंज़िला इको-मीनार बिल्डिंग — हर 6 मंज़िल पर स्काई गार्डन, ग्लास कर्टन वॉल और भूकंप-रोधी कोर।",
+    "dimensions": {
+      "length": "54.0 m",
+      "width": "54.0 m",
+      "height": "186.0 m",
+      "area": "4,80,000 sq.ft"
+    },
+    "specs": [
+      {
+        "labelEn": "Total Height",
+        "labelHi": "कुल ऊंचाई",
+        "value": "186 m (42 Floors + Spire)"
+      },
+      {
+        "labelEn": "Structure Core",
+        "labelHi": "स्ट्रक्चरल कोर",
+        "value": "M60 RCC + Outrigger Steel Truss"
+      },
+      {
+        "labelEn": "Eco Systems",
+        "labelHi": "इको सिस्टम",
+        "value": "6 Sky Gardens + Solar Glazing"
+      },
+      {
+        "labelEn": "Seismic Rating",
+        "labelHi": "भूकंप सुरक्षा",
+        "value": "Zone-IV Tuned Mass Damper"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "ARC-420-TWR",
+      "scale": "1:200",
+      "revision": "Rev A (Landmark Tower)"
+    },
+    "bom": [
+      {
+        "item": "High-Strength M60 Concrete",
+        "spec": "Core Walls & Deep Pile Raft",
+        "qty": "48,000 m³",
+        "est": "Mega Project BOM"
+      },
+      {
+        "item": "Low-E Solar Facade Glass",
+        "spec": "Double-Glazed Curved Curtain",
+        "qty": "31,000 m²",
+        "est": "Mega Project BOM"
+      },
+      {
+        "item": "Tuned Mass Damper",
+        "spec": "600-Ton Steel Pendulum",
+        "qty": "1 System",
+        "est": "Mega Project BOM"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Deep Pile Raft Foundation",
+        "method": "Bored cast-in-situ piles + continuous M60 concrete raft pour",
+        "tool": "Piling Rig, Boom Pumps"
+      },
+      {
+        "part": "Twisted Floor Plate Core",
+        "method": "Jump-form slip core climbing + rotated perimeter steel diagrids",
+        "tool": "Tower Crane, Laser Total Station"
+      },
+      {
+        "part": "Curtain Wall & Sky Spire",
+        "method": "Unitized crane-hung glass modules + crown spire hoisting",
+        "tool": "Spider Crane, Riggers"
+      }
+    ],
+    "deliverables": [
+      "42-Floor Twisted 3D Tower (.OBJ)",
+      "Structural Core Blueprint (.SVG)",
+      "Landmark Engineering Specs (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v2.5",
+        "date": "2026-12-23",
+        "noteEn": "Added iconic 42-floor eco-minar tower model.",
+        "noteHi": "42-मंज़िल इको-मीनार टावर मॉडल जारी।"
+      }
+    ],
+    "upgradeSlug": null
+  },
+  {
+    "slug": "robot-civic-helper-v2",
+    "sku": "TV-ROB-301",
+    "category": "robotics",
+    "tier": "pro",
+    "version": "v2.0",
+    "modelEngine": "robot_civic",
+    "publishedAt": "2026-12-23",
+    "featured": true,
+    "badge": "TRENDING",
+    "priceInr": 1899,
+    "originalPriceInr": 3999,
+    "estimatedBuildCostInr": 380000,
+    "rating": 4.9,
+    "image": "./images/models/robot-civic-helper.svg",
+    "colors": {
+      "primary": "#f472b6",
+      "accent": "#38bdf8"
+    },
+    "titleEn": "Aura Autonomous Civic Helper Robot",
+    "titleHi": "ऑरा ऑटोनॉमस हेल्पर रोबोट (घर व फ़ैक्ट्री)",
+    "subtitleEn": "24-DOF Humanoid Machine • AI Stereo Vision & 25kg Lift Capacity",
+    "subtitleHi": "24-जॉइंट ह्यूमनॉइड रोबोट • AI विज़न और 25 किलो उठाने की क्षमता",
+    "summaryEn": "A practical humanoid assistance robot built for warehouse lifting, elder care, smart factory tasks, and laboratory automation — featuring brushless quasi-direct-drive joints and stereo optical visor.",
+    "summaryHi": "घर, फ़ैक्ट्री और बुजुर्गों की मदद के लिए डिज़ाइन किया गया स्मार्ट ह्यूमनॉइड रोबोट — 24 ब्रशलेस मोटर जॉइंट और AI कैमरा विज़न के साथ।",
+    "dimensions": {
+      "length": "580 mm",
+      "width": "420 mm",
+      "height": "1,720 mm",
+      "payload": "25 kg Dual-Arm"
+    },
+    "specs": [
+      {
+        "labelEn": "Degrees of Freedom",
+        "labelHi": "जॉइंट्स (DOF)",
+        "value": "24-DOF Quasi-Direct Drive BLDC"
+      },
+      {
+        "labelEn": "Battery Runtime",
+        "labelHi": "बैटरी बैकअप",
+        "value": "6.5 Hours (Swappable 48V Li-ion)"
+      },
+      {
+        "labelEn": "AI Compute Core",
+        "labelHi": "AI चिप",
+        "value": "64 TOPS Stereo Vision + SLAM"
+      },
+      {
+        "labelEn": "Frame Material",
+        "labelHi": "बॉडी मटेरियल",
+        "value": "7075 Aluminum + Matte Composite"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "ROB-301-PRO",
+      "scale": "1:10",
+      "revision": "Rev B (Humanoid Build)"
+    },
+    "bom": [
+      {
+        "item": "BLDC Actuator Modules",
+        "spec": "Planetary 9:1 Integrated Torque",
+        "qty": "24 Units",
+        "est": "₹1,85,000"
+      },
+      {
+        "item": "7075 CNC Skeleton Links",
+        "spec": "Anodized Hollow Arms & Legs",
+        "qty": "1 Set",
+        "est": "₹62,000"
+      },
+      {
+        "item": "AI Compute & Depth Visor",
+        "spec": "64 TOPS SBC + Dual RGB-D",
+        "qty": "1 Assembly",
+        "est": "₹58,000"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "CNC Aluminum Limbs",
+        "method": "5-axis hollow pocket milling for high stiffness-to-weight limbs",
+        "tool": "5-Axis CNC Mill"
+      },
+      {
+        "part": "Harmonic / Planetary Joints",
+        "method": "Pre-assemble BLDC stators, encoders & CAN-bus daisy-chain harness",
+        "tool": "Bearing Press, Soldering"
+      },
+      {
+        "part": "Balance & SLAM Calibration",
+        "method": "IMU zeroing + physics-sim gait tuning before powered stand-test",
+        "tool": "ROS2 Bench, Safety Gantry"
+      }
+    ],
+    "deliverables": [
+      "Articulated 3D Robot (.OBJ — Exploded)",
+      "Actuator & Joint Blueprint (.SVG)",
+      "Full Robotics BOM & Build Steps (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v2.0",
+        "date": "2026-12-23",
+        "noteEn": "Launched 24-DOF humanoid helper robot model.",
+        "noteHi": "24-DOF हेल्पर रोबोट मॉडल रिलीज़।"
+      }
+    ],
+    "upgradeSlug": null
+  },
+  {
+    "slug": "energy-hydrogen-hub-v3",
+    "sku": "TV-ENE-405",
+    "category": "fusion",
+    "tier": "master",
+    "version": "v3.0",
+    "modelEngine": "hydrogen_hub",
+    "publishedAt": "2026-12-23",
+    "featured": true,
+    "badge": "NEW UPDATE",
+    "priceInr": 3999,
+    "originalPriceInr": 7999,
+    "estimatedBuildCostInr": 6500000,
+    "rating": 4.9,
+    "image": "./images/models/energy-hydrogen-hub.svg",
+    "colors": {
+      "primary": "#34d399",
+      "accent": "#22d3ee"
+    },
+    "titleEn": "Green Hydrogen Microgrid & EV Swap Hub",
+    "titleHi": "ग्रीन हाइड्रोजन माइक्रोग्रिड और EV बैटरी स्वैप हब",
+    "subtitleEn": "Zero-Carbon Highway Station • Solar Electrolyzer + 350 Bar H₂ Tanks",
+    "subtitleHi": "ज़ीरो-कार्बन हाईवे स्टेशन • सोलर इलेक्ट्रोलाइज़र और 5-मिनट EV स्वैप",
+    "summaryEn": "A modular clean-energy station combining an overhead solar canopy, PEM water electrolyzer, triple 350-bar hydrogen storage cylinders, and an automated 5-minute EV battery swap kiosk.",
+    "summaryHi": "शहरों और हाईवे के लिए भविष्य का एनर्जी स्टेशन — सोलर छत, हाइड्रोजन टैंक और तेज़ EV बैटरी स्वैप कियोस्क के साथ।",
+    "dimensions": {
+      "length": "14.0 m",
+      "width": "9.0 m",
+      "height": "5.4 m",
+      "output": "120 kW + 60 kg H₂/day"
+    },
+    "specs": [
+      {
+        "labelEn": "Hydrogen Storage",
+        "labelHi": "हाइड्रोजन स्टोरेज",
+        "value": "3 × 350 Bar Type-IV Cylinders"
+      },
+      {
+        "labelEn": "Electrolyzer",
+        "labelHi": "इलेक्ट्रोलाइज़र",
+        "value": "PEM Solar-Direct (60 kg/day)"
+      },
+      {
+        "labelEn": "EV Swap Bays",
+        "labelHi": "EV स्वैप टाइम",
+        "value": "5 Minutes Automated Swap"
+      },
+      {
+        "labelEn": "Safety Rating",
+        "labelHi": "सुरक्षा",
+        "value": "ATEX Zone-2 + H₂ Leak Sensors"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "ENE-405-MST",
+      "scale": "1:50",
+      "revision": "Rev C (Microgrid Hub)"
+    },
+    "bom": [
+      {
+        "item": "Type-IV Composite H₂ Tanks",
+        "spec": "Carbon-Wrapped 350 Bar",
+        "qty": "3 Tanks",
+        "est": "₹18,00,000"
+      },
+      {
+        "item": "PEM Water Electrolyzer Skid",
+        "spec": "Modular 100 kW Stack",
+        "qty": "1 Skid",
+        "est": "₹24,00,000"
+      },
+      {
+        "item": "Solar Canopy + EV Kiosk",
+        "spec": "40 kW Bifacial + Swap Bay",
+        "qty": "1 Hub",
+        "est": "₹14,00,000"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Reinforced Concrete Pad",
+        "method": "Anti-static grounded concrete pad with blast-safe tank zoning",
+        "tool": "Laser Screed, Earth Tester"
+      },
+      {
+        "part": "Hydrogen Piping Manifold",
+        "method": "Orbital-welded SS316L tubing + helium leak certification",
+        "tool": "Orbital Welder, Leak Spec"
+      },
+      {
+        "part": "SCADA & Leak Safety Loop",
+        "method": "Connect H₂ sensors, auto-shutoff solenoids & cloud telemetry",
+        "tool": "PLC Rig, Safety Bench"
+      }
+    ],
+    "deliverables": [
+      "3D Microgrid Station (.OBJ)",
+      "Station Layout Blueprint (.SVG)",
+      "Clean Energy BOM & Specs (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v3.0",
+        "date": "2026-12-23",
+        "noteEn": "Added Green Hydrogen Microgrid & EV Swap Station.",
+        "noteHi": "ग्रीन हाइड्रोजन माइक्रोग्रिड हब जोड़ा गया।"
+      }
+    ],
+    "upgradeSlug": null
+  },
+  {
     "slug": "house-studio-villa-v1",
     "sku": "TV-HSE-101",
     "category": "house",

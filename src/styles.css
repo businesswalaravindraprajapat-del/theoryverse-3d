@@ -2527,3 +2527,109 @@ p {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* E-Commerce Shop Search Bar, Sort Dropdown & Wishlist */
+.shop-search-hero {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.shop-search-input-wrap {
+  flex: 1;
+  min-width: 260px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.shop-search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 0.96rem;
+  color: #f8fafc;
+}
+
+.shop-search-input::placeholder {
+  color: #64748b;
+}
+
+.clear-search-btn {
+  background: rgba(148, 163, 184, 0.16);
+  border: none;
+  color: #cbd5e1;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.shop-sort-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid var(--border-bright);
+}
+
+.sort-select {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f8fafc;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sort-select option {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.shop-results-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 2px 4px;
+  font-size: 0.84rem;
+  color: #94a3b8;
+}
+
+.wishlist-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(7, 11, 20, 0.82);
+  color: #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.wishlist-btn:hover {
+  transform: scale(1.1);
+  border-color: #fb7185;
+}
+
+.wishlist-btn.active {
+  color: #fb7185;
+  border-color: rgba(251, 113, 133, 0.65);
+  background: rgba(251, 113, 133, 0.16);
+}

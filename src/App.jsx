@@ -16,7 +16,9 @@ import {
   Trash2,
   CreditCard,
   Clock,
-  Calendar
+  Calendar,
+  Heart,
+  SlidersHorizontal
 } from 'lucide-react';
 import modelsData from './data/models.json';
 import modelsQueueData from './data/models_queue.json';
@@ -42,19 +44,22 @@ import { getStoreState, trackModelDownload } from './utils/storeMetrics.js';
 import { injectAnalytics, injectAdSenseScript, updateSEOHead, recordPageView } from './utils/seo.js';
 
 function parseHashRoute() {
-  const raw = window.location.hash.replace(/^#/, '') || '/';
-  if (raw.startsWith('/model/')) return { view: 'model', slug: raw.replace('/model/', '') };
-  if (raw.startsWith('/theory/')) return { view: 'theory', slug: raw.replace('/theory/', '') };
-  if (raw === '/ai-builder') return { view: 'ai-builder' };
-  if (raw === '/future') return { view: 'future' };
-  if (raw === '/free') return { view: 'home', onlyFree: true };
-  if (raw === '/ceo') return { view: 'ceo' };
-  if (raw === '/theories') return { view: 'theories' };
-  if (raw === '/studio') return { view: 'studio' };
-  if (raw === '/partner') return { view: 'partner' };
-  if (raw === '/legal') return { view: 'legal' };
-  if (raw === '/about') return { view: 'ceo' };
-  return { view: 'home', onlyFree: false };
+  const full = window.location.hash.replace(/^#/, '') || '/';
+  const [raw, qs] = full.split('?');
+  const params = new URLSearchParams(qs || '');
+  const qParam = params.get('q') || '';
+  if (raw.startsWith('/model/')) return { view: 'model', slug: raw.replace('/model/', ''), qParam };
+  if (raw.startsWith('/theory/')) return { view: 'theory', slug: raw.replace('/theory/', ''), qParam };
+  if (raw === '/ai-builder') return { view: 'ai-builder', qParam };
+  if (raw === '/future') return { view: 'future', qParam };
+  if (raw === '/free') return { view: 'home', onlyFree: true, qParam };
+  if (raw === '/ceo') return { view: 'ceo', qParam };
+  if (raw === '/theories') return { view: 'theories', qParam };
+  if (raw === '/studio') return { view: 'studio', qParam };
+  if (raw === '/partner') return { view: 'partner', qParam };
+  if (raw === '/legal') return { view: 'legal', qParam };
+  if (raw === '/about') return { view: 'ceo', qParam };
+  return { view: 'home', onlyFree: false, qParam };
 }
 
 export default function App() {
@@ -62,7 +67,11 @@ export default function App() {
   const [lang, setLang] = useState('dual');
   const [category, setCategory] = useState('all');
   const [tierFilter, setTierFilter] = useState('all');
-  const [query, setQuery] = useState('');
+  const [sortBy, setSortBy] = useState('featured');
+  const [query, setQuery] = useState(() => parseHashRoute().qParam || '');
+  const [wishlist, setWishlist] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('tv_wishlist_v1') || '[]'); } catch { return []; }
+  });
   const [heroIdx, setHeroIdx] = useState(0);
   const [cart, setCart] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
@@ -72,6 +81,15 @@ export default function App() {
   const [priceOverrides, setPriceOverrides] = useState(() => getStoreState().priceOverrides || {});
   const [aiPercent, setAiPercent] = useState(AI_PRICING_CONFIG.blueprintPercentOfBuildCost);
   const [localTheories, setLocalTheories] = useState([]);
+
+  const toggleWishlist = (slug) => {
+    setWishlist((prev) => {
+      const next = prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug];
+      try { localStorage.setItem('tv_wishlist_v1', JSON.stringify(next)); } catch {}
+      showToast(prev.includes(slug) ? (isHi ? 'विशलिस्ट से हटाया गया' : 'Removed from wishlist') : (isHi ? 'विशलिस्ट में सेव किया!' : 'Saved to wishlist!'));
+      return next;
+    });
+  };
 
   const isHi = lang === 'hi';
 
@@ -165,19 +183,29 @@ export default function App() {
   const freeStarters = useMemo(() => allModels.filter((m) => m.tier === 'free'), [allModels]);
 
   const filteredModels = useMemo(() => {
-    return allModels.filter((m) => {
+    const list = allModels.filter((m) => {
       if (category !== 'all' && m.category !== category) return false;
-      if (tierFilter !== 'all' && m.tier !== tierFilter) return false;
+      if (tierFilter === 'wishlist' && !wishlist.includes(m.slug)) return false;
+      if (tierFilter !== 'all' && tierFilter !== 'wishlist' && m.tier !== tierFilter) return false;
       if (!query.trim()) return true;
       const q = query.toLowerCase();
       return (
         m.titleEn.toLowerCase().includes(q) ||
         m.titleHi.toLowerCase().includes(q) ||
+        (m.subtitleEn || '').toLowerCase().includes(q) ||
+        (m.subtitleHi || '').toLowerCase().includes(q) ||
         m.category.toLowerCase().includes(q) ||
         m.sku.toLowerCase().includes(q)
       );
     });
-  }, [allModels, category, tierFilter, query]);
+    const sorted = [...list];
+    if (sortBy === 'price-asc') sorted.sort((a, b) => a.priceInr - b.priceInr);
+    else if (sortBy === 'price-desc') sorted.sort((a, b) => b.priceInr - a.priceInr);
+    else if (sortBy === 'rating') sorted.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+    else if (sortBy === 'free-first') sorted.sort((a, b) => (a.priceInr === 0 ? -1 : b.priceInr === 0 ? 1 : a.priceInr - b.priceInr));
+    else if (sortBy === 'featured') sorted.sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+    return sorted;
+  }, [allModels, category, tierFilter, query, sortBy, wishlist]);
 
   const activeModel = useMemo(() => {
     if (routeObj.view !== 'model') return null;
@@ -506,9 +534,41 @@ export default function App() {
             </section>
           )}
 
-          {/* FILTER BAR & FULL MARKETPLACE CATALOG */}
+          {/* E-COMMERCE SHOP SEARCH & FILTER BAR */}
           <section id="catalog" style={{ marginTop: 42 }}>
-            <div className="toolbar">
+            <div className="shop-search-hero">
+              <div className="shop-search-input-wrap">
+                <Search size={20} style={{ color: '#38bdf8', flexShrink: 0 }} />
+                <input
+                  className="shop-search-input"
+                  placeholder={
+                    isHi
+                      ? 'कोई भी प्रोडक्ट खोजें: House, Minar Tower, EV Car, RO Water, PCB, Robot, Rocket, Fusion...'
+                      : 'Search the 3D Store: House, Tower, EV Car, RO Water, PCB, Robot, Turbine, Rocket, Fusion...'
+                  }
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+                {query && (
+                  <button type="button" className="clear-search-btn" onClick={() => setQuery('')}>
+                    <X size={16} />
+                  </button>
+                )}
+              </div>
+
+              <div className="shop-sort-wrap">
+                <SlidersHorizontal size={15} style={{ color: '#94a3b8' }} />
+                <select className="sort-select" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+                  <option value="featured">{isHi ? 'फ़ीचर्ड (लोकप्रिय)' : 'Sort: Featured'}</option>
+                  <option value="free-first">{isHi ? 'फ़्री पहले' : 'Free First'}</option>
+                  <option value="price-asc">{isHi ? 'कीमत: कम → ज़्यादा' : 'Price: Low → High'}</option>
+                  <option value="price-desc">{isHi ? 'कीमत: ज़्यादा → कम' : 'Price: High → Low'}</option>
+                  <option value="rating">{isHi ? 'टॉप रेटेड' : 'Top Rated'}</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="toolbar" style={{ marginTop: 14 }}>
               <div className="category-pills">
                 {Object.values(MARKET_CATEGORIES).map((cat) => (
                   <button
@@ -523,97 +583,151 @@ export default function App() {
                 ))}
               </div>
 
-              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-                <div className="tier-pills">
-                  {['all', 'free', 'pro', 'master'].map((tf) => (
-                    <button
-                      key={tf}
-                      className={`stage-chip ${tierFilter === tf ? 'active' : ''}`}
-                      onClick={() => setTierFilter(tf)}
-                    >
-                      {tf.toUpperCase()}
-                    </button>
-                  ))}
-                </div>
-                <div className="search-box">
-                  <Search size={16} />
-                  <input
-                    className="search-input"
-                    placeholder={isHi ? 'हाउस, कार, PCB खोजें...' : 'Search house, car, PCB...'}
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                  />
-                </div>
+              <div className="tier-pills">
+                {['all', 'free', 'pro', 'master', 'wishlist'].map((tf) => (
+                  <button
+                    key={tf}
+                    className={`stage-chip ${tierFilter === tf ? 'active' : ''}`}
+                    onClick={() => setTierFilter(tf)}
+                  >
+                    {tf === 'wishlist' ? `♥ ${wishlist.length}` : tf.toUpperCase()}
+                  </button>
+                ))}
               </div>
             </div>
 
-            <div className="model-grid">
-              {filteredModels.map((m) => {
-                const cat = MARKET_CATEGORIES[m.category] || MARKET_CATEGORIES.house;
-                const tier = TIER_META[m.tier] || TIER_META.free;
-                const isFree = m.tier === 'free' || m.priceInr === 0;
-                const pctOff = m.originalPriceInr > m.priceInr ? Math.round((1 - m.priceInr / m.originalPriceInr) * 100) : 0;
-
-                return (
-                  <article key={m.slug} className="model-card" onClick={() => navigate(`/model/${m.slug}`)}>
-                    <div className="model-card-img">
-                      <img src={m.image} alt={m.titleEn} loading="lazy" />
-                      <div className="model-card-badges">
-                        <span className="badge" style={{ color: tier.color, background: 'rgba(7,11,20,0.85)', borderColor: tier.border }}>
-                          {isHi ? tier.labelHi : tier.labelEn}
-                        </span>
-                        <span className="badge" style={{ background: 'rgba(7,11,20,0.82)' }}>{m.version}</span>
-                      </div>
-                      {pctOff > 0 && <span className="model-discount-flag">-{pctOff}%</span>}
-                    </div>
-
-                    <div className="model-card-body">
-                      <div className="card-meta" style={{ justifyContent: 'space-between' }}>
-                        <span style={{ color: cat.color, fontWeight: 600 }}>{isHi ? cat.labelHi : cat.labelEn}</span>
-                        <span style={{ color: '#fbbf24', display: 'inline-flex', alignItems: 'center', gap: 3 }}>
-                          <Star size={12} fill="#fbbf24" /> {m.rating}
-                        </span>
-                      </div>
-
-                      <h3 className="model-card-title">{isHi ? m.titleHi : m.titleEn}</h3>
-                      {lang === 'dual' && <div className="card-subtitle-hi">{m.titleHi}</div>}
-                      <p className="model-card-desc">{isHi ? m.subtitleHi : m.subtitleEn}</p>
-
-                      <div className="model-card-footer">
-                        <div>
-                          {isFree ? (
-                            <span className="card-price free">FREE</span>
-                          ) : (
-                            <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
-                              <span className="card-price">₹{m.priceInr}</span>
-                              {m.originalPriceInr > m.priceInr && <span className="card-price-old">₹{m.originalPriceInr}</span>}
-                            </div>
-                          )}
-                        </div>
-                        <button
-                          type="button"
-                          className={`btn btn-sm ${isFree ? 'btn-secondary' : 'btn-primary'}`}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            if (isFree) {
-                              navigate(`/model/${m.slug}`);
-                            } else {
-                              handleAddToCart(m);
-                            }
-                          }}
-                        >
-                          {isFree ? (
-                            <><Layers size={14} /> View 3D</>
-                          ) : (
-                            <><ShoppingCart size={14} /> Add</>
-                          )}
-                        </button>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
+            <div className="shop-results-bar">
+              <span>
+                {isHi
+                  ? `${allModels.length} में से ${filteredModels.length} मॉडल दिखाए जा रहे हैं`
+                  : `Showing ${filteredModels.length} of ${allModels.length} 3D products & blueprints`}
+              </span>
+              {(category !== 'all' || tierFilter !== 'all' || query) && (
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => {
+                    setCategory('all');
+                    setTierFilter('all');
+                    setQuery('');
+                  }}
+                >
+                  {isHi ? 'फ़िल्टर साफ़ करें' : 'Reset Filters'}
+                </button>
+              )}
             </div>
+
+            {filteredModels.length === 0 ? (
+              <div className="glass-panel" style={{ textAlign: 'center', padding: '48px 24px', marginTop: 18 }}>
+                <Search size={34} style={{ color: '#64748b', marginBottom: 10 }} />
+                <h3>{isHi ? 'कोई मॉडल नहीं मिला' : 'No matching 3D models found'}</h3>
+                <p style={{ color: '#94a3b8', marginBottom: 16 }}>
+                  {isHi ? 'कृपया कोई दूसरा शब्द खोजें या AI Builder से कस्टम ब्लूप्रिंट बनाएँ।' : 'Try another keyword or generate a custom blueprint in the AI Builder.'}
+                </p>
+                <button className="btn btn-primary btn-sm" onClick={() => navigate('/ai-builder')}>
+                  <Sparkles size={14} /> {isHi ? 'AI ब्लूप्रिंट स्टूडियो खोलें' : 'Build with AI'}
+                </button>
+              </div>
+            ) : (
+              <div className="model-grid">
+                {filteredModels.map((m) => {
+                  const cat = MARKET_CATEGORIES[m.category] || MARKET_CATEGORIES.house;
+                  const tier = TIER_META[m.tier] || TIER_META.free;
+                  const isFree = m.tier === 'free' || m.priceInr === 0;
+                  const isWished = wishlist.includes(m.slug);
+                  const pctOff = m.originalPriceInr > m.priceInr ? Math.round((1 - m.priceInr / m.originalPriceInr) * 100) : 0;
+
+                  return (
+                    <article key={m.slug} className="model-card" onClick={() => navigate(`/model/${m.slug}`)}>
+                      <div className="model-card-img">
+                        <img src={m.image} alt={m.titleEn} loading="lazy" />
+                        <div className="model-card-badges">
+                          <span className="badge" style={{ color: tier.color, background: 'rgba(7,11,20,0.88)', borderColor: tier.border }}>
+                            {m.badge || (isHi ? tier.labelHi : tier.labelEn)}
+                          </span>
+                          <button
+                            type="button"
+                            className={`wishlist-btn ${isWished ? 'active' : ''}`}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleWishlist(m.slug);
+                            }}
+                            title="Save to Wishlist"
+                          >
+                            <Heart size={14} fill={isWished ? '#fb7185' : 'none'} />
+                          </button>
+                        </div>
+                        {pctOff > 0 && <span className="model-discount-flag">-{pctOff}%</span>}
+                      </div>
+
+                      <div className="model-card-body">
+                        <div className="card-meta" style={{ justifyContent: 'space-between' }}>
+                          <span style={{ color: cat.color, fontWeight: 600 }}>{isHi ? cat.labelHi : cat.labelEn}</span>
+                          <span style={{ color: '#fbbf24', display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+                            <Star size={12} fill="#fbbf24" /> {m.rating} • {m.version}
+                          </span>
+                        </div>
+
+                        <h3 className="model-card-title">{isHi ? m.titleHi : m.titleEn}</h3>
+                        {lang === 'dual' && <div className="card-subtitle-hi">{m.titleHi}</div>}
+                        <p className="model-card-desc">{isHi ? m.subtitleHi : m.subtitleEn}</p>
+
+                        <div className="model-card-footer" style={{ gap: 8 }}>
+                          <div>
+                            {isFree ? (
+                              <span className="card-price free">FREE</span>
+                            ) : (
+                              <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
+                                <span className="card-price">₹{m.priceInr.toLocaleString('en-IN')}</span>
+                                {m.originalPriceInr > m.priceInr && <span className="card-price-old">₹{m.originalPriceInr.toLocaleString('en-IN')}</span>}
+                              </div>
+                            )}
+                          </div>
+                          <div style={{ display: 'flex', gap: 6 }}>
+                            {isFree ? (
+                              <button
+                                type="button"
+                                className="btn btn-sm btn-secondary"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  navigate(`/model/${m.slug}`);
+                                }}
+                              >
+                                <Layers size={14} /> View 3D
+                              </button>
+                            ) : (
+                              <>
+                                <button
+                                  type="button"
+                                  className="btn btn-sm btn-secondary"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleAddToCart(m);
+                                  }}
+                                  title="Add to Cart"
+                                >
+                                  <ShoppingCart size={14} />
+                                </button>
+                                <button
+                                  type="button"
+                                  className="btn btn-sm btn-primary"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleBuyNow(m);
+                                  }}
+                                >
+                                  {isHi ? 'खरीदें' : 'Buy'}
+                                </button>
+                              </>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
           </section>
 
           {/* TIER PRICING COMPARISON (Blueprint & Details Depth) */}

@@ -91,6 +91,54 @@ export function buildBlueprintSvg(model) {
       <line x1="100" y1="444" x2="660" y2="444" stroke="#38bdf8" stroke-width="1" stroke-dasharray="10 5" />
       <text x="380" y="449" fill="#bae6fd" font-size="11" text-anchor="middle" font-family="monospace">${bp.drivetrain || 'EV AWD ARCHITECTURE'}</text>
     `;
+  } else if (model.category === 'water') {
+    bodyMarkup = `
+      <text x="90" y="72" fill="#06b6d4" font-size="12" font-weight="bold" font-family="monospace">FLOW SCHEMATIC — SOLAR RO + UV DESALINATION (500 LPH)</text>
+      <rect x="115" y="135" width="110" height="75" rx="8" fill="rgba(56,189,248,0.12)" stroke="#e0f2fe" stroke-width="2" />
+      <text x="170" y="177" fill="#bae6fd" font-size="10.5" text-anchor="middle" font-family="monospace">PRE-FILTER</text>
+      <line x1="225" y1="172" x2="275" y2="172" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrow)" />
+      <rect x="280" y="125" width="145" height="95" rx="12" fill="rgba(6,182,212,0.18)" stroke="#06b6d4" stroke-width="2.4" />
+      <text x="352" y="168" fill="#f0f9ff" font-size="11" font-weight="bold" text-anchor="middle" font-family="monospace">DUAL 4040 RO</text>
+      <text x="352" y="186" fill="#67e8f9" font-size="9.5" text-anchor="middle" font-family="monospace">MEMBRANE VESSELS</text>
+      <line x1="425" y1="172" x2="475" y2="172" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrow)" />
+      <rect x="480" y="135" width="125" height="75" rx="8" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="2.4" />
+      <text x="542" y="170" fill="#f0f9ff" font-size="10.5" font-weight="bold" text-anchor="middle" font-family="monospace">UV QUARTZ</text>
+      <text x="542" y="186" fill="#6ee7b7" font-size="9.5" text-anchor="middle" font-family="monospace">STERILIZER</text>
+      <rect x="210" y="275" width="290" height="58" rx="8" fill="rgba(251,191,36,0.14)" stroke="#fbbf24" stroke-width="2" />
+      <text x="355" y="309" fill="#fde68a" font-size="11" text-anchor="middle" font-family="monospace">1.2 kW SOLAR MPPT + 24V DC PUMP</text>
+      <text x="355" y="388" fill="#7dd3fc" font-size="11.5" text-anchor="middle" font-family="monospace">OUTPUT: 500 LPH • 98% TDS REDUCTION • OFF-GRID CLEAN WATER</text>
+    `;
+  } else if (model.category === 'robotics') {
+    bodyMarkup = `
+      <text x="90" y="72" fill="#f472b6" font-size="12" font-weight="bold" font-family="monospace">KINEMATIC DIAGRAM — 24-DOF HUMANOID HELPER ROBOT</text>
+      <rect x="285" y="102" width="76" height="56" rx="18" fill="rgba(244,114,182,0.14)" stroke="#e0f2fe" stroke-width="2.2" />
+      <text x="323" y="134" fill="#bae6fd" font-size="9.5" text-anchor="middle" font-family="monospace">VISION</text>
+      <rect x="255" y="168" width="136" height="120" rx="20" fill="rgba(56,189,248,0.12)" stroke="#e0f2fe" stroke-width="2.4" />
+      <text x="323" y="224" fill="#f8fafc" font-size="11" font-weight="bold" text-anchor="middle" font-family="monospace">64 TOPS AI</text>
+      <text x="323" y="242" fill="#67e8f9" font-size="9.5" text-anchor="middle" font-family="monospace">48V BATTERY</text>
+      <rect x="200" y="180" width="46" height="110" rx="14" fill="rgba(244,114,182,0.16)" stroke="#f472b6" stroke-width="2" />
+      <rect x="400" y="180" width="46" height="110" rx="14" fill="rgba(244,114,182,0.16)" stroke="#f472b6" stroke-width="2" />
+      <rect x="272" y="296" width="42" height="110" rx="12" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="2" />
+      <rect x="332" y="296" width="42" height="110" rx="12" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="2" />
+      <text x="515" y="165" fill="#f9a8d4" font-size="11" font-family="monospace">• 24× BLDC Actuators</text>
+      <text x="515" y="190" fill="#bae6fd" font-size="11" font-family="monospace">• Payload: 25 kg</text>
+      <text x="515" y="215" fill="#6ee7b7" font-size="11" font-family="monospace">• Runtime: 6.5 hrs</text>
+      <text x="515" y="240" fill="#fde68a" font-size="11" font-family="monospace">• Frame: 7075 Alloy</text>
+    `;
+  } else if (model.modelEngine === 'tower_minar') {
+    bodyMarkup = `
+      <text x="90" y="72" fill="#38bdf8" font-size="12" font-weight="bold" font-family="monospace">STRUCTURAL ELEVATION — 42-FLOOR ECO-MINAR TOWER (186m)</text>
+      <line x1="85" y1="430" x2="720" y2="430" stroke="#38bdf8" stroke-width="1.5" />
+      <rect x="250" y="388" width="210" height="42" fill="rgba(56,189,248,0.12)" stroke="#e0f2fe" stroke-width="2.2" />
+      <polygon points="278,388 432,388 418,295 292,295" fill="rgba(56,189,248,0.14)" stroke="#e0f2fe" stroke-width="2" />
+      <polygon points="295,295 415,295 402,205 308,205" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="2" />
+      <polygon points="312,205 398,205 384,125 326,125" fill="rgba(56,189,248,0.14)" stroke="#e0f2fe" stroke-width="2" />
+      <line x1="355" y1="125" x2="355" y2="62" stroke="#22d3ee" stroke-width="3.5" />
+      <text x="500" y="160" fill="#7dd3fc" font-size="11" font-family="monospace">• Height: 186 m (42F)</text>
+      <text x="500" y="185" fill="#6ee7b7" font-size="11" font-family="monospace">• 6 Terraced Sky Gardens</text>
+      <text x="500" y="210" fill="#fde68a" font-size="11" font-family="monospace">• Core: M60 RCC + Steel</text>
+      <text x="500" y="235" fill="#bae6fd" font-size="11" font-family="monospace">• Damper: 600-Ton TMD</text>
+    `;
   } else if (model.category === 'engines') {
     bodyMarkup = `
       <text x="90" y="72" fill="#fb7185" font-size="12" font-weight="bold" font-family="monospace">CROSS-SECTION — ELECTRIC DUCTED FAN TURBINE</text>

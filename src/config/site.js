@@ -142,6 +142,22 @@ export const MARKET_CATEGORIES = {
     color: '#e879f9',
     accent: '#22d3ee',
     glow: 'rgba(232, 121, 249, 0.24)'
+  },
+  water: {
+    id: 'water',
+    labelEn: 'RO & Clean Water',
+    labelHi: 'RO और वाटर मशीन',
+    color: '#06b6d4',
+    accent: '#34d399',
+    glow: 'rgba(6, 182, 212, 0.24)'
+  },
+  robotics: {
+    id: 'robotics',
+    labelEn: 'Robots & Machines',
+    labelHi: 'रोबोट और स्मार्ट मशीनें',
+    color: '#f472b6',
+    accent: '#38bdf8',
+    glow: 'rgba(244, 114, 182, 0.24)'
   }
 };
 

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="65%" r="75%">
+      <stop offset="0%" stop-color="#0f3460"/>
+      <stop offset="55%" stop-color="#0a1628"/>
+      <stop offset="100%" stop-color="#040812"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.88"/>
+      <stop offset="48%" stop-color="#e0f2fe" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="spire" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <!-- Horizon Glow -->
+  <ellipse cx="640" cy="640" rx="560" ry="110" fill="#0284c7" opacity="0.22" filter="url(#glow)"/>
+  <line x1="0" y1="635" x2="1280" y2="635" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="2"/>
+  <!-- Architectural grid floor -->
+  <g stroke="#38bdf8" stroke-opacity="0.1" stroke-width="1">
+    <path d="M0 680 L1280 680 M120 635 L0 720 M380 635 L200 720 M640 635 L640 720 M900 635 L1080 720 M1160 635 L1280 720"/>
+  </g>
+  <!-- Background Towers -->
+  <rect x="250" y="420" width="90" height="215" fill="#0c1e38" opacity="0.7"/>
+  <rect x="360" y="470" width="75" height="165" fill="#0f2942" opacity="0.6"/>
+  <rect x="850" y="430" width="110" height="205" fill="#0c1e38" opacity="0.7"/>
+  <rect x="980" y="490" width="70" height="145" fill="#0f2942" opacity="0.6"/>
+  <!-- Main Twisted Eco-Minar Skyscraper -->
+  <rect x="490" y="555" width="300" height="80" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <polygon points="515,555 765,555 745,465 535,465" fill="url(#glass)" stroke="#bae6fd" stroke-width="1.5"/>
+  <rect x="520" y="458" width="240" height="12" rx="4" fill="#16a34a"/>
+  <polygon points="535,458 745,458 725,365 555,365" fill="url(#glass)" stroke="#bae6fd" stroke-width="1.5"/>
+  <rect x="545" y="358" width="190" height="12" rx="4" fill="#22c55e"/>
+  <polygon points="560,358 720,358 702,272 578,272" fill="url(#glass)" stroke="#bae6fd" stroke-width="1.5"/>
+  <rect x="572" y="265" width="136" height="11" rx="4" fill="#16a34a"/>
+  <polygon points="586,265 694,265 674,190 606,190" fill="url(#glass)" stroke="#bae6fd" stroke-width="1.5"/>
+  <!-- Gleaming Spire -->
+  <polygon points="628,190 652,190 640,56" fill="url(#spire)"/>
+  <circle cx="640" cy="54" r="9" fill="#22d3ee" filter="url(#glow)"/>
+  <!-- Subtle Floor Windows -->
+  <g stroke="#0f172a" stroke-opacity="0.45" stroke-width="2">
+    <line x1="530" y1="495" x2="750" y2="495"/><line x1="524" y1="525" x2="756" y2="525"/>
+    <line x1="550" y1="395" x2="730" y2="395"/><line x1="544" y1="426" x2="736" y2="426"/>
+    <line x1="572" y1="302" x2="708" y2="302"/><line x1="566" y1="330" x2="714" y2="330"/>
+  </g>
+  <!-- CAD Dimension Line -->
+  <line x1="840" y1="60" x2="840" y2="635" stroke="#38bdf8" stroke-dasharray="6 5" stroke-opacity="0.7"/>
+  <text x="860" y="340" fill="#7dd3fc" font-family="monospace" font-size="22" font-weight="bold">42 FLOORS • 186m</text>
+  <text x="860" y="370" fill="#34d399" font-family="monospace" font-size="16">SKY GARDENS + WIND TURBINE</text>
+  <text x="64" y="88" fill="#bae6fd" font-family="monospace" font-size="18" font-weight="bold" opacity="0.85">AETHER ECO-MINAR • 3D ARCHITECTURE</text>
+</svg>
