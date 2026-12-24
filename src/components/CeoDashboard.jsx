@@ -296,9 +296,15 @@ export default function CeoDashboard({ models, queue, lang, aiPercent = 1.0, onA
                   </button>
                   <a
                     className="btn btn-secondary btn-sm"
-                    href={`https://wa.me/?text=${encodeURIComponent(`Hi ${req.buyerName}, your TheoryVerse 3D custom blueprint (${req.ticketId}) is verified and ready! Thank you.`)}`}
+                    href={(() => {
+                      const digits = String(req.buyerContact || '').replace(/\D/g, '');
+                      const phone = digits.length === 10 ? `91${digits}` : digits.length >= 11 && digits.length <= 15 ? digits : '';
+                      const msg = encodeURIComponent(`Hi ${req.buyerName}, your TheoryVerse 3D custom blueprint (${req.ticketId}) is verified and ready! Thank you.`);
+                      return phone ? `https://wa.me/${phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+                    })()}
                     target="_blank"
                     rel="noreferrer"
+                    title="Send fulfillment update on WhatsApp"
                   >
                     <MessageCircle size={13} />
                   </a>

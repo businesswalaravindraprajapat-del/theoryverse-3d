@@ -12,7 +12,7 @@ export const SITE_CONFIG = {
   // Contact & Proposals — fill in your real business email or Formspree endpoint to receive orders/proposals
   business: {
     contactEmail: '',
-    whatsappNumber: '', // e.g. '917014208275' (optional — buyers can share UTR via WhatsApp if set)
+    whatsappNumber: '917014208275', // Direct owner WhatsApp for UPI receipts & custom blueprint requests
     formEndpoint: '',
     twitterHandle: '',
     youtubeUrl: '',

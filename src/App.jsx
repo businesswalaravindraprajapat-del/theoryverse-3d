@@ -898,6 +898,17 @@ export default function App() {
             <button className="nav-link" onClick={() => navigate('/theories')}>Science Lab</button>
             <button className="nav-link" onClick={() => navigate('/legal')}>Privacy &amp; Terms</button>
             <a className="nav-link" href="./feed.xml" target="_blank" rel="noreferrer">RSS Feed</a>
+            {SITE_CONFIG.business.whatsappNumber && (
+              <a
+                className="nav-link"
+                href={`https://wa.me/${SITE_CONFIG.business.whatsappNumber}?text=${encodeURIComponent(`Hi ${SITE_CONFIG.brandName}, I have a question about a 3D model or blueprint.`)}`}
+                target="_blank"
+                rel="noreferrer"
+                style={{ color: '#34d399' }}
+              >
+                WhatsApp Support
+              </a>
+            )}
           </div>
         </div>
       </footer>
