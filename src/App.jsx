@@ -284,6 +284,7 @@ export default function App() {
           ceoPercent={aiPercent}
           onBuyCustomBlueprint={handleBuyNow}
           onNavigateFuture={() => navigate('/future')}
+          onToast={showToast}
         />
       )}
 

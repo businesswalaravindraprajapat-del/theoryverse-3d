@@ -1,5 +1,675 @@
 [
   {
+    "slug": "robot-3d-metal-printer-v2",
+    "sku": "TV-INV-501",
+    "category": "robotics",
+    "tier": "master",
+    "version": "v2.0",
+    "modelEngine": "robot_civic",
+    "badge": "NEW UPDATE",
+    "priceInr": 2499,
+    "originalPriceInr": 4999,
+    "estimatedBuildCostInr": 1200000,
+    "rating": 4.9,
+    "image": "./images/models/robot-civic-helper.svg",
+    "titleEn": "Desktop 3D Metal Sintering Printer (Concept)",
+    "titleHi": "डेस्कटॉप 3D मेटल प्रिंटर मशीन",
+    "subtitleEn": "Human Invention Upgrade • Additive Manufacturing Blueprint",
+    "subtitleHi": "हर पार्ट छापने वाली स्मार्ट 3D मेटल प्रिंटर मशीन",
+    "summaryEn": "Compact enclosed powder-bed additive manufacturing concept for rapid metal gear, bracket, and medical prototype fabrication.",
+    "summaryHi": "तेज़ी से मेटल पार्ट, गियर और प्रोटोटाइप बनाने वाला कॉम्पैक्ट 3D मेटल प्रिंटर कॉन्सेप्ट।",
+    "dimensions": {
+      "length": "820 mm",
+      "width": "760 mm",
+      "height": "1,180 mm",
+      "volume": "220×220×240 mm"
+    },
+    "specs": [
+      {
+        "labelEn": "Build Volume",
+        "labelHi": "प्रिंट साइज",
+        "value": "220×220×240 mm Sealed Chamber"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "INV-501-MST",
+      "scale": "1:10",
+      "revision": "Rev A (Auto Release)"
+    },
+    "bom": [
+      {
+        "item": "Enclosed Aluminum Gantry",
+        "spec": "Precision Ball-Screw Z Axis",
+        "qty": "1 Set",
+        "est": "₹2,40,000"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Sealed Chamber",
+        "method": "TIG-welded airtight aluminum housing with inert gas purge ports",
+        "tool": "CNC Mill, Leak Gauge"
+      }
+    ],
+    "deliverables": [
+      "3D Printer Model (.OBJ)",
+      "Chamber Blueprint (.SVG)",
+      "Specs (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v2.0",
+        "date": "scheduled",
+        "noteEn": "Daily human invention release: 3D metal printer.",
+        "noteHi": "डेली ऑटो-रिलीज़: 3D मेटल प्रिंटर।"
+      }
+    ],
+    "upgradeSlug": null
+  },
+  {
+    "slug": "engine-evtol-air-taxi-v2",
+    "sku": "TV-INV-502",
+    "category": "engines",
+    "tier": "master",
+    "version": "v2.0",
+    "modelEngine": "engine_turbine",
+    "badge": "NEW UPDATE",
+    "priceInr": 4499,
+    "originalPriceInr": 8999,
+    "estimatedBuildCostInr": 22000000,
+    "rating": 5,
+    "image": "./images/models/engine-electric-turbine.jpg",
+    "titleEn": "Electric VTOL Urban Air-Taxi Propulsion Pod",
+    "titleHi": "इलेक्ट्रिक VTOL फ़्लाइंग टैक्सी इंजन पॉड",
+    "subtitleEn": "Human Invention Upgrade • Tilt-Duct Quiet Aviation",
+    "subtitleHi": "शहरों के लिए ज़ीरो-एमिशन उड़ने वाली टैक्सी का इंजन",
+    "summaryEn": "Redundant multi-rotor ducted electric propulsion unit designed for quiet vertical takeoff and efficient forward cruise.",
+    "summaryHi": "शांति से उड़ने वाली इलेक्ट्रिक एयर टैक्सी के लिए टिल्ट-डक्ट मोटर और कार्बन रोटर सिस्टम।",
+    "dimensions": {
+      "length": "1,100 mm",
+      "width": "920 mm",
+      "height": "650 mm",
+      "thrust": "4.8 kN / Pod"
+    },
+    "specs": [
+      {
+        "labelEn": "Redundancy",
+        "labelHi": "सुरक्षा",
+        "value": "Dual-Wound Independent Inverters"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "INV-502-MST",
+      "scale": "1:10",
+      "revision": "Rev A (Auto Release)"
+    },
+    "bom": [
+      {
+        "item": "Carbon Acoustic Shroud",
+        "spec": "Autoclave Honeycomb Ring",
+        "qty": "1 Unit",
+        "est": "Engineering Spec"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Carbon Duct Ring",
+        "method": "Vacuum-bagged carbon layup + CNC bearing hub integration",
+        "tool": "Autoclave, 5-Axis Mill"
+      }
+    ],
+    "deliverables": [
+      "3D Air-Taxi Pod (.OBJ)",
+      "Cross-Section (.SVG)",
+      "Specs (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v2.0",
+        "date": "scheduled",
+        "noteEn": "Daily invention release: eVTOL propulsion pod.",
+        "noteHi": "डेली ऑटो-रिलीज़: eVTOL एयर टैक्सी इंजन।"
+      }
+    ],
+    "upgradeSlug": null
+  },
+  {
+    "slug": "energy-solid-state-wall-v2",
+    "sku": "TV-INV-503",
+    "category": "fusion",
+    "tier": "pro",
+    "version": "v2.1",
+    "modelEngine": "hydrogen_hub",
+    "badge": "NEW UPDATE",
+    "priceInr": 999,
+    "originalPriceInr": 1999,
+    "estimatedBuildCostInr": 320000,
+    "rating": 4.9,
+    "image": "./images/models/energy-hydrogen-hub.svg",
+    "titleEn": "Solid-State Smart Home Battery Wall (30 kWh)",
+    "titleHi": "सॉलिड-स्टेट स्मार्ट होम बैटरी वॉल (30 kWh)",
+    "subtitleEn": "Human Invention Upgrade • 48-Hour Whole-Home Backup",
+    "subtitleHi": "पूरे घर के लिए 48 घंटे बैकअप वाली पतली वॉल बैटरी",
+    "summaryEn": "Wall-mounted high-density home energy storage pack with integrated bidirectional solar inverter and passive thermal fins.",
+    "summaryHi": "घर की दीवार पर लगने वाला 30 kWh का स्मार्ट बैटरी पैक और सोलर इन्वर्टर।",
+    "dimensions": {
+      "length": "1,250 mm",
+      "width": "165 mm",
+      "height": "1,680 mm",
+      "output": "12 kW Continuous"
+    },
+    "specs": [
+      {
+        "labelEn": "Cycle Life",
+        "labelHi": "बैटरी लाइफ",
+        "value": "8,000+ Cycles (15 Years)"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "INV-503-PRO",
+      "scale": "1:10",
+      "revision": "Rev B (Auto Release)"
+    },
+    "bom": [
+      {
+        "item": "Anodized Thermal Chassis",
+        "spec": "IP65 Wall-Mount Enclosure",
+        "qty": "1 Shell",
+        "est": "₹32,000"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Battery Pack Assembly",
+        "method": "Balanced cell stacking + busbar torque + IP65 gasket seal",
+        "tool": "Torque Driver, Thermal Cam"
+      }
+    ],
+    "deliverables": [
+      "3D Battery Wall (.OBJ)",
+      "Wiring Blueprint (.SVG)",
+      "Specs (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v2.1",
+        "date": "scheduled",
+        "noteEn": "Daily invention release: Solid-state home battery.",
+        "noteHi": "डेली ऑटो-रिलीज़: होम बैटरी वॉल।"
+      }
+    ],
+    "upgradeSlug": null
+  },
+  {
+    "slug": "house-modular-clinic-v2",
+    "sku": "TV-INV-504",
+    "category": "house",
+    "tier": "pro",
+    "version": "v2.0",
+    "modelEngine": "house_solar",
+    "badge": "NEW UPDATE",
+    "priceInr": 1299,
+    "originalPriceInr": 2499,
+    "estimatedBuildCostInr": 2800000,
+    "rating": 5,
+    "image": "./images/models/house-solar-eco.jpg",
+    "titleEn": "Solar Modular Rural Health Clinic Pod",
+    "titleHi": "सोलर मॉड्यूलर स्मार्ट क्लिनिक / हॉस्पिटल पॉड",
+    "subtitleEn": "Human Invention Upgrade • Off-Grid Cold-Chain & Telemedicine",
+    "subtitleHi": "गांवों के लिए ऑफ़-ग्रिड सोलर क्लिनिक और वैक्सीन फ़्रिज",
+    "summaryEn": "Rapid-deploy prefab medical clinic with solar vaccine refrigeration, oxygen concentrator bay, rainwater sterilization, and telemedicine link.",
+    "summaryHi": "गांवों में तुरंत शुरू होने वाला सोलर क्लिनिक — वैक्सीन कोल्ड-चेन और टेलीमेडिसिन के साथ।",
+    "dimensions": {
+      "length": "12.0 m",
+      "width": "4.5 m",
+      "height": "3.6 m",
+      "power": "8 kW Off-Grid Solar"
+    },
+    "specs": [
+      {
+        "labelEn": "Deploy Time",
+        "labelHi": "सेटअप समय",
+        "value": "72 Hours Crane-Drop Prefab"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "INV-504-PRO",
+      "scale": "1:50",
+      "revision": "Rev A (Auto Release)"
+    },
+    "bom": [
+      {
+        "item": "Insulated Steel Container Shell",
+        "spec": "100mm PUF Medical Grade",
+        "qty": "1 Unit",
+        "est": "₹6,80,000"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Cleanroom Interior",
+        "method": "Anti-bacterial seamless vinyl flooring + HVAC positive pressure duct",
+        "tool": "Heat Welder, HEPA Rig"
+      }
+    ],
+    "deliverables": [
+      "3D Clinic Pod (.OBJ)",
+      "Floor Plan (.SVG)",
+      "Specs (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v2.0",
+        "date": "scheduled",
+        "noteEn": "Daily invention release: Modular rural health clinic.",
+        "noteHi": "डेली ऑटो-रिलीज़: सोलर क्लिनिक पॉड।"
+      }
+    ],
+    "upgradeSlug": null
+  },
+  {
+    "slug": "elec-5g-solar-satellite-v3",
+    "sku": "TV-INV-505",
+    "category": "aerospace",
+    "tier": "master",
+    "version": "v3.0",
+    "modelEngine": "space_habitat",
+    "badge": "NEW UPDATE",
+    "priceInr": 5999,
+    "originalPriceInr": 11999,
+    "estimatedBuildCostInr": 14500000,
+    "rating": 5,
+    "image": "./images/models/rocket-orbital-launcher.jpg",
+    "titleEn": "LEO Solar 5G Mesh Micro-Satellite Concept",
+    "titleHi": "LEO सोलर 5G मेश माइक्रो-सैटेलाइट कॉन्सेप्ट",
+    "subtitleEn": "Human Invention Upgrade • Global Internet Coverage Node",
+    "subtitleHi": "दुनिया भर में इंटरनेट देने वाला सोलर सैटेलाइट मॉडल",
+    "summaryEn": "Lightweight civilian communications satellite concept featuring deployable solar wings, phased-array optical links, and reaction wheels.",
+    "summaryHi": "गांवों से शहर तक ग्लोबल इंटरनेट पहुँचाने वाले सोलर माइक्रो-सैटेलाइट का कॉन्सेप्ट ब्लूप्रिंट।",
+    "dimensions": {
+      "length": "1.8 m",
+      "width": "1.2 m",
+      "height": "0.9 m",
+      "mass": "140 kg Concept"
+    },
+    "specs": [
+      {
+        "labelEn": "Orbit Concept",
+        "labelHi": "कक्षा",
+        "value": "550 km Low Earth Orbit (LEO)"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "INV-505-MST",
+      "scale": "1:10",
+      "revision": "Rev A (Auto Release)"
+    },
+    "bom": [
+      {
+        "item": "Al-6061 Bus Frame",
+        "spec": "Honeycomb Structural Panels",
+        "qty": "1 Bus",
+        "est": "Concept Estimate"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Avionics Integration",
+        "method": "Cleanroom assembly + optical laser link alignment + vibration screen",
+        "tool": "Cleanroom, Laser Bench"
+      }
+    ],
+    "deliverables": [
+      "3D Satellite (.OBJ)",
+      "Bus Blueprint (.SVG)",
+      "Specs (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v3.0",
+        "date": "scheduled",
+        "noteEn": "Daily invention release: 5G mesh satellite concept.",
+        "noteHi": "डेली ऑटो-रिलीज़: 5G सोलर सैटेलाइट।"
+      }
+    ],
+    "upgradeSlug": null
+  },
+  {
+    "slug": "robot-agri-seed-drone-v2",
+    "sku": "TV-INV-506",
+    "category": "robotics",
+    "tier": "pro",
+    "version": "v2.0",
+    "modelEngine": "pcb_drone_stack",
+    "badge": "NEW UPDATE",
+    "priceInr": 1199,
+    "originalPriceInr": 2399,
+    "estimatedBuildCostInr": 185000,
+    "rating": 4.9,
+    "image": "./images/models/elec-drone-fc.jpg",
+    "titleEn": "Autonomous Agri-Mapping & Precision Spray Drone",
+    "titleHi": "स्मार्ट किसान एग्री-ड्रोन (मैपिंग व स्प्रे)",
+    "subtitleEn": "Human Invention Upgrade • 16L Tank & RTK Crop Health AI",
+    "subtitleHi": "खेतों की सेहत जाँचने और सटीक छिड़काव वाला स्मार्ट ड्रोन",
+    "summaryEn": "Foldable carbon hexacopter frame with precision pump manifold, dual multispectral crop camera mount, and RTK flight stack.",
+    "summaryHi": "पानी और दवा बचाने वाला ऑटोनॉमस किसान ड्रोन — फोल्डेबल कार्बन आर्म्स और AI मैपिंग।",
+    "dimensions": {
+      "length": "1,680 mm",
+      "width": "1,680 mm",
+      "height": "580 mm",
+      "tank": "16 Liters"
+    },
+    "specs": [
+      {
+        "labelEn": "Flight Time",
+        "labelHi": "उड़ान समय",
+        "value": "28 Min Loaded • RTK GPS"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "INV-506-PRO",
+      "scale": "1:10",
+      "revision": "Rev B (Auto Release)"
+    },
+    "bom": [
+      {
+        "item": "Foldable Carbon Hex Frame",
+        "spec": "30mm 3K Carbon Boom Tubes",
+        "qty": "1 Frame",
+        "est": "₹34,000"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Airframe & ESC Wiring",
+        "method": "Mount waterproof IP67 ESCs, route silicone 8AWG leads & calibrate RTK compass",
+        "tool": "Torque Driver, Smoke Stopper"
+      }
+    ],
+    "deliverables": [
+      "3D Agri Drone (.OBJ)",
+      "Wiring Blueprint (.SVG)",
+      "Specs (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v2.0",
+        "date": "scheduled",
+        "noteEn": "Daily invention release: Autonomous agri-drone.",
+        "noteHi": "डेली ऑटो-रिलीज़: स्मार्ट किसान ड्रोन।"
+      }
+    ],
+    "upgradeSlug": null
+  },
+  {
+    "slug": "car-electric-cargo-trike-v2",
+    "sku": "TV-INV-507",
+    "category": "car",
+    "tier": "pro",
+    "version": "v2.0",
+    "modelEngine": "car_coupe",
+    "badge": "NEW UPDATE",
+    "priceInr": 799,
+    "originalPriceInr": 1599,
+    "estimatedBuildCostInr": 145000,
+    "rating": 4.8,
+    "image": "./images/models/car-aerolite-ev.jpg",
+    "titleEn": "Solar Electric Cargo Rickshaw / Last-Mile EV",
+    "titleHi": "सोलर इलेक्ट्रिक कार्गो रिक्शा / डिलीवरी EV",
+    "subtitleEn": "Human Invention Upgrade • 450kg Payload & Roof Solar",
+    "subtitleHi": "450 किलो सामान ढोने वाला सोलर ई-रिक्शा ब्लूप्रिंट",
+    "summaryEn": "Low-cost electric delivery vehicle with rooftop trickle-charge solar canopy, swappable LFP battery bay, and reinforced leaf-spring axle.",
+    "summaryHi": "शहरों व गांवों में सस्ती डिलीवरी के लिए सोलर छत वाला मजबूत इलेक्ट्रिक कार्गो वाहन।",
+    "dimensions": {
+      "length": "2,850 mm",
+      "width": "1,180 mm",
+      "height": "1,820 mm",
+      "payload": "450 kg"
+    },
+    "specs": [
+      {
+        "labelEn": "Range",
+        "labelHi": "रेंज",
+        "value": "125 km (+25 km Solar Boost)"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "INV-507-PRO",
+      "scale": "1:20",
+      "revision": "Rev A (Auto Release)"
+    },
+    "bom": [
+      {
+        "item": "Reinforced Steel Chassis",
+        "spec": "MIG-Welded Tubular Ladder",
+        "qty": "1 Frame",
+        "est": "₹28,000"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Cargo Chassis & Axle",
+        "method": "MIG weld heavy rear cargo bed + leaf springs + 48V BLDC differential axle",
+        "tool": "MIG Welder, Alignment Jig"
+      }
+    ],
+    "deliverables": [
+      "3D Cargo EV (.OBJ)",
+      "Chassis Blueprint (.SVG)",
+      "Specs (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v2.0",
+        "date": "scheduled",
+        "noteEn": "Daily invention release: Solar cargo EV.",
+        "noteHi": "डेली ऑटो-रिलीज़: सोलर कार्गो EV।"
+      }
+    ],
+    "upgradeSlug": null
+  },
+  {
+    "slug": "engine-vertical-wind-v2",
+    "sku": "TV-INV-508",
+    "category": "engines",
+    "tier": "pro",
+    "version": "v2.0",
+    "modelEngine": "engine_turbine",
+    "badge": "NEW UPDATE",
+    "priceInr": 899,
+    "originalPriceInr": 1799,
+    "estimatedBuildCostInr": 95000,
+    "rating": 4.9,
+    "image": "./images/models/engine-electric-turbine.jpg",
+    "titleEn": "Rooftop Vertical-Axis Silent Wind Turbine (3 kW)",
+    "titleHi": "छत पर लगने वाली साइलेंट विंड टर्बाइन (3 kW)",
+    "subtitleEn": "Human Invention Upgrade • Urban Omnidirectional Power",
+    "subtitleHi": "हर दिशा की हवा से बिजली बनाने वाली घरेलू टर्बाइन",
+    "summaryEn": "Quiet helical vertical-axis wind generator engineered for urban rooftops, capturing turbulent breezes from any direction without noise.",
+    "summaryHi": "घर की छत पर बिना शोर के 24 घंटे बिजली बनाने वाली आधुनिक विंड टर्बाइन।",
+    "dimensions": {
+      "length": "1,400 mm dia",
+      "width": "1,400 mm dia",
+      "height": "2,600 mm",
+      "output": "3 kW Peak"
+    },
+    "specs": [
+      {
+        "labelEn": "Cut-in Wind",
+        "labelHi": "कम हवा स्पीड",
+        "value": "2.2 m/s Omnidirectional"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "INV-508-PRO",
+      "scale": "1:15",
+      "revision": "Rev B (Auto Release)"
+    },
+    "bom": [
+      {
+        "item": "PM Axial-Flux Alternator",
+        "spec": "Neodymium Coreless Stator",
+        "qty": "1 Unit",
+        "est": "₹28,500"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Helical Blades",
+        "method": "Extruded aluminum airfoil twist forming + dynamic balance check",
+        "tool": "Roll Bender, Balance Rig"
+      }
+    ],
+    "deliverables": [
+      "3D Wind Turbine (.OBJ)",
+      "Blade Blueprint (.SVG)",
+      "Specs (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v2.0",
+        "date": "scheduled",
+        "noteEn": "Daily invention release: Rooftop wind turbine.",
+        "noteHi": "डेली ऑटो-रिलीज़: रूफटॉप विंड टर्बाइन।"
+      }
+    ],
+    "upgradeSlug": null
+  },
+  {
+    "slug": "elec-smart-coldchain-v2",
+    "sku": "TV-INV-509",
+    "category": "electronics",
+    "tier": "pro",
+    "version": "v2.0",
+    "modelEngine": "pcb_esp32",
+    "badge": "NEW UPDATE",
+    "priceInr": 699,
+    "originalPriceInr": 1399,
+    "estimatedBuildCostInr": 42000,
+    "rating": 4.9,
+    "image": "./images/models/elec-esp32-sensor.jpg",
+    "titleEn": "Portable Solar Vaccine & Produce Cold-Chain Box",
+    "titleHi": "पोर्टेबल सोलर कोल्ड-स्टोरेज व वैक्सीन बॉक्स",
+    "subtitleEn": "Human Invention Upgrade • 2–8°C Precision IoT Telemetry",
+    "subtitleHi": "दवाओं और सब्ज़ियों को ताज़ा रखने वाला सोलर कूलिंग बॉक्स",
+    "summaryEn": "Active DC compressor cold box with ESP32 GPS + cloud temperature logger designed to prevent food and medicine spoilage.",
+    "summaryHi": "गांवों व ट्रांसपोर्ट में दवा व दूध को 2–8°C पर सुरक्षित रखने वाला स्मार्ट सोलर बॉक्स।",
+    "dimensions": {
+      "length": "680 mm",
+      "width": "480 mm",
+      "height": "520 mm",
+      "volume": "65 Liters"
+    },
+    "specs": [
+      {
+        "labelEn": "Temp Holdover",
+        "labelHi": "कूलिंग बैकअप",
+        "value": "36 Hours Without Sun (PCM)"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "INV-509-PRO",
+      "scale": "1:10",
+      "revision": "Rev A (Auto Release)"
+    },
+    "bom": [
+      {
+        "item": "12V/24V DC Micro-Compressor",
+        "spec": "Brushless Variable Speed",
+        "qty": "1 Unit",
+        "est": "₹14,000"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Vacuum Insulated Shell",
+        "method": "PUF + VIP panel bonding inside rotationally molded shell",
+        "tool": "Foam Dispenser, Leak Probe"
+      }
+    ],
+    "deliverables": [
+      "3D Cold Box (.OBJ)",
+      "Telemetry Blueprint (.SVG)",
+      "Specs (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v2.0",
+        "date": "scheduled",
+        "noteEn": "Daily invention release: Solar cold-chain box.",
+        "noteHi": "डेली ऑटो-रिलीज़: सोलर कोल्ड-चेन बॉक्स।"
+      }
+    ],
+    "upgradeSlug": null
+  },
+  {
+    "slug": "fusion-ocean-wave-gen-v3",
+    "sku": "TV-INV-510",
+    "category": "water",
+    "tier": "master",
+    "version": "v3.0",
+    "modelEngine": "water_ro",
+    "badge": "NEW UPDATE",
+    "priceInr": 1999,
+    "originalPriceInr": 3999,
+    "estimatedBuildCostInr": 4500000,
+    "rating": 5,
+    "image": "./images/models/water-ro-desalination.jpg",
+    "titleEn": "Coastal Wave-Powered Desalination & Micro-Power Buoy",
+    "titleHi": "समुद्री लहरों से बिजली और साफ़ पानी बनाने वाला बूय",
+    "subtitleEn": "Human Invention Upgrade • Zero-Fuel Ocean Engineering",
+    "subtitleHi": "समुद्र की लहरों से लगातार पीने का पानी व बिजली",
+    "summaryEn": "Self-powered offshore buoy concept harnessing wave heave motion to pressurize seawater RO membranes directly without diesel fuel.",
+    "summaryHi": "बिना डीज़ल/बिजली के समुद्र की लहरों की ताकत से पीने लायक पानी बनाने वाला सिस्टम।",
+    "dimensions": {
+      "length": "4.2 m dia",
+      "width": "4.2 m dia",
+      "height": "6.8 m",
+      "output": "12,000 L / Day"
+    },
+    "specs": [
+      {
+        "labelEn": "Power Input",
+        "labelHi": "ऊर्जा स्रोत",
+        "value": "100% Ocean Wave Hydraulic"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "INV-510-MST",
+      "scale": "1:50",
+      "revision": "Rev A (Auto Release)"
+    },
+    "bom": [
+      {
+        "item": "Marine-Grade HDPE Hull",
+        "spec": "UV-Stabilized Anti-Biofouling",
+        "qty": "1 Buoy",
+        "est": "₹8,50,000"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Wave Piston Pump",
+        "method": "Super-duplex stainless hydraulic piston sealed for saltwater corrosion resistance",
+        "tool": "CNC Lathe, Salt Test"
+      }
+    ],
+    "deliverables": [
+      "3D Wave Buoy (.OBJ)",
+      "Hydraulic Blueprint (.SVG)",
+      "Specs (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v3.0",
+        "date": "scheduled",
+        "noteEn": "Daily invention release: Wave desalination buoy.",
+        "noteHi": "डेली ऑटो-रिलीज़: वेव RO बूय।"
+      }
+    ],
+    "upgradeSlug": null
+  },
+  {
     "slug": "house-prefab-cabin-v1",
     "sku": "TV-HSE-104",
     "category": "house",

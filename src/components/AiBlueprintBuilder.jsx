@@ -1,242 +1,174 @@
 import React, { useMemo, useState } from 'react';
-import { Sparkles, Lock, ShieldCheck, IndianRupee, Hammer, Ruler, Layers, CheckCircle2, ArrowRight } from 'lucide-react';
-import { AI_PRICING_CONFIG, MARKET_CATEGORIES } from '../config/site.js';
+import { Sparkles, Lock, ShieldCheck, IndianRupee, Hammer, CheckCircle2, ArrowRight, MessageCircle, Send } from 'lucide-react';
+import { AI_PRICING_CONFIG, MARKET_CATEGORIES, SITE_CONFIG } from '../config/site.js';
+import { analyzeCustomIdea } from '../utils/aiBlueprintEngine.js';
+import { saveCustomBlueprintRequest } from '../utils/storeMetrics.js';
 
-const PRESETS = [
-  {
-    id: 'house',
-    labelEn: 'House / Villa / Building',
-    labelHi: 'घर / विला / बिल्डिंग',
-    image: './images/models/house-duplex-villa.jpg',
-    baseCost: 2500000,
-    unitLabel: 'Plot Area (sq.ft)',
-    unitDefault: 1200,
-    unitMin: 600,
-    unitMax: 6000,
-    unitStep: 100,
-    costPerUnit: 2100,
-    defaultPrompt: '30x40 ft plot mein 3BHK modern smart solar house banana hai',
-    roomsPreview: ['Living & Dining Hall', 'Modular Kitchen', 'Master Bedroom + Bath', 'Carport & Solar Roof'],
-    lockedParts: [
-      'Exact foot-by-foot room layout (Living 16×14 ft, Kitchen 10×9 ft, Master 14×12 ft...)',
-      'RCC M25 Foundation footing depth, column grid & TMT Fe550D rebar schedule',
-      'Complete electrical wiring zones, plumbing risers & rainwater harvesting diagram',
-      'Step-by-step construction process + contractor BOQ material sheet'
-    ]
-  },
-  {
-    id: 'car',
-    labelEn: 'Electric Vehicle / Car',
-    labelHi: 'इलेक्ट्रिक कार / वाहन',
-    image: './images/models/car-apex-gtx.jpg',
-    baseCost: 1400000,
-    unitLabel: 'Battery Capacity (kWh)',
-    unitDefault: 65,
-    unitMin: 20,
-    unitMax: 160,
-    unitStep: 5,
-    costPerUnit: 28000,
-    defaultPrompt: 'High-range aerodynamic electric SUV / coupe design banana hai',
-    roomsPreview: ['Aluminum Chassis Frame', 'Underfloor Battery Bay', 'Electric Drive Axle', 'Aero Cabin Shell'],
-    lockedParts: [
-      'Chassis weld jig dimensions, suspension wishbone geometry & torque specs',
-      'Thermal cooling loop layout for LFP/NMC battery pack + 800V inverter wiring',
-      'Carbon/aluminum stamping steps + robotic assembly sequence',
-      'Aerodynamic Cd optimization notes & complete mechanical BOM'
-    ]
-  },
-  {
-    id: 'electronics',
-    labelEn: 'Smart Electronic Product / PCB',
-    labelHi: 'इलेक्ट्रॉनिक प्रोडक्ट / PCB',
-    image: './images/models/elec-edge-ai-board.jpg',
-    baseCost: 8500,
-    unitLabel: 'PCB Complexity (Layers)',
-    unitDefault: 4,
-    unitMin: 2,
-    unitMax: 12,
-    unitStep: 2,
-    costPerUnit: 4500,
-    defaultPrompt: 'AI camera aur Wi-Fi wala smart home automation controller board',
-    roomsPreview: ['Multi-Layer FR4 Core', 'Power Regulator Rail', 'Main SoC / MCU Die', 'I/O Connectors & Antenna'],
-    lockedParts: [
-      'Complete schematic pinout mapping + 90Ω impedance-controlled trace stackup',
-      'Full SMD BOM with component specs, power budgets & thermal via map',
-      'PCB fabrication steps: etching, ENIG gold plating, stencil reflow & AOI testing',
-      'Enclosure CAD clearances & FCC/EMC shielding checklist'
-    ]
-  },
-  {
-    id: 'engines',
-    labelEn: 'Electric Jet / Next-Gen Engine',
-    labelHi: 'नया इलेक्ट्रिक इंजन / टर्बाइन',
-    image: './images/models/engine-electric-turbine.jpg',
-    baseCost: 1800000,
-    unitLabel: 'Power Rating (kW)',
-    unitDefault: 500,
-    unitMin: 100,
-    unitMax: 3000,
-    unitStep: 50,
-    costPerUnit: 4200,
-    defaultPrompt: 'Zero-emission electric ducted fan aircraft engine concept',
-    roomsPreview: ['Titanium Outer Shroud', 'Carbon Compressor Blades', 'Copper EM Stator Coils', 'Ceramic Bearing Shaft'],
-    lockedParts: [
-      '5-axis CNC duct machining tolerances & carbon blade airfoil curvature sheet',
-      'Hairpin copper stator winding diagram & liquid glycol cooling jacket flow',
-      'High-RPM dynamic balancing procedure & ceramic bearing preload specs',
-      'Full aerospace materials list & assembly sequence'
-    ]
-  },
-  {
-    id: 'aerospace',
-    labelEn: 'Civilian Rocket / Space Habitat',
-    labelHi: 'सिविलियन रॉकेट / स्पेस हैबिटैट',
-    image: './images/models/space-lunar-habitat.jpg',
-    baseCost: 25000000,
-    unitLabel: 'Crew / Payload Scale',
-    unitDefault: 6,
-    unitMin: 2,
-    unitMax: 24,
-    unitStep: 2,
-    costPerUnit: 4500000,
-    defaultPrompt: 'Solar-powered modular lunar research dome aur orbital station',
-    roomsPreview: ['Pressurized Airlock Shell', 'Hydroponic Life Support', 'Solar Power Wing Array', 'Radiation Shield Berm'],
-    lockedParts: [
-      'Conceptual habitat pressure shell architecture & airlock triple-seal design',
-      'Closed-loop hydroponic O2 / water recycling system engineering overview',
-      'Regolith shielding geometry & thermal foil layering sequence',
-      'Educational aerospace R&D milestone & materials roadmap'
-    ]
-  },
-  {
-    id: 'fusion',
-    labelEn: 'Clean Fusion Energy Concept',
-    labelHi: 'क्लीन फ़्यूज़न एनर्जी रिएक्टर',
-    image: './images/models/fusion-tokamak-reactor.jpg',
-    baseCost: 50000000,
-    unitLabel: 'Thermal Target (MW)',
-    unitDefault: 100,
-    unitMin: 20,
-    unitMax: 500,
-    unitStep: 20,
-    costPerUnit: 350000,
-    defaultPrompt: 'Compact HTS magnetic confinement clean fusion power concept',
-    roomsPreview: ['Toroidal Vacuum Vessel', 'HTS Superconducting Coils', 'Central Solenoid Column', 'Tungsten Divertor'],
-    lockedParts: [
-      'High-level magnetic confinement geometry & cryo-cooled magnet architecture',
-      'Double-wall vacuum vessel manufacturing overview & tungsten heat-tile concept',
-      'Liquid helium cooling cycle & lithium breeding heat-exchanger summary',
-      'Scientific R&D feasibility roadmap toward clean baseload fusion power'
-    ]
-  }
+const QUICK_IDEAS = [
+  { id: 'house', labelEn: 'House / Tower', labelHi: 'घर / मीनार', image: './images/models/house-duplex-villa.jpg', prompt: '30x40 ft plot mein 3BHK modern smart solar house banana hai' },
+  { id: 'car', labelEn: 'EV Car / Cycle', labelHi: 'EV कार / साइकिल', image: './images/models/car-apex-gtx.jpg', prompt: 'Solar charged electric cycle aur folding battery pack banana hai' },
+  { id: 'water', labelEn: 'RO Water Unit', labelHi: 'RO वाटर प्लांट', image: './images/models/water-ro-desalination.jpg', prompt: 'Village ke liye solar powered 500 LPH RO clean water plant' },
+  { id: 'robotics', labelEn: 'Machine / Robot', labelHi: 'रोबोट / मशीन', image: './images/models/robot-civic-helper.svg', prompt: 'Automatic roti maker aur kitchen helper smart machine' },
+  { id: 'electronics', labelEn: 'Gadget / PCB', labelHi: 'गैजेट / PCB', image: './images/models/elec-edge-ai-board.jpg', prompt: 'AI camera aur Wi-Fi wala smart home controller PCB board' },
+  { id: 'engines', labelEn: 'Engine / Turbine', labelHi: 'इंजन / टर्बाइन', image: './images/models/engine-electric-turbine.jpg', prompt: 'Zero-emission electric ducted fan aircraft engine concept' },
+  { id: 'aerospace', labelEn: 'Space / Habitat', labelHi: 'स्पेस हैबिटैट', image: './images/models/space-lunar-habitat.jpg', prompt: 'Solar modular lunar research dome aur hydroponic station' },
+  { id: 'fusion', labelEn: 'Fusion / Energy', labelHi: 'फ़्यूज़न / एनर्जी', image: './images/models/fusion-tokamak-reactor.jpg', prompt: 'Compact clean fusion energy tokamak research concept' }
 ];
 
-function computeBlueprintPrice(buildCost, percentRule) {
-  const raw = Math.round((buildCost * percentRule) / 100 / 100) * 100 - 1;
-  return Math.min(
-    AI_PRICING_CONFIG.maxBlueprintPriceInr,
-    Math.max(AI_PRICING_CONFIG.minBlueprintPriceInr, raw)
+export default function AiBlueprintBuilder({
+  lang,
+  ceoPercent = AI_PRICING_CONFIG.blueprintPercentOfBuildCost,
+  onBuyCustomBlueprint,
+  onNavigateFuture,
+  onToast
+}) {
+  const [selectedCat, setSelectedCat] = useState('auto');
+  const [qualityTier, setQualityTier] = useState('pro');
+  const [promptText, setPromptText] = useState(QUICK_IDEAS[0].prompt);
+  const [customerName, setCustomerName] = useState('');
+  const [customerContact, setCustomerContact] = useState('');
+  const [result, setResult] = useState(() =>
+    analyzeCustomIdea(QUICK_IDEAS[0].prompt, 'pro', 'auto', ceoPercent, AI_PRICING_CONFIG.maxBlueprintPriceInr)
   );
-}
-
-export default function AiBlueprintBuilder({ lang, ceoPercent = AI_PRICING_CONFIG.blueprintPercentOfBuildCost, onBuyCustomBlueprint, onNavigateFuture }) {
-  const [selectedId, setSelectedId] = useState('house');
-  const [scaleVal, setScaleVal] = useState(1200);
-  const [promptText, setPromptText] = useState(PRESETS[0].defaultPrompt);
-  const [generated, setGenerated] = useState(true);
+  const [savedTicket, setSavedTicket] = useState('');
   const isHi = lang === 'hi';
 
-  const preset = PRESETS.find((p) => p.id === selectedId) || PRESETS[0];
+  const liveResult = useMemo(() => {
+    const base = result || analyzeCustomIdea(promptText, qualityTier, selectedCat, ceoPercent, AI_PRICING_CONFIG.maxBlueprintPriceInr);
+    return analyzeCustomIdea(base.prompt || promptText, qualityTier, selectedCat, ceoPercent, AI_PRICING_CONFIG.maxBlueprintPriceInr);
+  }, [promptText, qualityTier, selectedCat, ceoPercent, result]);
 
-  const handleSelectPreset = (p) => {
-    setSelectedId(p.id);
-    setScaleVal(p.unitDefault);
-    setPromptText(p.defaultPrompt);
-    setGenerated(true);
+  const handleQuickIdea = (idea) => {
+    setSelectedCat(idea.id);
+    setPromptText(idea.prompt);
+    setSavedTicket('');
+    setResult(analyzeCustomIdea(idea.prompt, qualityTier, idea.id, ceoPercent, AI_PRICING_CONFIG.maxBlueprintPriceInr));
   };
 
-  const estimatedBuildCost = useMemo(() => {
-    return preset.baseCost + scaleVal * preset.costPerUnit;
-  }, [preset, scaleVal]);
+  const handleGenerate = (e) => {
+    e?.preventDefault();
+    if (!promptText.trim()) {
+      onToast?.(isHi ? 'कृपया पहले लिखें कि आप क्या बनाना चाहते हैं!' : 'Please describe what you want to build first!');
+      return;
+    }
+    const analysis = analyzeCustomIdea(promptText, qualityTier, selectedCat, ceoPercent, AI_PRICING_CONFIG.maxBlueprintPriceInr);
+    setResult(analysis);
+    setSavedTicket('');
+    onToast?.(
+      isHi
+        ? 'फोटो और लागत प्रीव्यू तैयार! पूरा ब्लूप्रिंट अनलॉक करने के लिए पेमेंट करें।'
+        : 'First-look photo & cost estimate ready! Complete payment to unlock full blueprint.'
+    );
+  };
 
-  const blueprintUnlockPrice = useMemo(() => {
-    return computeBlueprintPrice(estimatedBuildCost, ceoPercent);
-  }, [estimatedBuildCost, ceoPercent]);
+  const persistRequest = () => {
+    const saved = saveCustomBlueprintRequest({
+      ...liveResult,
+      buyerName: customerName.trim() || 'Guest Customer',
+      buyerContact: customerContact.trim() || 'Not provided'
+    });
+    setSavedTicket(saved.ticketId);
+    return saved;
+  };
 
-  const handleUnlock = () => {
+  const handleUnlockAndPay = () => {
+    const saved = persistRequest();
     onBuyCustomBlueprint({
-      id: `ai-custom-${preset.id}-${scaleVal}`,
-      slug: `ai-custom-${preset.id}-${scaleVal}`,
-      titleEn: `AI Custom Blueprint: ${preset.labelEn} (${scaleVal} scale)`,
-      titleHi: `AI कस्टम ब्लूप्रिंट: ${preset.labelHi}`,
-      priceInr: blueprintUnlockPrice,
-      image: preset.image
+      id: saved.ticketId,
+      slug: saved.ticketId,
+      titleEn: saved.titleEn,
+      titleHi: saved.titleHi,
+      priceInr: saved.blueprintPriceInr,
+      image: saved.image
     });
   };
 
+  const handleSendTextToCeo = () => {
+    const saved = persistRequest();
+    onToast?.(isHi ? `ऑर्डर टिकट ${saved.ticketId} CEO कतार में सेव हो गया!` : `Custom request ${saved.ticketId} saved to CEO Queue!`);
+  };
+
+  const waHref = (() => {
+    const msg = encodeURIComponent(
+      `Hi ${SITE_CONFIG.brandName} CEO! Custom Blueprint Request:\nTicket: ${savedTicket || liveResult.ticketId}\nIdea: ${liveResult.prompt}\nQuality: ${liveResult.qualityTier.toUpperCase()}\nEst. Build Cost: ₹${liveResult.estimatedBuildCostInr.toLocaleString('en-IN')}\nBlueprint Unlock Fee: ₹${liveResult.blueprintPriceInr.toLocaleString('en-IN')}\nName: ${customerName || 'Customer'} (${customerContact || '—'})`
+    );
+    return SITE_CONFIG.business.whatsappNumber
+      ? `https://wa.me/${SITE_CONFIG.business.whatsappNumber}?text=${msg}`
+      : `https://wa.me/?text=${msg}`;
+  })();
+
   return (
     <main className="container" style={{ padding: '36px 24px 72px' }}>
-      <div style={{ maxWidth: 820, marginBottom: 24 }}>
+      <div style={{ maxWidth: 860, marginBottom: 24 }}>
         <span className="eyebrow">
-          <Sparkles size={14} /> {isHi ? 'AI डिज़ाइन और ब्लूप्रिंट इंजन (CEO प्राइस्ड)' : 'AI Blueprint & Engineering Estimator'}
+          <Sparkles size={14} /> {isHi ? 'कस्टम AI टेक्स्ट-टू-ब्लूप्रिंट इंजन' : 'Custom AI Text-to-Blueprint Order Studio'}
         </span>
         <h1 style={{ fontSize: 'clamp(1.85rem, 3.3vw, 2.65rem)', marginBottom: 10 }}>
-          {isHi ? 'कुछ भी बनाना हो? AI पहले फोटो दिखाएगा, फिर पूरा ब्लूप्रिंट!' : 'Describe Anything You Want to Build — AI Calculates It All'}
+          {isHi ? 'कोई भी नई चीज़ लिखें — पहले केवल फोटो दिखेगा, फिर पूरा ब्लूप्रिंट!' : 'Write Any Invention or Product — Preview Photo Free, Unlock Every Detail'}
         </h1>
         <p style={{ color: '#94a3b8', fontSize: '1.02rem', margin: 0 }}>
           {isHi
-            ? 'पहले मुफ़्त में प्रोडक्ट का रियलिस्टिक फोटो और अनुमानित लागत देखें। पूरे नाप (फुट × फुट), कौन-सा पार्ट कैसे बनेगा (Manufacturing Steps) और सामग्री लिस्ट (BOM) अनलॉक करने के लिए प्रोजेक्ट लागत के अनुसार तय शुल्क दें।'
-            : 'Preview the realistic product photo and estimated build cost FREE first. Unlock the complete dimensional blueprint, step-by-step manufacturing guide, and full material BOM priced dynamically by project scale.'}
+            ? 'आपको घर, रोटी मेकर मशीन, सोलर साइकिल, RO प्लांट, रोबोट या कोई नई तकनीक बनानी हो — नीचे हिंदी या English में लिखें। पहले केवल प्रोडक्ट का फोटो और अनुमानित लागत फ्री दिखेगी; कौन-से पार्ट/आइटम लगेंगे, नाप और बनाने का बारीक तरीका भुगतान के बाद ही खुलेगा।'
+            : 'Type any house, vehicle, machine, RO plant, robot, or PCB idea in Hindi or English. First view shows only the product preview photo and estimated build cost. Every micro-detail, BOM item list, dimensions, and manufacturing step unlocks after UPI payment.'}
         </p>
       </div>
 
-      {/* Category Picker */}
-      <div className="ai-preset-grid">
-        {PRESETS.map((p) => (
+      {/* Quick Idea Pickers */}
+      <div className="ai-preset-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))' }}>
+        {QUICK_IDEAS.map((idea) => (
           <button
-            key={p.id}
+            key={idea.id}
             type="button"
-            className={`ai-preset-card ${selectedId === p.id ? 'active' : ''}`}
-            onClick={() => handleSelectPreset(p)}
+            className={`ai-preset-card ${selectedCat === idea.id ? 'active' : ''}`}
+            onClick={() => handleQuickIdea(idea)}
           >
-            <img src={p.image} alt={p.labelEn} />
-            <span>{isHi ? p.labelHi : p.labelEn}</span>
+            <img src={idea.image} alt={idea.labelEn} />
+            <span>{isHi ? idea.labelHi : idea.labelEn}</span>
           </button>
         ))}
       </div>
 
-      {/* Builder Split Grid */}
       <div className="ai-builder-grid">
-        {/* Left: User Input Form */}
-        <div className="glass-panel">
+        {/* Left: Customer Custom Text Order Form */}
+        <form className="glass-panel" onSubmit={handleGenerate}>
           <h3 style={{ marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
             <Hammer size={18} style={{ color: '#38bdf8' }} />
-            {isHi ? '1. अपनी ज़रूरत लिखें' : '1. Specify What You Want to Build'}
+            {isHi ? '1. आपको क्या बनाना है? (पूरी बात लिखें)' : '1. Describe Your Custom Product / Idea'}
           </h3>
 
-          <label className="field-label" style={{ marginBottom: 14 }}>
-            {isHi ? 'प्रोजेक्ट विवरण / आइडिया:' : 'Project Description / Requirements:'}
+          <label className="field-label" style={{ marginBottom: 12 }}>
+            {isHi ? 'अपना आइडिया / नाप / ज़रूरत लिखें (हिंदी या English):' : 'What should be built? (Include size, capacity, features):'}
             <textarea
               className="field-input"
-              rows={3}
+              rows={4}
+              required
+              placeholder={isHi ? 'जैसे: मुझे 40x60 प्लॉट पर 4BHK सोलर बंगला या ऑटोमैटिक पैकिंग मशीन बनानी है...' : 'e.g. Solar powered electric cargo cycle with 80km range and GPS lock...'}
               value={promptText}
-              onChange={(e) => setPromptText(e.target.value)}
+              onChange={(e) => {
+                setPromptText(e.target.value);
+                setSelectedCat('auto');
+              }}
             />
           </label>
 
-          <label className="field-label" style={{ marginBottom: 18 }}>
-            <span style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span>{preset.unitLabel}</span>
-              <strong style={{ color: '#38bdf8' }}>{scaleVal}</strong>
-            </span>
-            <input
-              type="range"
-              min={preset.unitMin}
-              max={preset.unitMax}
-              step={preset.unitStep}
-              value={scaleVal}
-              onChange={(e) => setScaleVal(Number(e.target.value))}
-            />
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 12 }}>
+            <label className="field-label">
+              {isHi ? 'ब्लूप्रिंट ग्रेड (Quality Tier)' : 'Blueprint Detail Level'}
+              <select className="field-input" value={qualityTier} onChange={(e) => setQualityTier(e.target.value)}>
+                <option value="standard">{isHi ? 'Standard (प्रोटोटाइप)' : 'Standard (Prototype)'}</option>
+                <option value="pro">{isHi ? 'Pro (बारीक डिटेल + BOM)' : 'Pro (Micro BOM + SOP)'}</option>
+                <option value="master">{isHi ? 'Master (इंडस्ट्रियल)' : 'Master (Industrial Grade)'}</option>
+              </select>
+            </label>
+            <label className="field-label">
+              {isHi ? 'आपका नाम (वैकल्पिक)' : 'Your Name (Optional)'}
+              <input className="field-input" placeholder="Rahul / Priya" value={customerName} onChange={(e) => setCustomerName(e.target.value)} />
+            </label>
+          </div>
+
+          <label className="field-label" style={{ marginBottom: 14 }}>
+            {isHi ? 'WhatsApp / ईमेल (डिलीवरी के लिए)' : 'WhatsApp / Email (For Blueprint Delivery)'}
+            <input className="field-input" placeholder="+91 98XXXXXXXX / you@email.com" value={customerContact} onChange={(e) => setCustomerContact(e.target.value)} />
           </label>
 
           <div className="ai-cost-summary">
@@ -244,96 +176,107 @@ export default function AiBlueprintBuilder({ lang, ceoPercent = AI_PRICING_CONFI
               <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
                 {isHi ? 'अनुमानित बनने की कुल लागत (Build Cost)' : 'Estimated Real-World Build Cost'}
               </div>
-              <div style={{ fontSize: '1.55rem', fontWeight: 700, color: '#f8fafc', fontFamily: 'var(--font-display)' }}>
-                <IndianRupee size={18} style={{ display: 'inline', verticalAlign: 'middle' }} />
-                {estimatedBuildCost.toLocaleString('en-IN')}
+              <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#f8fafc', fontFamily: 'var(--font-display)' }}>
+                <IndianRupee size={17} style={{ display: 'inline', verticalAlign: 'middle' }} />
+                {liveResult.estimatedBuildCostInr.toLocaleString('en-IN')}
               </div>
             </div>
             <div style={{ textAlign: 'right' }}>
               <div style={{ fontSize: '0.75rem', color: '#fbbf24' }}>
-                {isHi ? `AI ब्लूप्रिंट फीस (${ceoPercent}% CEO रूल)` : `Blueprint Unlock (${ceoPercent}% CEO Rule)`}
+                {isHi ? `ब्लूप्रिंट फीस (${ceoPercent}% CEO रूल)` : `Unlock Fee (${ceoPercent}% CEO Rule)`}
               </div>
-              <div style={{ fontSize: '1.6rem', fontWeight: 700, color: '#34d399', fontFamily: 'var(--font-display)' }}>
-                ₹{blueprintUnlockPrice.toLocaleString('en-IN')}
+              <div style={{ fontSize: '1.58rem', fontWeight: 700, color: '#34d399', fontFamily: 'var(--font-display)' }}>
+                ₹{liveResult.blueprintPriceInr.toLocaleString('en-IN')}
               </div>
             </div>
           </div>
 
-          <button className="btn btn-primary" style={{ width: '100%', marginTop: 14 }} onClick={() => setGenerated(true)}>
+          <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: 14 }}>
             <Sparkles size={16} />
-            {isHi ? 'AI प्रोडक्ट प्रीव्यू और कोटेशन बनाएँ' : 'Generate AI Product Preview & Quote'}
+            {isHi ? 'फोटो प्रीव्यू और कोटेशन बनाएँ' : 'Analyze Idea & Preview Photo'}
           </button>
 
-          <button className="btn btn-secondary btn-sm" style={{ width: '100%', marginTop: 10 }} onClick={onNavigateFuture}>
-            {isHi ? 'फ़्यूज़न और मानव सभ्यता रिसर्च देखें' : 'Explore Fusion & Future Civilization R&D'} <ArrowRight size={14} />
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 10 }}>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={handleSendTextToCeo}>
+              <Send size={14} /> {isHi ? 'CEO को भेजें' : 'Save Request'}
+            </button>
+            <a className="btn btn-secondary btn-sm" href={waHref} target="_blank" rel="noreferrer">
+              <MessageCircle size={14} /> WhatsApp
+            </a>
+          </div>
+
+          {savedTicket && (
+            <div style={{ marginTop: 10, padding: '8px 12px', borderRadius: 10, background: 'rgba(52,211,153,0.12)', border: '1px solid rgba(52,211,153,0.35)', fontSize: '0.82rem', color: '#6ee7b7' }}>
+              {isHi
+                ? `रिक्वेस्ट सेव हो गई! टिकट: ${savedTicket} (CEO Hub में वेरिफाई व फ़ाइल डाउनलोड उपलब्ध)`
+                : `Saved to CEO Fulfillment Queue! Ticket: ${savedTicket}`}
+            </div>
+          )}
+
+          <button type="button" className="btn btn-secondary btn-sm" style={{ width: '100%', marginTop: 10 }} onClick={onNavigateFuture}>
+            {isHi ? 'फ़्यूज़न और फ्यूचर रिसर्च देखें' : 'Explore Fusion & Future Lab'} <ArrowRight size={14} />
           </button>
-        </div>
+        </form>
 
-        {/* Right: Free First-Look Photo + Locked Full Blueprint Paywall */}
-        {generated && (
-          <div className="ai-result-panel">
-            <div className="ai-preview-head">
-              <span className="badge" style={{ color: '#34d399', borderColor: 'rgba(52,211,153,0.45)' }}>
-                FREE FIRST-LOOK PREVIEW
-              </span>
-              <span className="badge" style={{ color: MARKET_CATEGORIES[preset.id]?.color }}>
-                {preset.labelEn}
-              </span>
+        {/* Right: STRICT FIRST-LOOK PHOTO PREVIEW + LOCKED MICRO-DETAIL VAULT */}
+        <div className="ai-result-panel">
+          <div className="ai-preview-head">
+            <span className="badge" style={{ color: '#34d399', borderColor: 'rgba(52,211,153,0.45)' }}>
+              {isHi ? 'केवल फोटो प्रीव्यू (FREE)' : 'PHOTO ONLY • FREE PREVIEW'}
+            </span>
+            <span className="badge" style={{ color: MARKET_CATEGORIES[liveResult.category]?.color || '#38bdf8' }}>
+              {isHi ? liveResult.categoryLabelHi : liveResult.categoryLabelEn}
+            </span>
+          </div>
+
+          <h3 style={{ marginTop: 10, fontSize: '1.08rem' }}>{isHi ? liveResult.titleHi : liveResult.titleEn}</h3>
+
+          <div className="studio-photo-frame" style={{ marginTop: 10 }}>
+            <img src={liveResult.image} alt={liveResult.titleEn} />
+            <span className="photo-caption">
+              <Sparkles size={12} /> {isHi ? 'केवल पहला फोटो मुफ़्त — सारी बारीक डिटेल लॉक' : 'Only Product Photo Shown Free • Blueprint Locked'}
+            </span>
+          </div>
+
+          {/* LOCKED MICRO-DETAILS PAYWALL */}
+          <div className="ai-locked-vault">
+            <div className="vault-header">
+              <Lock size={18} style={{ color: '#fbbf24' }} />
+              <strong>
+                {isHi
+                  ? 'लॉक: हर बारीक डिटेल, आइटम/पार्ट लिस्ट, नाप और बनाने का तरीका'
+                  : 'Locked: Micro BOM, Exact Item List, Blueprint SVG & Build SOP'}
+              </strong>
             </div>
-
-            <div className="studio-photo-frame" style={{ marginTop: 10 }}>
-              <img src={preset.image} alt={preset.labelEn} />
-              <span className="photo-caption">
-                <Sparkles size={12} /> {isHi ? 'केवल प्रोडक्ट फोटो मुफ़्त — पूरी डिटेल लॉक' : 'Product Photo Free • Full Blueprint Locked'}
-              </span>
-            </div>
-
-            <div style={{ marginTop: 14 }}>
-              <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#94a3b8', marginBottom: 6 }}>
-                <Ruler size={13} style={{ display: 'inline', verticalAlign: 'middle', marginRight: 5 }} />
-                {isHi ? 'मुख्य हिस्से (Preview Modules):' : 'Preview Architecture Modules:'}
+            <ul className="vault-list-blurred">
+              {liveResult.microBom.slice(0, 4).map((b) => (
+                <li key={b.item}>
+                  <CheckCircle2 size={14} style={{ color: '#34d399', flexShrink: 0, marginTop: 3 }} />
+                  <span>{b.item} — {b.spec} ({b.qty})</span>
+                </li>
+              ))}
+              {liveResult.manufacturingSteps.slice(0, 2).map((s) => (
+                <li key={s.part}>
+                  <CheckCircle2 size={14} style={{ color: '#38bdf8', flexShrink: 0, marginTop: 3 }} />
+                  <span>{s.part}: {s.method}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="vault-cta-overlay">
+              <div style={{ fontSize: '0.82rem', color: '#cbd5e1', marginBottom: 8 }}>
+                {isHi
+                  ? `अनुमानित लागत ₹${liveResult.estimatedBuildCostInr.toLocaleString('en-IN')} के अनुसार • पेमेंट वेरिफाई होने पर पूरा .SVG + .JSON पैक मिलेगा`
+                  : `Priced from ₹${liveResult.estimatedBuildCostInr.toLocaleString('en-IN')} est. cost • Full .SVG + .JSON pack unlocked upon UPI verification`}
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                {preset.roomsPreview.map((rm) => (
-                  <span key={rm} className="badge">{rm}</span>
-                ))}
-              </div>
-            </div>
-
-            {/* LOCKED PAYWALL SECTION */}
-            <div className="ai-locked-vault">
-              <div className="vault-header">
-                <Lock size={18} style={{ color: '#fbbf24' }} />
-                <strong>
-                  {isHi
-                    ? 'पूरा ब्लूप्रिंट, नाप और बनाने का तरीका (Paid Unlock)'
-                    : 'Locked: Full Blueprint, Dimensions & Manufacturing Steps'}
-                </strong>
-              </div>
-              <ul className="vault-list-blurred">
-                {preset.lockedParts.map((lp) => (
-                  <li key={lp}>
-                    <CheckCircle2 size={14} style={{ color: '#34d399', flexShrink: 0, marginTop: 3 }} />
-                    <span>{lp}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="vault-cta-overlay">
-                <div style={{ fontSize: '0.82rem', color: '#cbd5e1', marginBottom: 8 }}>
-                  {isHi
-                    ? `अनुमानित लागत ₹${estimatedBuildCost.toLocaleString('en-IN')} के हिसाब से CEO प्राइस्ड पैक`
-                    : `Scaled fairly from ₹${estimatedBuildCost.toLocaleString('en-IN')} estimated build cost (capped ₹50,000 max)`}
-                </div>
-                <button className="btn btn-primary" onClick={handleUnlock}>
-                  <ShieldCheck size={16} />
-                  {isHi
-                    ? `UPI से पूरा ब्लूप्रिंट अनलॉक करें — ₹${blueprintUnlockPrice.toLocaleString('en-IN')}`
-                    : `Unlock Full Blueprint & Guide — ₹${blueprintUnlockPrice.toLocaleString('en-IN')}`}
-                </button>
-              </div>
+              <button type="button" className="btn btn-primary" onClick={handleUnlockAndPay}>
+                <ShieldCheck size={16} />
+                {isHi
+                  ? `UPI से ब्लूप्रिंट अनलॉक करें — ₹${liveResult.blueprintPriceInr.toLocaleString('en-IN')}`
+                  : `Unlock Full Blueprint via UPI — ₹${liveResult.blueprintPriceInr.toLocaleString('en-IN')}`}
+              </button>
             </div>
           </div>
-        )}
+        </div>
       </div>
     </main>
   );

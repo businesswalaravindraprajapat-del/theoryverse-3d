@@ -12,14 +12,18 @@ import {
   ShoppingBag,
   Rocket,
   CheckCircle2,
-  AlertCircle
+  AlertCircle,
+  MessageCircle,
+  Sparkles
 } from 'lucide-react';
-import { SITE_CONFIG, MARKET_CATEGORIES } from '../config/site.js';
-import { getTotalLocalMetrics, savePriceOverride } from '../utils/storeMetrics.js';
+import { SITE_CONFIG, MARKET_CATEGORIES, AI_PRICING_CONFIG } from '../config/site.js';
+import { getTotalLocalMetrics, savePriceOverride, updateOrderStatus, updateCustomRequestStatus } from '../utils/storeMetrics.js';
+import { downloadCustomFulfillmentPack } from '../utils/aiBlueprintEngine.js';
 
 export default function CeoDashboard({ models, queue, lang, aiPercent = 1.0, onAiPercentChange, onSelectModel, onPricesUpdated, onToast }) {
   const isHi = lang === 'hi';
-  const metrics = useMemo(() => getTotalLocalMetrics(), [models]);
+  const [refreshTick, setRefreshTick] = useState(0);
+  const metrics = useMemo(() => getTotalLocalMetrics(), [models, refreshTick]);
   const [targetBuyers, setTargetBuyers] = useState(35);
   const [avgPrice, setAvgPrice] = useState(699);
   const [copiedId, setCopiedId] = useState('');
@@ -146,19 +150,33 @@ export default function CeoDashboard({ models, queue, lang, aiPercent = 1.0, onA
               <strong><IndianRupee size={20} style={{ display: 'inline', verticalAlign: 'middle' }} />{monthlyEstimate.toLocaleString('en-IN')}</strong>
             </div>
             {typeof onAiPercentChange === 'function' && (
-              <label className="field-label" style={{ paddingTop: 10, borderTop: '1px solid var(--border)' }}>
-                {isHi
-                  ? `AI ब्लूप्रिंट प्राइसिंग नियम: प्रोजेक्ट लागत का ${aiPercent}% (अधिकतम ₹50,000)`
-                  : `CEO AI Blueprint Fee Rule: ${aiPercent}% of Build Cost (Max ₹50,000)`}
-                <input
-                  type="range"
-                  min="0.2"
-                  max="5"
-                  step="0.1"
-                  value={aiPercent}
-                  onChange={(e) => onAiPercentChange(Number(e.target.value))}
-                />
-              </label>
+              <div style={{ paddingTop: 10, borderTop: '1px solid var(--border)', display: 'grid', gap: 8 }}>
+                <label className="field-label" style={{ margin: 0 }}>
+                  {isHi
+                    ? `AI ब्लूप्रिंट फीस नियम: लागत का ${aiPercent}% (मैक्स ₹${AI_PRICING_CONFIG.maxBlueprintPriceInr.toLocaleString('en-IN')})`
+                    : `CEO AI Blueprint Fee Rule: ${aiPercent}% of Build Cost (Cap ₹${AI_PRICING_CONFIG.maxBlueprintPriceInr.toLocaleString('en-IN')})`}
+                  <input
+                    type="range"
+                    min="0.2"
+                    max="25"
+                    step="0.2"
+                    value={aiPercent}
+                    onChange={(e) => onAiPercentChange(Number(e.target.value))}
+                  />
+                </label>
+                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                  {AI_PRICING_CONFIG.presets.map((pr) => (
+                    <button
+                      key={pr.id}
+                      type="button"
+                      className={`stage-chip ${Math.abs(aiPercent - pr.value) < 0.05 ? 'active' : ''}`}
+                      onClick={() => onAiPercentChange(pr.value)}
+                    >
+                      {pr.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
             )}
           </div>
         </div>
@@ -238,6 +256,59 @@ export default function CeoDashboard({ models, queue, lang, aiPercent = 1.0, onA
         </div>
       </section>
 
+      {/* Custom Customer Blueprint Requests (AI Builder Fulfillment) */}
+      <section className="glass-panel" style={{ marginTop: 24, borderColor: 'rgba(56,189,248,0.35)' }}>
+        <h3 style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+          <Sparkles size={18} style={{ color: '#38bdf8' }} />
+          {isHi
+            ? `कस्टमर AI ब्लूप्रिंट ऑर्डर क्यू (${metrics.customRequests.length})`
+            : `Custom Customer Blueprint Requests (${metrics.customRequests.length})`}
+        </h3>
+        {metrics.customRequests.length === 0 ? (
+          <p style={{ color: '#94a3b8', fontSize: '0.88rem', margin: 0 }}>
+            {isHi
+              ? 'अभी कोई कस्टम रिक्वेस्ट नहीं है। जब कोई कस्टमर #/ai-builder में अपनी ज़रूरत लिखकर भेजेगा, तो वह यहाँ दिखेगा और आप 1-क्लिक में अनलॉक्ड .SVG + .JSON डाउनलोड करके भेज सकेंगे।'
+              : 'No custom requests yet on this device. When a customer submits an idea inside #/ai-builder, it appears here so you can verify UPI payment and download their unlocked .SVG + .JSON pack in 1 click.'}
+          </p>
+        ) : (
+          <div style={{ display: 'grid', gap: 10 }}>
+            {metrics.customRequests.map((req) => (
+              <div key={req.ticketId} className="queue-row" style={{ flexWrap: 'wrap' }}>
+                <div style={{ flex: 1, minWidth: 220 }}>
+                  <strong>{req.ticketId}</strong> — {req.titleEn}
+                  <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: 2 }}>
+                    Build Cost: ₹{Number(req.estimatedBuildCostInr || 0).toLocaleString('en-IN')} • Fee: <strong style={{ color: '#34d399' }}>₹{Number(req.blueprintPriceInr || 0).toLocaleString('en-IN')}</strong> • {req.buyerName} ({req.buyerContact})
+                  </div>
+                </div>
+                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+                  <span className="badge" style={{ color: req.status === 'FULFILLED' ? '#34d399' : '#fbbf24' }}>{req.status}</span>
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={() => {
+                      downloadCustomFulfillmentPack(req);
+                      updateCustomRequestStatus(req.ticketId, 'FULFILLED');
+                      setRefreshTick((t) => t + 1);
+                      onToast?.(`Downloaded unlocked ${req.ticketId} (.SVG + .JSON) & marked FULFILLED!`);
+                    }}
+                  >
+                    <Download size={13} /> Deliver Pack
+                  </button>
+                  <a
+                    className="btn btn-secondary btn-sm"
+                    href={`https://wa.me/?text=${encodeURIComponent(`Hi ${req.buyerName}, your TheoryVerse 3D custom blueprint (${req.ticketId}) is verified and ready! Thank you.`)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <MessageCircle size={13} />
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
       {/* Pending UPI Orders Log */}
       {metrics.orders.length > 0 && (
         <section className="glass-panel" style={{ marginTop: 24, borderColor: 'rgba(52,211,153,0.35)' }}>
@@ -246,14 +317,29 @@ export default function CeoDashboard({ models, queue, lang, aiPercent = 1.0, onA
           </h3>
           <div style={{ display: 'grid', gap: 10 }}>
             {metrics.orders.map((ord) => (
-              <div key={ord.orderId} className="queue-row">
-                <div>
+              <div key={ord.orderId} className="queue-row" style={{ flexWrap: 'wrap' }}>
+                <div style={{ flex: 1, minWidth: 220 }}>
                   <strong>{ord.orderId}</strong> — ₹{ord.totalInr} • UTR: <code>{ord.utrRef}</code>
                   <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
                     {ord.buyerName} ({ord.buyerContact}) • {ord.items.map((i) => i.title).join(', ')}
                   </div>
                 </div>
-                <span className="badge" style={{ color: '#fbbf24' }}>{ord.status}</span>
+                <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                  <span className="badge" style={{ color: ord.status === 'VERIFIED_PAID' ? '#34d399' : '#fbbf24' }}>{ord.status}</span>
+                  {ord.status !== 'VERIFIED_PAID' && (
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={() => {
+                        updateOrderStatus(ord.orderId, 'VERIFIED_PAID');
+                        setRefreshTick((t) => t + 1);
+                        onToast?.(`Order ${ord.orderId} marked VERIFIED_PAID!`);
+                      }}
+                    >
+                      <Check size={13} /> Verify Paid
+                    </button>
+                  )}
+                </div>
               </div>
             ))}
           </div>

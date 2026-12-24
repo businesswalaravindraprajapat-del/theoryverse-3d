@@ -165,7 +165,12 @@ export const MARKET_CATEGORIES = {
 export const AI_PRICING_CONFIG = {
   blueprintPercentOfBuildCost: 1.0, // Default: 1% of estimated build cost (editable inside CEO Hub!)
   minBlueprintPriceInr: 499,
-  maxBlueprintPriceInr: 50000
+  maxBlueprintPriceInr: 500000,
+  presets: [
+    { id: 'affordable', label: '1% (Affordable)', value: 1.0 },
+    { id: 'tenth', label: '10% (1/10th Cost)', value: 10.0 },
+    { id: 'pro', label: '2.5% (Pro Margin)', value: 2.5 }
+  ]
 };
 
 export const TIER_META = {

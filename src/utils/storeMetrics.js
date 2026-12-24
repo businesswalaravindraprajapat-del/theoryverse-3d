@@ -5,6 +5,7 @@ const DEFAULT_STATE = {
   downloads: {},
   cart: [],
   orders: [],
+  customRequests: [],
   unlockedSlugs: [],
   priceOverrides: {}
 };
@@ -62,6 +63,28 @@ export function saveOrderSubmission({ orderId, items, totalInr, utrRef, buyerNam
   return order;
 }
 
+export function updateOrderStatus(orderId, status) {
+  const s = readState();
+  s.orders = s.orders.map((o) => (o.orderId === orderId ? { ...o, status } : o));
+  writeState(s);
+  return s.orders;
+}
+
+export function saveCustomBlueprintRequest(reqObj) {
+  const s = readState();
+  const entry = { ...reqObj, status: 'AWAITING_PAYMENT', savedAt: new Date().toISOString() };
+  s.customRequests = [entry, ...(s.customRequests || []).filter((x) => x.ticketId !== entry.ticketId)].slice(0, 50);
+  writeState(s);
+  return entry;
+}
+
+export function updateCustomRequestStatus(ticketId, status) {
+  const s = readState();
+  s.customRequests = (s.customRequests || []).map((r) => (r.ticketId === ticketId ? { ...r, status } : r));
+  writeState(s);
+  return s.customRequests;
+}
+
 export function savePriceOverride(slug, priceInr) {
   const s = readState();
   s.priceOverrides[slug] = Math.max(0, Number(priceInr) || 0);
@@ -75,5 +98,15 @@ export function getTotalLocalMetrics() {
   const totalDownloads = Object.values(s.downloads).reduce((a, b) => a + b, 0);
   const pendingOrders = s.orders.length;
   const pendingRevenue = s.orders.reduce((a, o) => a + (Number(o.totalInr) || 0), 0);
-  return { totalViews, totalDownloads, pendingOrders, pendingRevenue, views: s.views, downloads: s.downloads, orders: s.orders, priceOverrides: s.priceOverrides };
+  return {
+    totalViews,
+    totalDownloads,
+    pendingOrders,
+    pendingRevenue,
+    views: s.views,
+    downloads: s.downloads,
+    orders: s.orders,
+    customRequests: s.customRequests || [],
+    priceOverrides: s.priceOverrides
+  };
 }
