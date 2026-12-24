@@ -1,5 +1,78 @@
 [
   {
+    "slug": "water-atm-village-v1",
+    "sku": "TV-WTR-205",
+    "category": "water",
+    "tier": "pro",
+    "version": "v1.5",
+    "modelEngine": "water_ro",
+    "featured": true,
+    "badge": "NEW UPDATE",
+    "priceInr": 699,
+    "originalPriceInr": 1399,
+    "estimatedBuildCostInr": 115000,
+    "rating": 4.9,
+    "image": "./images/models/water-ro-desalination.jpg",
+    "colors": {
+      "primary": "#06b6d4",
+      "accent": "#fbbf24"
+    },
+    "titleEn": "Smart Solar Water ATM Kiosk (UPI Coinless)",
+    "titleHi": "स्मार्ट सोलर वाटर ATM कियोस्क (साफ़ पानी मशीन)",
+    "subtitleEn": "Daily Auto-Upgrade • 1000 LPH RO + QR Dispensing Controller",
+    "subtitleHi": "डेली ऑटो-अपग्रेड • गांवों व बाज़ारों के लिए सोलर वाटर ATM",
+    "summaryEn": "Automated clean drinking water kiosk designed for Indian towns, railway stations, and rural hubs with QR dispenser, stainless chilled tank, and RO+UV purifier.",
+    "summaryHi": "शहरों व गांवों में साफ़ ठंडा पानी देने वाला ऑटोमैटिक सोलर RO वाटर ATM।",
+    "dimensions": {
+      "length": "2.2 m",
+      "width": "1.6 m",
+      "height": "2.4 m",
+      "output": "1,000 LPH Chilled"
+    },
+    "specs": [
+      {
+        "labelEn": "Dispensing",
+        "labelHi": "सप्लाई",
+        "value": "UPI QR / RFID Card + Chiller"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "WTR-205-ATM",
+      "scale": "1:20",
+      "revision": "Rev B (Auto Release)"
+    },
+    "bom": [
+      {
+        "item": "SS304 Chilled Storage Tank",
+        "spec": "1,000L Insulated Food Grade",
+        "qty": "1 Tank",
+        "est": "₹36,000"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Insulated Kiosk Body",
+        "method": "PUF-insulated SS304 panels + solenoid nozzle dispensing board",
+        "tool": "CNC Bender, TIG Welder"
+      }
+    ],
+    "deliverables": [
+      "3D Water ATM (.OBJ)",
+      "Layout Blueprint (.SVG)",
+      "Specs (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v1.5",
+        "date": "2026-12-24",
+        "noteEn": "Auto-published solar water ATM.",
+        "noteHi": "डेली ऑटो-अपडेट: सोलर वाटर ATM।"
+      }
+    ],
+    "upgradeSlug": null,
+    "publishedAt": "2026-12-24"
+  },
+  {
     "slug": "tower-vertical-farm-v2",
     "sku": "TV-ARC-425",
     "category": "house",

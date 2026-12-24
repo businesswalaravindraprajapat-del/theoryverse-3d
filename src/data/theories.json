@@ -1,5 +1,82 @@
 [
   {
+    "slug": "ai-diffusion-art-from-noise",
+    "category": "ai",
+    "modelType": "neural",
+    "modelConfig": {
+      "primaryColor": "#f472b6",
+      "accentColor": "#38bdf8"
+    },
+    "readMinutes": 5,
+    "titleEn": "Diffusion Models: How AI Sculpts Art Out of Pure Static Noise",
+    "titleHi": "डिफ्यूज़न मॉडल: AI टीवी के धुँधले शोर से शानदार तस्वीरें कैसे बनाता है?",
+    "subtitleEn": "Instead of painting line by line, image AI learns to erase randomness backwards step by step.",
+    "subtitleHi": "रेखा-दर-रेखा बनाने के बजाय AI धीरे-धीरे शोर (noise) हटाकर तस्वीर को साफ़ करता है।",
+    "excerptEn": "Understand the surprising reverse-noise math behind modern AI image and video generators using our 3D network visualizer.",
+    "excerptHi": "3D नेटवर्क मॉडल के ज़रिए समझें कि आधुनिक AI इमेज और वीडियो जनरेटर शोर से कला कैसे तराशते हैं।",
+    "analogyEn": "Imagine a sculptor looking at a rough block of marble. Instead of adding clay, they chip away tiny dust flakes until a realistic statue emerges. Diffusion AI chips away random snow pixels until your prompt appears!",
+    "analogyHi": "जैसे एक मूर्तिकार पत्थर से अनचाहे टुकड़े हटाकर सुंदर मूर्ति निकालता है, वैसे ही डिफ्यूज़न AI बिखरे हुए रंगीन डॉट्स से शोर हटाकर आपकी तस्वीर तैयार करता है।",
+    "sections": [
+      {
+        "headingEn": "1. Learning by Destroying Pictures",
+        "headingHi": "1. पहले तस्वीर बिगाड़ना सीखना",
+        "bodyEn": "During training, engineers slowly sprinkle static noise onto millions of photos until nothing remains. The AI studies each tiny step so it becomes an expert at predicting what noise was just added.",
+        "bodyHi": "ट्रेनिंग में लाखों तस्वीरों पर थोड़ा-थोड़ा शोर डाला जाता है। AI यह पहचानना सीख लेता है कि हर कदम पर कौन सा हिस्सा शोर है और कौन सा असली चित्र।"
+      },
+      {
+        "headingEn": "2. Reverse Denoising Guided by Text",
+        "headingHi": "2. शब्दों के इशारे पर शोर हटाना",
+        "bodyEn": "When you type a prompt like 'astronaut riding a bicycle on Mars', text attention steers each denoising pass so the emerging shapes match your exact description.",
+        "bodyHi": "जब आप कोई प्रॉम्प्ट लिखते हैं, तो हर स्टेप में टेक्स्ट अटेंशन AI को रास्ता दिखाता है ताकि शोर हटते-हटते वही दृश्य बने जो आपने माँगा था।"
+      }
+    ],
+    "steps": [
+      {
+        "titleEn": "Run Denoising Pass",
+        "titleHi": "डीनॉइज़िंग पास चलाएँ",
+        "descEn": "Watch text signals illuminate key sculptural pathways.",
+        "descHi": "टेक्स्ट से निर्देशित चमकते रास्ते देखें।",
+        "action": "forward"
+      },
+      {
+        "titleEn": "Tighten Prompt Guidance",
+        "titleHi": "प्रॉम्प्ट गाइडेंस बढ़ाएँ",
+        "descEn": "Higher focus locks visual coherence tightly.",
+        "descHi": "अधिक फ़ोकस से तस्वीर ज़्यादा सटीक बनती है।",
+        "paramA": 0.92
+      }
+    ],
+    "takeawaysEn": [
+      "Diffusion models train forward (photo → noise) and generate backward (noise → photo).",
+      "Text embeddings steer every denoising step toward your creative prompt."
+    ],
+    "takeawaysHi": [
+      "डिफ्यूज़न मॉडल उल्टी दिशा में (शोर → साफ़ तस्वीर) काम करते हैं।",
+      "टेक्स्ट निर्देश हर कदम पर कला को सही आकार देते हैं।"
+    ],
+    "quiz": {
+      "questionEn": "What is the starting canvas of an AI diffusion image generator?",
+      "questionHi": "AI डिफ्यूज़न मॉडल नई तस्वीर बनाने की शुरुआत किस चीज़ से करता है?",
+      "optionsEn": [
+        "Random static noise",
+        "A finished screenshot",
+        "Only black lines",
+        "A blank spreadsheet"
+      ],
+      "optionsHi": [
+        "रैंडम स्टैटिक शोर (Noise)",
+        "पूरी बनी स्क्रीनशॉट",
+        "सिर्फ़ काली रेखाएँ",
+        "खाली स्प्रेडशीट"
+      ],
+      "correctIndex": 0,
+      "explainEn": "It begins with pure Gaussian noise and iteratively removes noise guided by your prompt.",
+      "explainHi": "यह शुद्ध रैंडम शोर से शुरू कर धीरे-धीरे उसे साफ़ तस्वीर में बदलता है।"
+    },
+    "publishedAt": "2026-12-24",
+    "featured": false
+  },
+  {
     "slug": "crispr-genetic-scissors",
     "category": "biology",
     "modelType": "dna",
