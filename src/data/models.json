@@ -1,5 +1,410 @@
 [
   {
+    "slug": "earth-floating-ecocity-v1",
+    "sku": "TV-ERT-801",
+    "category": "house",
+    "tier": "master",
+    "version": "v1.0",
+    "modelEngine": "floating_ecocity",
+    "publishedAt": "2026-12-24",
+    "featured": true,
+    "badge": "NEW RESEARCH",
+    "priceInr": 4999,
+    "originalPriceInr": 9999,
+    "estimatedBuildCostInr": 85000000,
+    "rating": 5,
+    "image": "./images/models/earth-floating-ecocity.jpg",
+    "colors": {
+      "primary": "#38bdf8",
+      "accent": "#34d399"
+    },
+    "titleEn": "Floating Circular Ocean Eco-City Pod",
+    "titleHi": "तैरता हुआ सर्कुलर ओशन इको-सिटी पॉड",
+    "subtitleEn": "Earth Survival R&D • Rising-Sea Modular Habitat + Solar Canopy Ring",
+    "subtitleHi": "बढ़ते समुद्र स्तर का हल • तैरता सोलर सिटी व हाइड्रोपोनिक मॉड्यूल",
+    "summaryEn": "A self-sufficient coastal ocean habitat engineered for rising sea levels, combining buoyant marine composite pontoons, terraced greenery, boat dock marina, and an overhead circular photovoltaic canopy.",
+    "summaryHi": "समुद्र के बढ़ते जलस्तर से बचने और नई तटीय बसावट के लिए तैरता हुआ सोलर इको-सिटी पॉड — बोट डॉक, वर्टिकल गार्डन और रिंग सोलर छत।",
+    "dimensions": {
+      "length": "68.0 m dia",
+      "width": "68.0 m dia",
+      "height": "16.5 m",
+      "residents": "180 Residents"
+    },
+    "specs": [
+      {
+        "labelEn": "Hull Buoyancy",
+        "labelHi": "फ़्लोटेशन सिस्टम",
+        "value": "Reinforced Marine Concrete Pontoon Ring"
+      },
+      {
+        "labelEn": "Power Generation",
+        "labelHi": "सोलर बिजली",
+        "value": "420 kW Circular Canopy + Desalination"
+      },
+      {
+        "labelEn": "Storm Rating",
+        "labelHi": "तूफ़ान सुरक्षा",
+        "value": "6-Point Tension-Leg Anchor Mooring"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "ERT-801-MST",
+      "scale": "1:250",
+      "revision": "Rev A (Earth Future R&D)"
+    },
+    "bom": [
+      {
+        "item": "Marine Pontoon Ring Segments",
+        "spec": "Fiber-Reinforced Hydrocrete",
+        "qty": "12 Arcs",
+        "est": "Mega Project BOM"
+      },
+      {
+        "item": "Circular Solar Canopy Truss",
+        "spec": "Anodized Marine Aluminum 5083",
+        "qty": "1 Ring",
+        "est": "Mega Project BOM"
+      },
+      {
+        "item": "Tension-Leg Mooring Lines",
+        "spec": "Dyneema / Galvanized Anchor Chain",
+        "qty": "6 Lines",
+        "est": "Mega Project BOM"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Buoyant Pontoon Ring",
+        "method": "Pre-cast 12 hollow concrete arcs in dry-dock, float-launch, post-tension bolt together.",
+        "tool": "Dry-Dock Gantry, Post-Tension Jack"
+      },
+      {
+        "part": "Habitat Terraces",
+        "method": "Mount corrosion-proof FRP modular apartments with recessed storm glazing.",
+        "tool": "Barge Crane, Marine Sealant"
+      },
+      {
+        "part": "Solar Ring & Anchor",
+        "method": "Lift radial solar ring truss onto perimeter columns and tension seabed mooring cables.",
+        "tool": "Marine Winch, ROV Anchor Rig"
+      }
+    ],
+    "assemblyJoints": [
+      {
+        "part": "1. Pontoon Ring Base",
+        "attachesTo": "Seabed Tension Anchors",
+        "method": "6× Pivoting Forged Marine Clevis Shackles",
+        "tolerance": "±15 mm dynamic sway",
+        "step": 1
+      },
+      {
+        "part": "2. Terraced Habitat Pods",
+        "attachesTo": "Pontoon Deck Bulkheads",
+        "method": "M24 Duplex-Steel Shear Bolts + Elastomeric Pad",
+        "tolerance": "±2.0 mm leveling",
+        "step": 2
+      },
+      {
+        "part": "3. Vertical Greenery Belts",
+        "attachesTo": "Outer Balcony Edge Channels",
+        "method": "Stainless Drip-Rack Clips + Anti-Salt Drain Tube",
+        "tolerance": "1% outward slope",
+        "step": 3
+      },
+      {
+        "part": "4. Overhead Solar Canopy",
+        "attachesTo": "12 Radial Support Pylons",
+        "method": "Pinned Wind-Relief Ball Joints + Lightning Grounding",
+        "tolerance": "±4.0 mm radial fit",
+        "step": 4
+      }
+    ],
+    "deliverables": [
+      "3D Floating City (.OBJ — Exploded)",
+      "Assembly Joint Blueprint (.SVG)",
+      "Earth R&D Specs & BOM (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v1.0",
+        "date": "2026-12-24",
+        "noteEn": "Published newly researched Floating Eco-City Pod with interactive part attachment map.",
+        "noteHi": "नया रिसर्च मॉडल: फ्लोटिंग इको-सिटी पॉड और पार्ट अटैचमेंट मैप जारी।"
+      }
+    ],
+    "upgradeSlug": null
+  },
+  {
+    "slug": "space-ion-probe-v2",
+    "sku": "TV-SPC-802",
+    "category": "aerospace",
+    "tier": "master",
+    "version": "v2.0",
+    "modelEngine": "ion_probe",
+    "publishedAt": "2026-12-24",
+    "featured": true,
+    "badge": "ANTARIKSH R&D",
+    "priceInr": 14999,
+    "originalPriceInr": 29999,
+    "estimatedBuildCostInr": 32000000,
+    "rating": 5,
+    "image": "./images/models/space-ion-probe.jpg",
+    "colors": {
+      "primary": "#38bdf8",
+      "accent": "#fbbf24"
+    },
+    "titleEn": "Xenon Ion-Drive Orbital Research Spacecraft",
+    "titleHi": "ज़ेनॉन आयन-ड्राइव अंतरिक्ष रिसर्च स्पेसक्राफ़्ट",
+    "subtitleEn": "Deep-Space Exploration • Electric Xenon Thruster & High-Gain Dish",
+    "subtitleHi": "गहरे अंतरिक्ष शोध के लिए आयन इंजन यान और सोलर विंग ब्लूप्रिंट",
+    "summaryEn": "Peaceful deep-space research probe utilizing ultra-efficient solar-electric xenon ion propulsion, octagonal kapton-shielded avionics bus, twin folding solar wings, and a gold high-gain telemetry antenna.",
+    "summaryHi": "चाँद, मंगल और क्षुद्रग्रह शोध के लिए अत्यंत कम ईंधन में लंबी दूरी तय करने वाला इलेक्ट्रिक आयन-ड्राइव अंतरिक्ष यान मॉडल।",
+    "dimensions": {
+      "length": "11.4 m wingtip",
+      "width": "4.6 m body",
+      "height": "3.2 m dish",
+      "isp": "3,100 sec Electric"
+    },
+    "specs": [
+      {
+        "labelEn": "Propulsion Type",
+        "labelHi": "प्रोपल्शन",
+        "value": "Hall-Effect Xenon Electric Ion Drive"
+      },
+      {
+        "labelEn": "Specific Impulse",
+        "labelHi": "एफिशिएंसी (Isp)",
+        "value": "3,100 s (10× Chemical Concept)"
+      },
+      {
+        "labelEn": "Power Array",
+        "labelHi": "सोलर पावर",
+        "value": "18 kW Triple-Junction Wings"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "SPC-802-MST",
+      "scale": "1:25",
+      "revision": "Rev B (Antariksh Research)"
+    },
+    "bom": [
+      {
+        "item": "Octagonal Al-Li Bus Frame",
+        "spec": "Isogrid Machined Spacecraft Core",
+        "qty": "1 Bus",
+        "est": "Concept Estimate"
+      },
+      {
+        "item": "Kapton MLI Thermal Dish",
+        "spec": "2.8m Parabolic High-Gain Mesh",
+        "qty": "1 Dish",
+        "est": "Concept Estimate"
+      },
+      {
+        "item": "Solar Wing Hinges & Cells",
+        "spec": "Dual Deployable Carbon Booms",
+        "qty": "2 Wings",
+        "est": "Concept Estimate"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Isogrid Spacecraft Bus",
+        "method": "5-axis CNC aluminum-lithium honeycomb panels bolted inside Class-100 cleanroom.",
+        "tool": "Cleanroom, Torque Wrench"
+      },
+      {
+        "part": "Ion Thruster Gimbal",
+        "method": "Mount ceramic discharge ring inside dual-axis gimbal bracket with xenon feed lines.",
+        "tool": "Orbital Micro-Welder"
+      },
+      {
+        "part": "Solar Boom & Dish Rig",
+        "method": "Zero-G offload testing of spring-loaded wing deployment and thermal-vacuum cycling.",
+        "tool": "Thermal-Vac Chamber"
+      }
+    ],
+    "assemblyJoints": [
+      {
+        "part": "1. Octagonal Avionics Bus",
+        "attachesTo": "Launcher Adapter Ring",
+        "method": "Clampband Separation Collar (Pyro-free Motorized)",
+        "tolerance": "±0.1 mm axial",
+        "step": 1
+      },
+      {
+        "part": "2. Gold High-Gain Dish",
+        "attachesTo": "Forward Bus Tripod Mast",
+        "method": "Ti-6Al-4V Clevis Hinge + Thermal Decouplers",
+        "tolerance": "±0.05° RF pointing",
+        "step": 2
+      },
+      {
+        "part": "3. Xenon Ion Thruster",
+        "attachesTo": "Aft Thrust Plate",
+        "method": "2-Axis Stepper Gimbal + Swagelok Gas Fitting",
+        "tolerance": "±0.02 mm concentric",
+        "step": 3
+      },
+      {
+        "part": "4. Twin Solar Wing Arrays",
+        "attachesTo": "Side Saddle Trunnions",
+        "method": "Motorized Slip-Ring Drive Hub + Latch Pins",
+        "tolerance": "±0.15 mm boom play",
+        "step": 4
+      }
+    ],
+    "deliverables": [
+      "3D Spacecraft (.OBJ — Exploded)",
+      "Interactive Joint Map (.SVG)",
+      "Deep-Space Concept Data (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v2.0",
+        "date": "2026-12-24",
+        "noteEn": "Published Antariksh R&D Xenon Ion-Drive Probe with part-by-part mounting details.",
+        "noteHi": "नया अंतरिक्ष रिसर्च यान मॉडल व पार्ट अटैचमेंट डिटेल्स जारी।"
+      }
+    ],
+    "upgradeSlug": null
+  },
+  {
+    "slug": "earth-carbon-capture-v2",
+    "sku": "TV-CLM-803",
+    "category": "fusion",
+    "tier": "pro",
+    "version": "v2.0",
+    "modelEngine": "carbon_capture",
+    "publishedAt": "2026-12-24",
+    "featured": true,
+    "badge": "CLIMATE TECH",
+    "priceInr": 1999,
+    "originalPriceInr": 3999,
+    "estimatedBuildCostInr": 3400000,
+    "rating": 4.9,
+    "image": "./images/models/earth-carbon-capture.jpg",
+    "colors": {
+      "primary": "#34d399",
+      "accent": "#38bdf8"
+    },
+    "titleEn": "Direct-Air Carbon Capture Honeycomb Tower",
+    "titleHi": "हवा साफ़ करने वाला डायरेक्ट-एयर कार्बन कैप्चर टावर",
+    "subtitleEn": "Earth Climate Defense • Modular Hex Fan Banks & CO₂ Sorbent Cores",
+    "subtitleHi": "शहरी प्रदूषण व CO₂ सोखने वाला सोलर हनीकॉम्ब एयर प्यूरीफायर टावर",
+    "summaryEn": "Modular hexagonal fan collector bank that pulls ambient air across recyclable amine sorbent filters to capture atmospheric CO₂ cleanly using rooftop solar heat.",
+    "summaryHi": "शहरों की हवा से कार्बन डाइऑक्साइड (CO₂) निकालकर वातावरण शुद्ध करने वाला मॉड्यूलर हनीकॉम्ब टावर।",
+    "dimensions": {
+      "length": "6.8 m",
+      "width": "3.6 m",
+      "height": "5.4 m",
+      "capacity": "120 Tons CO₂ / Year"
+    },
+    "specs": [
+      {
+        "labelEn": "Collector Array",
+        "labelHi": "फ़ैन बैंक",
+        "value": "6 × Hex Modular Sorbent Bays"
+      },
+      {
+        "labelEn": "Thermal Regen",
+        "labelHi": "रीजनरेशन",
+        "value": "95°C Solar Heat Desorption Loop"
+      },
+      {
+        "labelEn": "Power Draw",
+        "labelHi": "बिजली खपत",
+        "value": "18 kW Solar / Grid Hybrid"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "CLM-803-PRO",
+      "scale": "1:30",
+      "revision": "Rev B (Earth Climate R&D)"
+    },
+    "bom": [
+      {
+        "item": "Anodized Hex Fan Shrouds",
+        "spec": "6061-T6 Interlocking Modules",
+        "qty": "6 Cells",
+        "est": "₹6,40,000"
+      },
+      {
+        "item": "Amine Sorbent Cartridges",
+        "spec": "Slide-Out Ceramic Honeycombs",
+        "qty": "12 Beds",
+        "est": "₹11,20,000"
+      },
+      {
+        "item": "CO₂ Vacuum Manifold Pipe",
+        "spec": "SS316L Flanged Header Line",
+        "qty": "1 Header",
+        "est": "₹3,80,000"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Hex Module Frames",
+        "method": "Laser-cut & CNC-fold aluminum skins with corner gussets for stackable bolting.",
+        "tool": "Laser Cutter, Rivet Press"
+      },
+      {
+        "part": "Sorbent Filter Drawers",
+        "method": "Mount heat-exchange plates & ceramic beds on quick-swap stainless rails.",
+        "tool": "Tig Welder, Seal Press"
+      },
+      {
+        "part": "Header Duct & Controls",
+        "method": "Connect rear vacuum manifold with silicone gaskets and automated PLC cycle timer.",
+        "tool": "PLC Bench, Flow Meter"
+      }
+    ],
+    "assemblyJoints": [
+      {
+        "part": "1. Galvanized Base Skid",
+        "attachesTo": "Concrete Rooftop Anchor Pads",
+        "method": "M16 Chemical Anchor Bolts + Anti-Vibration Pads",
+        "tolerance": "±1.0 mm flatness",
+        "step": 1
+      },
+      {
+        "part": "2. Interlocking Hex Modules",
+        "attachesTo": "Adjacent Module Flanges",
+        "method": "M10 Stainless Edge Bolts + EPDM Acoustic Seal",
+        "tolerance": "±0.5 mm seam",
+        "step": 2
+      },
+      {
+        "part": "3. Axial Intake Fan Banks",
+        "attachesTo": "Front Hex Ring Frames",
+        "method": "8× Quarter-Turn Captive Latches (Quick Service)",
+        "tolerance": "2 mm tip clearance",
+        "step": 3
+      },
+      {
+        "part": "4. Rear CO₂ Collector Pipe",
+        "attachesTo": "Sorbent Desorption Valves",
+        "method": "Tri-Clamp Sanitary Couplings + PTFE Gasket",
+        "tolerance": "Leak-tight <10 mbar",
+        "step": 4
+      }
+    ],
+    "deliverables": [
+      "3D DAC Tower (.OBJ — Exploded)",
+      "Joint Attachment Blueprint (.SVG)",
+      "Climate Tech Specs & BOM (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v2.0",
+        "date": "2026-12-24",
+        "noteEn": "Launched Direct-Air Carbon Capture Tower with interactive assembly joints.",
+        "noteHi": "नया क्लाइमेट टेक मॉडल: डायरेक्ट-एयर कार्बन कैप्चर टावर जारी।"
+      }
+    ],
+    "upgradeSlug": null
+  },
+  {
     "slug": "water-atm-village-v1",
     "sku": "TV-WTR-205",
     "category": "water",

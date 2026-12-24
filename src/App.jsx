@@ -174,10 +174,10 @@ export default function App() {
   }, [priceOverrides]);
 
   const heroModels = useMemo(() => [
-    allModels.find((m) => m.slug === 'fusion-tokamak-concept-v3') || allModels[0],
-    allModels.find((m) => m.slug === 'house-duplex-villa-v2') || allModels[0],
-    allModels.find((m) => m.slug === 'car-apex-gtx-v2') || allModels[1],
-    allModels.find((m) => m.slug === 'engine-electric-turbine-v2') || allModels[2]
+    allModels.find((m) => m.slug === 'earth-floating-ecocity-v1') || allModels[0],
+    allModels.find((m) => m.slug === 'space-ion-probe-v2') || allModels[0],
+    allModels.find((m) => m.slug === 'earth-carbon-capture-v2') || allModels[1],
+    allModels.find((m) => m.slug === 'fusion-tokamak-concept-v3') || allModels[2]
   ], [allModels]);
 
   const freeStarters = useMemo(() => allModels.filter((m) => m.tier === 'free'), [allModels]);
@@ -473,10 +473,10 @@ export default function App() {
                   </span>
                   <div className="stage-switcher">
                     {[
-                      { label: isHi ? 'फ़्यूज़न' : 'Fusion', idx: 0 },
-                      { label: isHi ? 'विला' : 'Villa', idx: 1 },
-                      { label: isHi ? 'सुपरकार' : 'Hypercar', idx: 2 },
-                      { label: isHi ? 'इंजन' : 'Turbine', idx: 3 }
+                      { label: isHi ? 'इको-सिटी' : 'Eco-City', idx: 0 },
+                      { label: isHi ? 'अंतरिक्ष यान' : 'Ion Probe', idx: 1 },
+                      { label: isHi ? 'कार्बन टावर' : 'Carbon DAC', idx: 2 },
+                      { label: isHi ? 'फ़्यूज़न' : 'Fusion', idx: 3 }
                     ].map((s) => (
                       <button
                         key={s.label}
@@ -488,6 +488,38 @@ export default function App() {
                     ))}
                   </div>
                 </div>
+              </div>
+            </div>
+          </section>
+
+          {/* PROFESSIONAL COMPANY TRUST STRIP */}
+          <section className="company-trust-strip">
+            <div className="trust-item">
+              <ShieldCheck size={20} style={{ color: '#34d399' }} />
+              <div>
+                <strong>{isHi ? '100% डायरेक्ट UPI भुगतान' : 'Direct Verified UPI'}</strong>
+                <span>{isHi ? 'कोई छिपा शुल्क नहीं • सुरक्षित QR' : 'Zero middleman • Instant QR checkout'}</span>
+              </div>
+            </div>
+            <div className="trust-item">
+              <Layers size={20} style={{ color: '#38bdf8' }} />
+              <div>
+                <strong>{isHi ? 'पार्ट-बाय-पार्ट असेंबली मैप' : 'Joint-by-Joint Blueprints'}</strong>
+                <span>{isHi ? 'हर पार्ट कैसे जुड़ा है — साफ़ दिखे' : 'Exact mounting, torque & tolerances'}</span>
+              </div>
+            </div>
+            <div className="trust-item">
+              <Bot size={20} style={{ color: '#a78bfa' }} />
+              <div>
+                <strong>{isHi ? 'रोज़ नया ऑटोमैटिक वर्ज़न' : 'Automated Daily R&D'}</strong>
+                <span>{isHi ? '11:30 AM IST पर लाइव अपडेट' : 'New models & upgrades published daily'}</span>
+              </div>
+            </div>
+            <div className="trust-item">
+              <Sparkles size={20} style={{ color: '#fbbf24' }} />
+              <div>
+                <strong>{isHi ? 'कस्टम AI ऑर्डर स्टूडियो' : 'Custom Idea Engine'}</strong>
+                <span>{isHi ? 'लिखें क्या बनाना है — फोटो पहले फ्री' : 'Photo preview free • Micro-BOM on unlock'}</span>
               </div>
             </div>
           </section>

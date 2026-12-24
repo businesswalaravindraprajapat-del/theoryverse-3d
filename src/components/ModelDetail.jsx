@@ -19,6 +19,7 @@ import {
 import { MARKET_CATEGORIES, TIER_META } from '../config/site.js';
 import Engineering3DViewer from './Engineering3DViewer.jsx';
 import BlueprintSheet from './BlueprintSheet.jsx';
+import AssemblyInspector from './AssemblyInspector.jsx';
 import { downloadFreeStarterBundle, downloadBlueprintSvg, downloadSpecPackJson } from '../utils/downloads.js';
 import { trackModelView, trackModelDownload } from '../utils/storeMetrics.js';
 import { updateSEOHead } from '../utils/seo.js';
@@ -33,7 +34,8 @@ export default function ModelDetail({
   onBuyNow,
   onToast
 }) {
-  const [mediaTab, setMediaTab] = useState('3d'); // '3d' | 'photo'
+  // Photo-First Layout: show crisp realistic product photo first, blueprint/assembly/3D below!
+  const [mediaTab, setMediaTab] = useState('photo'); // 'photo' | '3d'
   const isHi = lang === 'hi';
   const cat = MARKET_CATEGORIES[model.category] || MARKET_CATEGORIES.house;
   const tier = TIER_META[model.tier] || TIER_META.free;
@@ -291,6 +293,30 @@ export default function ModelDetail({
           lang={lang}
           canDownload={isFree}
           onUnlockClick={() => onBuyNow(model)}
+          onToast={onToast}
+        />
+      </section>
+
+      {/* Interactive Part-by-Part Assembly & Attachment Explorer */}
+      <div style={{ marginTop: 26 }}>
+        <AssemblyInspector
+          model={model}
+          lang={lang}
+          isFree={isFree}
+          onUnlockClick={() => onBuyNow(model)}
+        />
+      </div>
+
+      {/* Live 3D Exploded / Wireframe Viewer right below Blueprint & Assembly */}
+      <section style={{ marginTop: 26 }}>
+        <h3 style={{ marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
+          <Box size={18} style={{ color: '#38bdf8' }} />
+          {isHi ? 'इंटरैक्टिव 3D व्यू (घुमाएँ • एक्सप्लोड करें • ब्लूप्रिंट मोड)' : 'Interactive 3D Inspection (Orbit • Explode • Wireframe Blueprint)'}
+        </h3>
+        <Engineering3DViewer
+          model={model}
+          lang={lang}
+          allowDownload={isFree}
           onToast={onToast}
         />
       </section>

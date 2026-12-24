@@ -610,6 +610,104 @@ function buildHydrogenHub() {
   return group;
 }
 
+function buildFloatingEcocity() {
+  const group = new THREE.Group();
+  const whiteHull = makeMat('#f1f5f9', 0.35, 0.2);
+  const waterMat = makeMat('#0284c7', 0.15, 0.2, { emissive: '#06b6d4', emissiveIntensity: 0.22, transparent: true, opacity: 0.85 });
+  const solarMat = makeMat('#0f172a', 0.2, 0.88, { emissive: '#0284c7', emissiveIntensity: 0.2 });
+  const greenMat = makeMat('#16a34a', 0.82, 0.0);
+
+  // Calm Ocean Ring Base
+  addCyl(group, 4.8, 4.8, 0.2, 36, 0, -0.75, 0, waterMat, [0, 0, 0], [0, -0.8, 0]);
+  // Buoyant Composite Pontoon Base
+  addCyl(group, 3.25, 3.05, 0.45, 36, 0, -0.45, 0, whiteHull, [0, 0, 0], [0, -0.35, 0]);
+  // Outer Terraced Habitat Ring
+  const terrace1 = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.42, 16, 36), whiteHull);
+  terrace1.rotation.x = Math.PI / 2;
+  terrace1.position.y = 0.2;
+  terrace1.userData.basePos = terrace1.position.clone();
+  terrace1.userData.explodeOffset = new THREE.Vector3(0, 0.3, 0);
+  group.add(terrace1);
+  // Greenery Belt
+  const greenBelt = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.26, 12, 32), greenMat);
+  greenBelt.rotation.x = Math.PI / 2;
+  greenBelt.position.y = 0.65;
+  greenBelt.userData.basePos = greenBelt.position.clone();
+  greenBelt.userData.explodeOffset = new THREE.Vector3(0, 0.8, 0);
+  group.add(greenBelt);
+  // Elevated Solar Canopy Ring
+  const solarRing = new THREE.Mesh(new THREE.TorusGeometry(2.5, 0.55, 6, 36), solarMat);
+  solarRing.rotation.x = Math.PI / 2;
+  solarRing.scale.set(1, 1, 0.16);
+  solarRing.position.y = 1.55;
+  solarRing.userData.basePos = solarRing.position.clone();
+  solarRing.userData.explodeOffset = new THREE.Vector3(0, 1.9, 0);
+  group.add(solarRing);
+  // Mooring Anchor Buoys
+  for (let i = 0; i < 6; i++) {
+    const a = (i * Math.PI * 2) / 6;
+    addCyl(group, 0.22, 0.22, 0.18, 12, Math.cos(a) * 4.1, -0.62, Math.sin(a) * 4.1, whiteHull, [0, 0, 0], [Math.cos(a) * 0.6, -0.4, Math.sin(a) * 0.6]);
+  }
+  return group;
+}
+
+function buildIonProbe() {
+  const group = new THREE.Group();
+  const goldFoil = makeMat('#d97706', 0.26, 0.9);
+  const alloyMat = makeMat('#cbd5e1', 0.3, 0.82);
+  const solarMat = makeMat('#0f172a', 0.2, 0.88, { emissive: '#0284c7', emissiveIntensity: 0.24 });
+  const ionGlow = makeMat('#38bdf8', 0.1, 0, { emissive: '#0ea5e9', emissiveIntensity: 2.5, transparent: true, opacity: 0.82 });
+
+  // Octagonal Spacecraft Bus
+  addCyl(group, 1.15, 1.15, 2.2, 8, 0, 0, 0, goldFoil, [0, 0, Math.PI / 2], [0, 0, 0]);
+  addCyl(group, 1.18, 1.18, 0.28, 8, 0.9, 0, 0, alloyMat, [0, 0, Math.PI / 2], [0.4, 0, 0]);
+  // Large High-Gain Gold Comms Dish
+  const dish = new THREE.Mesh(new THREE.ConeGeometry(1.55, 0.65, 28, 1, true), goldFoil);
+  dish.rotation.z = -Math.PI / 2;
+  dish.position.set(1.85, 0, 0);
+  dish.material.side = THREE.DoubleSide;
+  dish.userData.basePos = dish.position.clone();
+  dish.userData.explodeOffset = new THREE.Vector3(1.4, 0, 0);
+  group.add(dish);
+  // Xenon Ion Thruster + Blue Plume
+  addCyl(group, 0.42, 0.56, 0.65, 20, -1.45, 0, 0, alloyMat, [0, 0, Math.PI / 2], [-0.9, 0, 0]);
+  const plume = new THREE.Mesh(new THREE.ConeGeometry(0.42, 2.3, 20), ionGlow);
+  plume.rotation.z = Math.PI / 2;
+  plume.position.set(-2.8, 0, 0);
+  plume.userData.basePos = plume.position.clone();
+  plume.userData.explodeOffset = new THREE.Vector3(-1.4, 0, 0);
+  group.add(plume);
+  // Twin Solar Wing Arrays
+  [-3.2, 3.2].forEach((sz) => {
+    addBox(group, 1.65, 0.08, 4.1, 0, 0, sz, solarMat, [0, 0, sz > 0 ? 1.2 : -1.2]);
+    addBox(group, 0.14, 0.14, 1.2, 0, 0, sz > 0 ? 1.1 : -1.1, alloyMat, [0, 0, sz > 0 ? 0.5 : -0.5]);
+  });
+  return group;
+}
+
+function buildCarbonCapture() {
+  const group = new THREE.Group();
+  const housing = makeMat('#e2e8f0', 0.35, 0.35);
+  const darkFan = makeMat('#1e293b', 0.5, 0.5);
+  const emeraldLed = makeMat('#34d399', 0.15, 0, { emissive: '#10b981', emissiveIntensity: 1.8 });
+
+  // Steel Base Frame
+  addBox(group, 5.4, 0.3, 2.8, 0, -1.65, 0, darkFan, [0, -0.7, 0]);
+  // Honeycomb Array of 6 Hex Fan Collector Modules (3 cols × 2 rows)
+  for (let r = 0; r < 2; r++) {
+    for (let c = 0; c < 3; c++) {
+      const mx = -1.65 + c * 1.65;
+      const my = -0.55 + r * 1.45;
+      addCyl(group, 0.72, 0.72, 1.8, 6, mx, my, 0, housing, [Math.PI / 2, 0, 0], [(c - 1) * 0.5, (r - 0.5) * 0.55, 0]);
+      addCyl(group, 0.5, 0.5, 0.12, 18, mx, my, 0.9, darkFan, [Math.PI / 2, 0, 0], [(c - 1) * 0.5, (r - 0.5) * 0.55, 0.85]);
+      addBox(group, 0.9, 0.06, 0.06, mx, my + 0.65, 0.92, emeraldLed, [(c - 1) * 0.5, (r - 0.5) * 0.55, 0.85]);
+    }
+  }
+  // CO2 Manifold Collector Pipe
+  addCyl(group, 0.22, 0.22, 5.6, 16, 0, 1.65, -0.3, makeMat('#94a3b8', 0.25, 0.88), [0, 0, Math.PI / 2], [0, 1.3, -0.3]);
+  return group;
+}
+
 export function buildEngineeringModel(engine, colors = {}) {
   if (engine.startsWith('house_')) return buildHouse(engine, colors);
   if (engine.startsWith('car_')) return buildCar(engine, colors);
@@ -621,6 +719,9 @@ export function buildEngineeringModel(engine, colors = {}) {
   if (engine === 'tower_minar') return buildSkyMinarTower();
   if (engine === 'robot_civic') return buildCivicRobot();
   if (engine === 'hydrogen_hub') return buildHydrogenHub();
+  if (engine === 'floating_ecocity') return buildFloatingEcocity();
+  if (engine === 'ion_probe') return buildIonProbe();
+  if (engine === 'carbon_capture') return buildCarbonCapture();
   return buildPCB(engine, colors);
 }
 

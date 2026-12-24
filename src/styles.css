@@ -2633,3 +2633,121 @@ p {
   border-color: rgba(251, 113, 133, 0.65);
   background: rgba(251, 113, 133, 0.16);
 }
+
+/* Interactive Part-by-Part Assembly Inspector */
+.assembly-inspector-card {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(251, 191, 36, 0.32);
+  background: rgba(13, 21, 38, 0.88);
+}
+
+.assembly-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 18px;
+  padding: 18px;
+  align-items: start;
+}
+
+.assembly-diagram-box {
+  display: grid;
+  gap: 12px;
+}
+
+.assembly-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.assembly-detail-box {
+  padding: 18px;
+  border-radius: 16px;
+  background: rgba(7, 11, 20, 0.65);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+}
+
+.assembly-meta-list {
+  display: grid;
+  gap: 10px;
+}
+
+.assembly-meta-row {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  font-size: 0.86rem;
+}
+
+.assembly-meta-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #94a3b8;
+  font-size: 0.78rem;
+}
+
+.assembly-meta-row strong {
+  color: #f8fafc;
+}
+
+.assembly-lock-cta {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Company Trust Strip */
+.company-trust-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 10px 0 26px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  border: 1px solid var(--border-bright);
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.trust-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.trust-item strong {
+  display: block;
+  font-size: 0.88rem;
+  color: #f8fafc;
+}
+
+.trust-item span {
+  display: block;
+  font-size: 0.76rem;
+  color: #94a3b8;
+}
+
+@media (max-width: 980px) {
+  .assembly-grid {
+    grid-template-columns: 1fr;
+  }
+  .company-trust-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .company-trust-strip {
+    grid-template-columns: 1fr;
+  }
+}

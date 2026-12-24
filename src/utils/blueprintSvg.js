@@ -8,7 +8,51 @@ export function buildBlueprintSvg(model) {
 
   let bodyMarkup = '';
 
-  if (isHouse) {
+  if (model.modelEngine === 'floating_ecocity') {
+    bodyMarkup = `
+      <text x="90" y="72" fill="#38bdf8" font-size="12" font-weight="bold" font-family="monospace">MARINE PLAN — FLOATING CIRCULAR ECO-CITY POD (${model.dimensions?.length || '68m dia'})</text>
+      <circle cx="340" cy="255" r="158" fill="rgba(2,132,199,0.12)" stroke="#38bdf8" stroke-width="2" stroke-dasharray="8 5" />
+      <circle cx="340" cy="255" r="118" fill="rgba(56,189,248,0.14)" stroke="#e0f2fe" stroke-width="3" />
+      <circle cx="340" cy="255" r="78" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="2.4" />
+      <circle cx="340" cy="255" r="36" fill="rgba(2,132,199,0.35)" stroke="#7dd3fc" stroke-width="2" />
+      <text x="340" y="259" fill="#f0f9ff" font-size="9.5" font-weight="bold" text-anchor="middle" font-family="monospace">LAGOON</text>
+      <text x="340" y="198" fill="#6ee7b7" font-size="9.5" text-anchor="middle" font-family="monospace">HABITAT TERRACES</text>
+      <text x="340" y="158" fill="#e0f2fe" font-size="9.5" text-anchor="middle" font-family="monospace">420 kW SOLAR RING</text>
+      <text x="530" y="155" fill="#7dd3fc" font-size="11" font-family="monospace">• Diameter: 68.0 m</text>
+      <text x="530" y="180" fill="#6ee7b7" font-size="11" font-family="monospace">• Residents: 180 Eco Pods</text>
+      <text x="530" y="205" fill="#fde68a" font-size="11" font-family="monospace">• Mooring: 6-Pt Tension Leg</text>
+      <text x="530" y="230" fill="#bae6fd" font-size="11" font-family="monospace">• Power: 420 kW Solar Ring</text>
+    `;
+  } else if (model.modelEngine === 'ion_probe') {
+    bodyMarkup = `
+      <text x="90" y="72" fill="#38bdf8" font-size="12" font-weight="bold" font-family="monospace">SPACECRAFT LAYOUT — XENON ION-DRIVE ORBITAL PROBE</text>
+      <rect x="275" y="175" width="145" height="125" rx="14" fill="rgba(251,191,36,0.18)" stroke="#fbbf24" stroke-width="2.5" />
+      <text x="347" y="234" fill="#fef3c7" font-size="10.5" font-weight="bold" text-anchor="middle" font-family="monospace">AVIONICS BUS</text>
+      <text x="347" y="250" fill="#fde68a" font-size="9" text-anchor="middle" font-family="monospace">AL-LI ISOGRID</text>
+      <rect x="95" y="200" width="175" height="75" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2" />
+      <text x="182" y="242" fill="#bae6fd" font-size="9.5" text-anchor="middle" font-family="monospace">SOLAR WING (-Z)</text>
+      <rect x="425" y="200" width="175" height="75" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2" />
+      <text x="512" y="242" fill="#bae6fd" font-size="9.5" text-anchor="middle" font-family="monospace">SOLAR WING (+Z)</text>
+      <circle cx="347" cy="128" r="32" fill="rgba(251,191,36,0.16)" stroke="#fbbf24" stroke-width="2.2" />
+      <text x="347" y="132" fill="#fde68a" font-size="9" text-anchor="middle" font-family="monospace">RF DISH</text>
+      <polygon points="318,300 376,300 364,342 330,342" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="2" />
+      <text x="347" y="368" fill="#7dd3fc" font-size="10.5" text-anchor="middle" font-family="monospace">HALL-EFFECT XENON ION THRUSTER • Isp 3,100s</text>
+    `;
+  } else if (model.modelEngine === 'carbon_capture') {
+    bodyMarkup = `
+      <text x="90" y="72" fill="#34d399" font-size="12" font-weight="bold" font-family="monospace">ARRAY SCHEMATIC — DIRECT-AIR CARBON CAPTURE (120 TONS CO2/YR)</text>
+      ${[0, 1, 2].map((c) => [0, 1].map((r) => `
+        <rect x="${135 + c * 140}" y="${125 + r * 115}" width="118" height="96" rx="14" fill="rgba(52,211,153,0.14)" stroke="#e0f2fe" stroke-width="2.2" />
+        <circle cx="${194 + c * 140}" cy="${173 + r * 115}" r="32" fill="rgba(15,23,42,0.55)" stroke="#34d399" stroke-width="1.8" />
+        <text x="${194 + c * 140}" y="${177 + r * 115}" fill="#6ee7b7" font-size="9.5" text-anchor="middle" font-family="monospace">HEX ${r * 3 + c + 1}</text>
+      `).join('')).join('')}
+      <rect x="135" y="365" width="398" height="36" rx="6" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="2" />
+      <text x="334" y="387" fill="#bae6fd" font-size="10.5" text-anchor="middle" font-family="monospace">SS316L VACUUM CO₂ COLLECTOR MANIFOLD • 95°C SOLAR REGEN</text>
+      <text x="565" y="160" fill="#6ee7b7" font-size="11" font-family="monospace">• 6 Modular Hex Bays</text>
+      <text x="565" y="185" fill="#bae6fd" font-size="11" font-family="monospace">• 12 Sorbent Beds</text>
+      <text x="565" y="210" fill="#fde68a" font-size="11" font-family="monospace">• 18 kW Solar/Grid</text>
+    `;
+  } else if (isHouse) {
     const rooms = bp.rooms || [
       { name: 'Living Hall', size: '5.0m × 4.0m', x: 110, y: 130, w: 220, h: 180 },
       { name: 'Kitchen', size: '3.2m × 2.8m', x: 330, y: 130, w: 180, h: 130 },
