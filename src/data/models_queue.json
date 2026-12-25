@@ -11,7 +11,7 @@
     "originalPriceInr": 8999,
     "estimatedBuildCostInr": 22000000,
     "rating": 5,
-    "image": "./images/models/engine-electric-turbine.jpg",
+    "image": "./images/models/engine-electric-turbine.webp",
     "titleEn": "Electric VTOL Urban Air-Taxi Propulsion Pod",
     "titleHi": "इलेक्ट्रिक VTOL फ़्लाइंग टैक्सी इंजन पॉड",
     "subtitleEn": "Human Invention Upgrade • Tilt-Duct Quiet Aviation",
@@ -26,9 +26,24 @@
     },
     "specs": [
       {
-        "labelEn": "Redundancy",
-        "labelHi": "सुरक्षा",
-        "value": "Dual-Wound Independent Inverters"
+        "labelEn": "Peak Thrust",
+        "labelHi": "पीक थ्रस्ट",
+        "value": "480 kgf Tilt-Rotor Concept"
+      },
+      {
+        "labelEn": "Battery Architecture",
+        "labelHi": "बैटरी पैक",
+        "value": "800V Redundant Solid-State Concept"
+      },
+      {
+        "labelEn": "Cruise Speed",
+        "labelHi": "क्रूज़ स्पीड",
+        "value": "240 km/h Low-Noise Ducted Fan"
+      },
+      {
+        "labelEn": "Acoustic Profile",
+        "labelHi": "शोर स्तर",
+        "value": "< 62 dBA at 100 m Hover"
       }
     ],
     "blueprintMeta": {
@@ -38,17 +53,45 @@
     },
     "bom": [
       {
-        "item": "Carbon Acoustic Shroud",
-        "spec": "Autoclave Honeycomb Ring",
+        "item": "Carbon Composite Shrouded Duct",
+        "spec": "Autoclave Prepreg Aerodynamic Ring",
         "qty": "1 Unit",
-        "est": "Engineering Spec"
+        "est": "₹58,00,000"
+      },
+      {
+        "item": "Dual-Wound Axial Flux Motor",
+        "spec": "180 kW Redundant Stator Assembly",
+        "qty": "1 Unit",
+        "est": "₹62,00,000"
+      },
+      {
+        "item": "Variable-Pitch Rotor Blades",
+        "spec": "5-Blade Titanium-Tipped CFRP Hub",
+        "qty": "1 Set",
+        "est": "₹44,00,000"
+      },
+      {
+        "item": "Tilt Actuator & Triple-Redundant ESC",
+        "spec": "800V SiC Inverter + CAN Flight Bus",
+        "qty": "1 Set",
+        "est": "₹56,00,000"
       }
     ],
     "manufacturingSteps": [
       {
-        "part": "Carbon Duct Ring",
-        "method": "Vacuum-bagged carbon layup + CNC bearing hub integration",
-        "tool": "Autoclave, 5-Axis Mill"
+        "part": "Composite Duct",
+        "method": "Lay up CFRP prepreg in CNC aluminum mold and vacuum-cure",
+        "tool": "Autoclave, Ultrasonic NDT"
+      },
+      {
+        "part": "Axial Stator Integration",
+        "method": "Assemble dual-redundant inverters with glycol cold plates",
+        "tool": "Cleanroom Rig, Hipot Tester"
+      },
+      {
+        "part": "Dynamic Balancing",
+        "method": "Spin-balance full rotor hub and validate acoustic hover profile",
+        "tool": "Balance Stand, Load Cell"
       }
     ],
     "deliverables": [
@@ -105,10 +148,28 @@
     },
     "bom": [
       {
-        "item": "Anodized Thermal Chassis",
-        "spec": "IP65 Wall-Mount Enclosure",
-        "qty": "1 Shell",
-        "est": "₹32,000"
+        "item": "Solid-State Cell Modules (30 kWh)",
+        "spec": "High-Cycle Non-Flammable Stacks",
+        "qty": "6 Modules",
+        "est": "₹2,10,000"
+      },
+      {
+        "item": "Bidirectional 10 kW Hybrid Inverter",
+        "spec": "Grid-Tie + Solar MPPT + UPS (<10ms)",
+        "qty": "1 Unit",
+        "est": "₹65,000"
+      },
+      {
+        "item": "Smart BMS & Thermal Plate",
+        "spec": "CAN/RS485 Cell Balancing + Sensors",
+        "qty": "1 Set",
+        "est": "₹25,000"
+      },
+      {
+        "item": "IP65 Die-Cast Wall Enclosure",
+        "spec": "Fire-Rated Aluminum Housing",
+        "qty": "1 Unit",
+        "est": "₹20,000"
       }
     ],
     "manufacturingSteps": [
@@ -145,7 +206,7 @@
     "originalPriceInr": 2499,
     "estimatedBuildCostInr": 2800000,
     "rating": 5,
-    "image": "./images/models/house-solar-eco.jpg",
+    "image": "./images/models/house-solar-eco.webp",
     "titleEn": "Solar Modular Rural Health Clinic Pod",
     "titleHi": "सोलर मॉड्यूलर स्मार्ट क्लिनिक / हॉस्पिटल पॉड",
     "subtitleEn": "Human Invention Upgrade • Off-Grid Cold-Chain & Telemedicine",
@@ -172,10 +233,28 @@
     },
     "bom": [
       {
-        "item": "Insulated Steel Container Shell",
-        "spec": "100mm PUF Medical Grade",
-        "qty": "1 Unit",
-        "est": "₹6,80,000"
+        "item": "Insulated Steel Modular Chassis",
+        "spec": "600 sq.ft Prefab Medical Container",
+        "qty": "2 Modules",
+        "est": "₹11,50,000"
+      },
+      {
+        "item": "5 kW Solar + LiFePO4 Microgrid",
+        "spec": "24/7 Vaccine & Oxygen Power Backup",
+        "qty": "1 System",
+        "est": "₹5,40,000"
+      },
+      {
+        "item": "HEPA Clean-Air & UV-C HVAC",
+        "spec": "Negative-Pressure Isolation Ducting",
+        "qty": "1 Set",
+        "est": "₹4,20,000"
+      },
+      {
+        "item": "Medical Finishings & Water Unit",
+        "spec": "Antimicrobial Flooring + RO Sink",
+        "qty": "1 Lot",
+        "est": "₹6,90,000"
       }
     ],
     "manufacturingSteps": [
@@ -212,7 +291,7 @@
     "originalPriceInr": 11999,
     "estimatedBuildCostInr": 14500000,
     "rating": 5,
-    "image": "./images/models/rocket-orbital-launcher.jpg",
+    "image": "./images/models/rocket-orbital-launcher.webp",
     "titleEn": "LEO Solar 5G Mesh Micro-Satellite Concept",
     "titleHi": "LEO सोलर 5G मेश माइक्रो-सैटेलाइट कॉन्सेप्ट",
     "subtitleEn": "Human Invention Upgrade • Global Internet Coverage Node",
@@ -239,10 +318,28 @@
     },
     "bom": [
       {
-        "item": "Al-6061 Bus Frame",
-        "spec": "Honeycomb Structural Panels",
-        "qty": "1 Bus",
-        "est": "Concept Estimate"
+        "item": "6U Aluminum Bus Frame",
+        "spec": "Space-Grade 6061-T6 Thermal Chassis",
+        "qty": "1 Set",
+        "est": "₹24,00,000"
+      },
+      {
+        "item": "Deployable Triple-Junction Solar Wings",
+        "spec": "30%+ Efficiency Hinged Panels",
+        "qty": "2 Wings",
+        "est": "₹38,00,000"
+      },
+      {
+        "item": "Ka/5G Phased-Array Transceiver",
+        "spec": "Beamforming LEO Mesh Payload",
+        "qty": "1 Unit",
+        "est": "₹56,00,000"
+      },
+      {
+        "item": "Reaction Wheels & Star Tracker ADCS",
+        "spec": "Sub-Degree Attitude Control Pack",
+        "qty": "1 Set",
+        "est": "₹27,00,000"
       }
     ],
     "manufacturingSteps": [
@@ -279,7 +376,7 @@
     "originalPriceInr": 2399,
     "estimatedBuildCostInr": 185000,
     "rating": 4.9,
-    "image": "./images/models/elec-drone-fc.jpg",
+    "image": "./images/models/elec-drone-fc.webp",
     "titleEn": "Autonomous Agri-Mapping & Precision Spray Drone",
     "titleHi": "स्मार्ट किसान एग्री-ड्रोन (मैपिंग व स्प्रे)",
     "subtitleEn": "Human Invention Upgrade • 16L Tank & RTK Crop Health AI",
@@ -306,10 +403,28 @@
     },
     "bom": [
       {
-        "item": "Foldable Carbon Hex Frame",
-        "spec": "30mm 3K Carbon Boom Tubes",
-        "qty": "1 Frame",
-        "est": "₹34,000"
+        "item": "Foldable Carbon Hexacopter Frame",
+        "spec": "16 L Payload IP67 Sealed Boom",
+        "qty": "1 Set",
+        "est": "₹42,000"
+      },
+      {
+        "item": "Brushless Propulsion & 80A ESCs",
+        "spec": "6 × High-Torque Agricultural Motors",
+        "qty": "6 Sets",
+        "est": "₹54,000"
+      },
+      {
+        "item": "RTK Flight Controller & Radar",
+        "spec": "Terrain-Following Precision Nav",
+        "qty": "1 Kit",
+        "est": "₹48,000"
+      },
+      {
+        "item": "Dual-Pump Nozzles & LiPo Pack",
+        "spec": "14S 22,000 mAh Smart Flight Pack",
+        "qty": "1 Set",
+        "est": "₹41,000"
       }
     ],
     "manufacturingSteps": [
@@ -346,7 +461,7 @@
     "originalPriceInr": 1599,
     "estimatedBuildCostInr": 145000,
     "rating": 4.8,
-    "image": "./images/models/car-aerolite-ev.jpg",
+    "image": "./images/models/car-aerolite-ev.webp",
     "titleEn": "Solar Electric Cargo Rickshaw / Last-Mile EV",
     "titleHi": "सोलर इलेक्ट्रिक कार्गो रिक्शा / डिलीवरी EV",
     "subtitleEn": "Human Invention Upgrade • 450kg Payload & Roof Solar",
@@ -373,10 +488,28 @@
     },
     "bom": [
       {
-        "item": "Reinforced Steel Chassis",
-        "spec": "MIG-Welded Tubular Ladder",
+        "item": "Tubular Steel Cargo Chassis",
+        "spec": "500 kg Rated Leaf-Spring Deck",
         "qty": "1 Frame",
-        "est": "₹28,000"
+        "est": "₹38,000"
+      },
+      {
+        "item": "48V/60V BLDC Axle Motor & Diff",
+        "spec": "2.5 kW High-Torque Hill-Climb Drive",
+        "qty": "1 Set",
+        "est": "₹32,000"
+      },
+      {
+        "item": "Swappable LiFePO4 Battery + Solar Roof",
+        "spec": "5.1 kWh Pack + 400W Flexible PV",
+        "qty": "1 System",
+        "est": "₹58,000"
+      },
+      {
+        "item": "Hydraulic Discs, Lights & Cluster",
+        "spec": "Regenerative Brake Controller",
+        "qty": "1 Set",
+        "est": "₹17,000"
       }
     ],
     "manufacturingSteps": [
@@ -413,7 +546,7 @@
     "originalPriceInr": 1799,
     "estimatedBuildCostInr": 95000,
     "rating": 4.9,
-    "image": "./images/models/engine-electric-turbine.jpg",
+    "image": "./images/models/engine-electric-turbine.webp",
     "titleEn": "Rooftop Vertical-Axis Silent Wind Turbine (3 kW)",
     "titleHi": "छत पर लगने वाली साइलेंट विंड टर्बाइन (3 kW)",
     "subtitleEn": "Human Invention Upgrade • Urban Omnidirectional Power",
@@ -440,10 +573,28 @@
     },
     "bom": [
       {
-        "item": "PM Axial-Flux Alternator",
-        "spec": "Neodymium Coreless Stator",
+        "item": "Helical Darrieus Rotor Blades",
+        "spec": "3 × Fiberglass-Reinforced Airfoils",
+        "qty": "1 Set",
+        "est": "₹28,000"
+      },
+      {
+        "item": "Low-RPM Coreless PMG Alternator",
+        "spec": "3 kW Direct-Drive Axial Generator",
         "qty": "1 Unit",
-        "est": "₹28,500"
+        "est": "₹36,000"
+      },
+      {
+        "item": "MPPT Dump-Load Wind Controller",
+        "spec": "48V Battery & Storm Brake Unit",
+        "qty": "1 Unit",
+        "est": "₹16,000"
+      },
+      {
+        "item": "Roof-Mount Vibration-Damped Mast",
+        "spec": "Galvanized Steel Guyed Hub",
+        "qty": "1 Set",
+        "est": "₹15,000"
       }
     ],
     "manufacturingSteps": [
@@ -480,7 +631,7 @@
     "originalPriceInr": 1399,
     "estimatedBuildCostInr": 42000,
     "rating": 4.9,
-    "image": "./images/models/elec-esp32-sensor.jpg",
+    "image": "./images/models/elec-esp32-sensor.webp",
     "titleEn": "Portable Solar Vaccine & Produce Cold-Chain Box",
     "titleHi": "पोर्टेबल सोलर कोल्ड-स्टोरेज व वैक्सीन बॉक्स",
     "subtitleEn": "Human Invention Upgrade • 2–8°C Precision IoT Telemetry",
@@ -507,10 +658,28 @@
     },
     "bom": [
       {
-        "item": "12V/24V DC Micro-Compressor",
-        "spec": "Brushless Variable Speed",
+        "item": "Vacuum-Insulated PU Box (45 L)",
+        "spec": "48-Hour Passive Hold-Over Lining",
         "qty": "1 Unit",
         "est": "₹14,000"
+      },
+      {
+        "item": "DC Micro-Compressor & PCM Plates",
+        "spec": "12V/24V 2–8°C Medical Cooling",
+        "qty": "1 Set",
+        "est": "₹16,000"
+      },
+      {
+        "item": "Foldable 120W Solar & LiFePO4 Pack",
+        "spec": "Off-Grid 24-Hour Runtime",
+        "qty": "1 Set",
+        "est": "₹8,500"
+      },
+      {
+        "item": "ESP32 GPS + Temp Logger Module",
+        "spec": "SIM/LoRa Excursion Alert Board",
+        "qty": "1 Unit",
+        "est": "₹3,500"
       }
     ],
     "manufacturingSteps": [
@@ -547,7 +716,7 @@
     "originalPriceInr": 3999,
     "estimatedBuildCostInr": 4500000,
     "rating": 5,
-    "image": "./images/models/water-ro-desalination.jpg",
+    "image": "./images/models/water-ro-desalination.webp",
     "titleEn": "Coastal Wave-Powered Desalination & Micro-Power Buoy",
     "titleHi": "समुद्री लहरों से बिजली और साफ़ पानी बनाने वाला बूय",
     "subtitleEn": "Human Invention Upgrade • Zero-Fuel Ocean Engineering",
@@ -574,10 +743,28 @@
     },
     "bom": [
       {
-        "item": "Marine-Grade HDPE Hull",
-        "spec": "UV-Stabilized Anti-Biofouling",
-        "qty": "1 Buoy",
-        "est": "₹8,50,000"
+        "item": "Marine-Grade Buoy Hull (HDPE/Steel)",
+        "spec": "Salt-Spray Corrosion-Rated Float",
+        "qty": "1 Hull",
+        "est": "₹16,00,000"
+      },
+      {
+        "item": "Hydraulic Wave PTO Cylinder",
+        "spec": "High-Force Bi-Directional Pump",
+        "qty": "1 Set",
+        "est": "₹11,50,000"
+      },
+      {
+        "item": "Containerized Seawater RO Skid",
+        "spec": "500 LPH Energy-Recovery Unit",
+        "qty": "1 Unit",
+        "est": "₹12,00,000"
+      },
+      {
+        "item": "Mooring Anchor & Telemetry Mast",
+        "spec": "GPS Beacon + Wave Height Sensors",
+        "qty": "1 Set",
+        "est": "₹5,50,000"
       }
     ],
     "manufacturingSteps": [
@@ -613,7 +800,7 @@
     "priceInr": 399,
     "originalPriceInr": 799,
     "rating": 4.8,
-    "image": "./images/models/house-solar-eco.jpg",
+    "image": "./images/models/house-solar-eco.webp",
     "colors": {
       "primary": "#38bdf8",
       "accent": "#fbbf24",
@@ -682,16 +869,28 @@
     },
     "bom": [
       {
-        "item": "Galvanized A-Frame Truss",
-        "spec": "ISMB-150 Structural",
-        "qty": "6 Frames",
-        "est": "₹2.8L approx"
+        "item": "A-Frame Cold-Formed Steel Trusses",
+        "spec": "Galvanized 60° Snow/Wind Rated",
+        "qty": "8 Trusses",
+        "est": "₹4,60,000"
       },
       {
-        "item": "PUF Insulated Wall Panels",
-        "spec": "75mm Acoustic Grade",
-        "qty": "112 m²",
-        "est": "₹2.1L approx"
+        "item": "Insulated SIP Roof & Wall Panels",
+        "spec": "100 mm PUF Sandwich Panels",
+        "qty": "140 m²",
+        "est": "₹3,80,000"
+      },
+      {
+        "item": "Triple-Pane Low-E Front Glazing",
+        "spec": "Tempered Thermal Aluminum Frame",
+        "qty": "1 Wall",
+        "est": "₹3,10,000"
+      },
+      {
+        "item": "Off-Grid Solar, Timber Deck & Bath",
+        "spec": "3 kW PV + Prefab Plumbing Core",
+        "qty": "1 Lot",
+        "est": "₹3,00,000"
       }
     ],
     "deliverables": [
@@ -707,7 +906,8 @@
         "noteHi": "डेली ऑटो पब्लिश पाइपलाइन से जारी।"
       }
     ],
-    "upgradeSlug": null
+    "upgradeSlug": null,
+    "estimatedBuildCostInr": 1450000
   },
   {
     "slug": "car-urban-drift-kart-v2",
@@ -720,7 +920,7 @@
     "priceInr": 499,
     "originalPriceInr": 999,
     "rating": 4.9,
-    "image": "./images/models/car-apex-gtx.jpg",
+    "image": "./images/models/car-apex-gtx.webp",
     "colors": {
       "primary": "#f59e0b",
       "accent": "#22d3ee",
@@ -768,16 +968,28 @@
     },
     "bom": [
       {
-        "item": "Widebody Carbon Kit",
-        "spec": "Vacuum-Infused CF",
-        "qty": "1 Set",
-        "est": "Engineering BOM"
+        "item": "Chromoly Tubular Roll-Cage Chassis",
+        "spec": "TIG-Welded Low-CG Track Frame",
+        "qty": "1 Frame",
+        "est": "₹1,45,000"
       },
       {
-        "item": "Swappable Track Pack",
-        "spec": "48 kWh High-Discharge",
+        "item": "15 kW Liquid-Cooled Mid-Drive Motor",
+        "spec": "72V/96V High-Torque Sine Controller",
+        "qty": "1 Set",
+        "est": "₹1,95,000"
+      },
+      {
+        "item": "7.2 kWh High-Discharge NMC Pack",
+        "spec": "Smart Active BMS + Aluminum Case",
         "qty": "1 Pack",
-        "est": "Engineering BOM"
+        "est": "₹2,20,000"
+      },
+      {
+        "item": "Pushrod Suspension & Aero Body Kit",
+        "spec": "4-Piston Hydraulic Disc Brakes",
+        "qty": "1 Kit",
+        "est": "₹1,20,000"
       }
     ],
     "deliverables": [
@@ -793,7 +1005,8 @@
         "noteHi": "डेली ऑटो-अपडेट: ट्रैक एयरो मॉडल।"
       }
     ],
-    "upgradeSlug": null
+    "upgradeSlug": null,
+    "estimatedBuildCostInr": 680000
   },
   {
     "slug": "elec-solar-mppt-v2",
@@ -806,7 +1019,7 @@
     "priceInr": 349,
     "originalPriceInr": 699,
     "rating": 4.9,
-    "image": "./images/models/elec-edge-ai-board.jpg",
+    "image": "./images/models/elec-edge-ai-board.webp",
     "colors": {
       "primary": "#34d399",
       "accent": "#fbbf24",
@@ -863,16 +1076,28 @@
     },
     "bom": [
       {
-        "item": "Q1–Q8 — Power MOSFETs",
-        "spec": "200V Low-RDS(on)",
-        "qty": "8 pcs",
-        "est": "₹640"
+        "item": "4-Layer 2oz Copper Power PCB",
+        "spec": "FR-4 High-Current Thermal Vias",
+        "qty": "1 Board",
+        "est": "₹2,400"
       },
       {
-        "item": "L1 — MPPT Power Inductor",
-        "spec": "47µH Sendust Core",
-        "qty": "1 pcs",
-        "est": "₹320"
+        "item": "SiC MOSFET Bridge & Gate Drivers",
+        "spec": "100V/120A Half-Bridge Stage",
+        "qty": "8 Units",
+        "est": "₹6,800"
+      },
+      {
+        "item": "Toroidal Inductors & Film Caps",
+        "spec": "Low-ESR 48V Filtering Bank",
+        "qty": "1 Set",
+        "est": "₹5,100"
+      },
+      {
+        "item": "STM32 MCU, OLED & Heatsink Case",
+        "spec": "Isolated RS485 + MPPT Firmware",
+        "qty": "1 Set",
+        "est": "₹4,200"
       }
     ],
     "deliverables": [
@@ -888,7 +1113,8 @@
         "noteHi": "डेली ऑटो-अपडेट: MPPT पावर बोर्ड।"
       }
     ],
-    "upgradeSlug": null
+    "upgradeSlug": null,
+    "estimatedBuildCostInr": 18500
   },
   {
     "slug": "house-courtyard-mansion-v3",
@@ -901,7 +1127,7 @@
     "priceInr": 1199,
     "originalPriceInr": 2199,
     "rating": 5,
-    "image": "./images/models/house-duplex-villa.jpg",
+    "image": "./images/models/house-duplex-villa.webp",
     "colors": {
       "primary": "#38bdf8",
       "accent": "#f59e0b",
@@ -970,10 +1196,28 @@
     },
     "bom": [
       {
-        "item": "Structural Steel Frame",
-        "spec": "Fe550D + RCC Core",
-        "qty": "16.5 Tons",
-        "est": "₹11.2L approx"
+        "item": "M25 RCC Structural Frame & Raft",
+        "spec": "Seismic Zone III–IV Engineered",
+        "qty": "1 Lot",
+        "est": "₹62,00,000"
+      },
+      {
+        "item": "Central Courtyard Water & Pergola",
+        "spec": "Natural Stack-Cooling Skylight",
+        "qty": "1 Zone",
+        "est": "₹24,00,000"
+      },
+      {
+        "item": "Thermal Glass Facade & Louvers",
+        "spec": "Motorized Aluminum Sun Shading",
+        "qty": "1 Lot",
+        "est": "₹38,00,000"
+      },
+      {
+        "item": "15 kW Solar, Automation & HVAC",
+        "spec": "KNX Smart Lighting + Rainwater",
+        "qty": "1 System",
+        "est": "₹41,00,000"
       }
     ],
     "deliverables": [
@@ -989,7 +1233,8 @@
         "noteHi": "डेली ऑटो-अपडेट: कोर्टयार्ड मेंशन।"
       }
     ],
-    "upgradeSlug": null
+    "upgradeSlug": null,
+    "estimatedBuildCostInr": 16500000
   },
   {
     "slug": "elec-lidar-scanner-v3",
@@ -1002,7 +1247,7 @@
     "priceInr": 899,
     "originalPriceInr": 1699,
     "rating": 4.9,
-    "image": "./images/models/elec-drone-fc.jpg",
+    "image": "./images/models/elec-drone-fc.webp",
     "colors": {
       "primary": "#22d3ee",
       "accent": "#a78bfa",
@@ -1059,10 +1304,28 @@
     },
     "bom": [
       {
-        "item": "905nm Laser Diode Driver",
-        "spec": "High-Speed Pulsed IC",
-        "qty": "1 pcs",
-        "est": "₹420"
+        "item": "360° ToF Optical Head & Window",
+        "spec": "905 nm Class-1 Eye-Safe Lens",
+        "qty": "1 Set",
+        "est": "₹12,500"
+      },
+      {
+        "item": "Brushless Hollow-Shaft Slip Ring",
+        "spec": "10–20 Hz Quiet Optical Rotation",
+        "qty": "1 Unit",
+        "est": "₹6,200"
+      },
+      {
+        "item": "High-Speed Driver & TDC Carrier PCB",
+        "spec": "4-Layer Impedance-Matched Board",
+        "qty": "1 Board",
+        "est": "₹7,800"
+      },
+      {
+        "item": "CNC Anodized Housing & ROS2 Cable",
+        "spec": "IP54 Mounting Base + USB/UART",
+        "qty": "1 Kit",
+        "est": "₹5,500"
       }
     ],
     "deliverables": [
@@ -1078,6 +1341,7 @@
         "noteHi": "डेली ऑटो-अपडेट: LiDAR ड्राइवर स्टैक।"
       }
     ],
-    "upgradeSlug": null
+    "upgradeSlug": null,
+    "estimatedBuildCostInr": 32000
   }
 ]

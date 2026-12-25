@@ -29,6 +29,21 @@
         "labelEn": "Build Volume",
         "labelHi": "प्रिंट साइज",
         "value": "220×220×240 mm Sealed Chamber"
+      },
+      {
+        "labelEn": "Laser Optics",
+        "labelHi": "लेज़र सिस्टम",
+        "value": "200W Fiber Laser (1064 nm Concept)"
+      },
+      {
+        "labelEn": "Atmosphere",
+        "labelHi": "गैस चैम्बर",
+        "value": "Argon/Nitrogen Purge (< 0.1% O₂)"
+      },
+      {
+        "labelEn": "Layer Resolution",
+        "labelHi": "लेयर सटीकता",
+        "value": "20–50 μm Adjustable Z-Stage"
       }
     ],
     "blueprintMeta": {
@@ -42,6 +57,24 @@
         "spec": "Precision Ball-Screw Z Axis",
         "qty": "1 Set",
         "est": "₹2,40,000"
+      },
+      {
+        "item": "Fiber Laser & Galvo Scan Head",
+        "spec": "200W Air-Cooled Optics Module",
+        "qty": "1 Unit",
+        "est": "₹5,80,000"
+      },
+      {
+        "item": "Powder Recoater & Build Plate",
+        "spec": "Heated Stainless Steel Bed",
+        "qty": "1 Set",
+        "est": "₹1,65,000"
+      },
+      {
+        "item": "Gas Filtration & Control PLC",
+        "spec": "HEPA Cyclone + Interlock Safety",
+        "qty": "1 Unit",
+        "est": "₹2,15,000"
       }
     ],
     "manufacturingSteps": [
@@ -49,6 +82,16 @@
         "part": "Sealed Chamber",
         "method": "TIG-welded airtight aluminum housing with inert gas purge ports",
         "tool": "CNC Mill, Leak Gauge"
+      },
+      {
+        "part": "Optical Bridge",
+        "method": "Isolate galvo mount on damped steel plate; align focal plane to bed",
+        "tool": "Dial Indicator, Laser Meter"
+      },
+      {
+        "part": "Safety & Purge Loop",
+        "method": "Wire door interlocks, oxygen sensor cutoff, and powder cyclone return",
+        "tool": "PLC Rig, Multimeter"
       }
     ],
     "deliverables": [
@@ -82,7 +125,7 @@
     "originalPriceInr": 9999,
     "estimatedBuildCostInr": 85000000,
     "rating": 5,
-    "image": "./images/models/earth-floating-ecocity.jpg",
+    "image": "./images/models/earth-floating-ecocity.webp",
     "colors": {
       "primary": "#38bdf8",
       "accent": "#34d399"
@@ -217,7 +260,7 @@
     "originalPriceInr": 29999,
     "estimatedBuildCostInr": 32000000,
     "rating": 5,
-    "image": "./images/models/space-ion-probe.jpg",
+    "image": "./images/models/space-ion-probe.webp",
     "colors": {
       "primary": "#38bdf8",
       "accent": "#fbbf24"
@@ -352,7 +395,7 @@
     "originalPriceInr": 3999,
     "estimatedBuildCostInr": 3400000,
     "rating": 4.9,
-    "image": "./images/models/earth-carbon-capture.jpg",
+    "image": "./images/models/earth-carbon-capture.webp",
     "colors": {
       "primary": "#34d399",
       "accent": "#38bdf8"
@@ -486,7 +529,7 @@
     "originalPriceInr": 1399,
     "estimatedBuildCostInr": 115000,
     "rating": 4.9,
-    "image": "./images/models/water-ro-desalination.jpg",
+    "image": "./images/models/water-ro-desalination.webp",
     "colors": {
       "primary": "#06b6d4",
       "accent": "#fbbf24"
@@ -505,9 +548,24 @@
     },
     "specs": [
       {
-        "labelEn": "Dispensing",
-        "labelHi": "सप्लाई",
-        "value": "UPI QR / RFID Card + Chiller"
+        "labelEn": "Output Capacity",
+        "labelHi": "उत्पादन क्षमता",
+        "value": "250 LPH Solar RO + UV"
+      },
+      {
+        "labelEn": "Payment Module",
+        "labelHi": "पेमेंट सिस्टम",
+        "value": "Coinless UPI QR + RFID Card"
+      },
+      {
+        "labelEn": "Solar Array",
+        "labelHi": "सोलर पैनल",
+        "value": "1.2 kW Rooftop + LiFePO4 Backup"
+      },
+      {
+        "labelEn": "Storage Tank",
+        "labelHi": "स्टोरेज टैंक",
+        "value": "1,000 L SS-304 Food-Grade"
       }
     ],
     "blueprintMeta": {
@@ -517,17 +575,45 @@
     },
     "bom": [
       {
-        "item": "SS304 Chilled Storage Tank",
-        "spec": "1,000L Insulated Food Grade",
-        "qty": "1 Tank",
-        "est": "₹36,000"
+        "item": "RO Membrane & High-Pressure Pump",
+        "spec": "250 LPH 4040 Spiral Module",
+        "qty": "1 Set",
+        "est": "₹38,000"
+      },
+      {
+        "item": "Solar Array & Hybrid Inverter",
+        "spec": "1.2 kW Mono + 2.4 kWh Battery",
+        "qty": "1 Set",
+        "est": "₹42,000"
+      },
+      {
+        "item": "UPI QR Controller & Solenoid Valve",
+        "spec": "ESP32 / GSM Flow-Meter Board",
+        "qty": "1 Unit",
+        "est": "₹12,000"
+      },
+      {
+        "item": "Weatherproof SS Kiosk Enclosure",
+        "spec": "Powder-Coated Frame + SS Tank",
+        "qty": "1 Unit",
+        "est": "₹23,000"
       }
     ],
     "manufacturingSteps": [
       {
-        "part": "Insulated Kiosk Body",
-        "method": "PUF-insulated SS304 panels + solenoid nozzle dispensing board",
-        "tool": "CNC Bender, TIG Welder"
+        "part": "Kiosk Frame & Tank",
+        "method": "Weld coated steel kiosk with insulated SS-304 dispensing tank",
+        "tool": "MIG Welder, Pressure Tester"
+      },
+      {
+        "part": "RO + UV Plumbing",
+        "method": "Mount sediment, carbon, RO membrane, and UV sterilizer in series",
+        "tool": "PPR Cutter, TDS Meter"
+      },
+      {
+        "part": "UPI Flow Automation",
+        "method": "Calibrate turbine flow sensor per liter triggered by QR confirmation",
+        "tool": "Soldering Iron, Flow Rig"
       }
     ],
     "deliverables": [
@@ -578,9 +664,24 @@
     },
     "specs": [
       {
-        "labelEn": "Water Saved",
-        "labelHi": "पानी बचत",
-        "value": "95% Less Than Soil Farming"
+        "labelEn": "Structure Height",
+        "labelHi": "कुल ऊँचाई",
+        "value": "15 Floors (48 m Modular Grid)"
+      },
+      {
+        "labelEn": "Annual Crop Area",
+        "labelHi": "खेती क्षेत्र",
+        "value": "12,000 m² Effective Canopy"
+      },
+      {
+        "labelEn": "Water Efficiency",
+        "labelHi": "पानी की बचत",
+        "value": "92% Closed-Loop Recirculation"
+      },
+      {
+        "labelEn": "Solar Facade",
+        "labelHi": "सोलर क्षमता",
+        "value": "320 kW BIPV Glass Cladding"
       }
     ],
     "blueprintMeta": {
@@ -590,17 +691,45 @@
     },
     "bom": [
       {
-        "item": "Aeroponic Tower Pods",
-        "spec": "Food-Grade HDPE Columns",
-        "qty": "1,200 Pods",
-        "est": "Engineering BOM"
+        "item": "Modular Steel & RCC Core Frame",
+        "spec": "Earthquake-Rated 15-Floor Grid",
+        "qty": "1 Lot",
+        "est": "₹92,00,000"
+      },
+      {
+        "item": "Hydroponic NFT Growing Racks",
+        "spec": "Food-Grade PVC + Stainless Tiers",
+        "qty": "15 Floors",
+        "est": "₹38,00,000"
+      },
+      {
+        "item": "Full-Spectrum LED Grow Bars",
+        "spec": "Dimming PPFD Smart Drivers",
+        "qty": "2,400 Bars",
+        "est": "₹26,00,000"
+      },
+      {
+        "item": "HVAC, Dosing & BIPV Solar Suite",
+        "spec": "Automated pH/EC + Dehumidifier",
+        "qty": "1 System",
+        "est": "₹29,00,000"
       }
     ],
     "manufacturingSteps": [
       {
-        "part": "Modular Steel Frame",
-        "method": "Bolted galvanized steel frame + insulated glass facade",
-        "tool": "Tower Crane, Laser Level"
+        "part": "Core & Steel Bays",
+        "method": "Construct central elevator/service core with bolted modular floor decks",
+        "tool": "Tower Crane, Torque Wrench"
+      },
+      {
+        "part": "Hydroponic Loops",
+        "method": "Install sloped NFT channels feeding return UV-sterilized cisterns",
+        "tool": "Laser Level, Pipe Rig"
+      },
+      {
+        "part": "Climate & Lighting",
+        "method": "Commission LED schedules, EC/pH auto-dosing, and heat recovery HVAC",
+        "tool": "BMS Console, EC Meter"
       }
     ],
     "deliverables": [
@@ -633,7 +762,7 @@
     "originalPriceInr": 1799,
     "estimatedBuildCostInr": 85000,
     "rating": 4.9,
-    "image": "./images/models/water-ro-desalination.jpg",
+    "image": "./images/models/water-ro-desalination.webp",
     "colors": {
       "primary": "#06b6d4",
       "accent": "#34d399"
@@ -1077,7 +1206,7 @@
     "priceInr": 0,
     "originalPriceInr": 0,
     "rating": 4.8,
-    "image": "./images/models/house-studio-villa.jpg",
+    "image": "./images/models/house-studio-villa.webp",
     "colors": {
       "primary": "#38bdf8",
       "accent": "#34d399",
@@ -1241,7 +1370,7 @@
     "priceInr": 499,
     "originalPriceInr": 999,
     "rating": 4.9,
-    "image": "./images/models/house-duplex-villa.jpg",
+    "image": "./images/models/house-duplex-villa.webp",
     "colors": {
       "primary": "#22d3ee",
       "accent": "#fbbf24",
@@ -1418,7 +1547,7 @@
     "priceInr": 1299,
     "originalPriceInr": 2499,
     "rating": 5,
-    "image": "./images/models/house-solar-eco.jpg",
+    "image": "./images/models/house-solar-eco.webp",
     "colors": {
       "primary": "#34d399",
       "accent": "#22d3ee",
@@ -1595,7 +1724,7 @@
     "priceInr": 0,
     "originalPriceInr": 0,
     "rating": 4.9,
-    "image": "./images/models/car-aerolite-ev.jpg",
+    "image": "./images/models/car-aerolite-ev.webp",
     "colors": {
       "primary": "#cbd5e1",
       "accent": "#22d3ee",
@@ -1722,7 +1851,7 @@
     "priceInr": 699,
     "originalPriceInr": 1399,
     "rating": 4.9,
-    "image": "./images/models/car-apex-gtx.jpg",
+    "image": "./images/models/car-apex-gtx.webp",
     "colors": {
       "primary": "#22d3ee",
       "accent": "#a78bfa",
@@ -1856,7 +1985,7 @@
     "priceInr": 1499,
     "originalPriceInr": 2999,
     "rating": 5,
-    "image": "./images/models/car-nomad-4x4.jpg",
+    "image": "./images/models/car-nomad-4x4.webp",
     "colors": {
       "primary": "#f59e0b",
       "accent": "#fb7185",
@@ -1989,7 +2118,7 @@
     "priceInr": 0,
     "originalPriceInr": 0,
     "rating": 4.9,
-    "image": "./images/models/elec-esp32-sensor.jpg",
+    "image": "./images/models/elec-esp32-sensor.webp",
     "colors": {
       "primary": "#34d399",
       "accent": "#38bdf8",
@@ -2127,7 +2256,7 @@
     "priceInr": 399,
     "originalPriceInr": 799,
     "rating": 4.9,
-    "image": "./images/models/elec-edge-ai-board.jpg",
+    "image": "./images/models/elec-edge-ai-board.webp",
     "colors": {
       "primary": "#818cf8",
       "accent": "#22d3ee",
@@ -2272,7 +2401,7 @@
     "priceInr": 999,
     "originalPriceInr": 1999,
     "rating": 5,
-    "image": "./images/models/elec-drone-fc.jpg",
+    "image": "./images/models/elec-drone-fc.webp",
     "colors": {
       "primary": "#f59e0b",
       "accent": "#34d399",
@@ -2418,7 +2547,7 @@
     "originalPriceInr": 9999,
     "estimatedBuildCostInr": 1850000,
     "rating": 4.9,
-    "image": "./images/models/engine-electric-turbine.jpg",
+    "image": "./images/models/engine-electric-turbine.webp",
     "colors": {
       "primary": "#fb7185",
       "accent": "#f59e0b"
@@ -2527,7 +2656,7 @@
     "originalPriceInr": 24999,
     "estimatedBuildCostInr": 45000000,
     "rating": 5,
-    "image": "./images/models/rocket-orbital-launcher.jpg",
+    "image": "./images/models/rocket-orbital-launcher.webp",
     "colors": {
       "primary": "#818cf8",
       "accent": "#22d3ee"
@@ -2631,7 +2760,7 @@
     "originalPriceInr": 49999,
     "estimatedBuildCostInr": 90000000,
     "rating": 5,
-    "image": "./images/models/space-lunar-habitat.jpg",
+    "image": "./images/models/space-lunar-habitat.webp",
     "colors": {
       "primary": "#38bdf8",
       "accent": "#fbbf24"
@@ -2735,7 +2864,7 @@
     "originalPriceInr": 79999,
     "estimatedBuildCostInr": 150000000,
     "rating": 5,
-    "image": "./images/models/fusion-tokamak-reactor.jpg",
+    "image": "./images/models/fusion-tokamak-reactor.webp",
     "colors": {
       "primary": "#e879f9",
       "accent": "#22d3ee"

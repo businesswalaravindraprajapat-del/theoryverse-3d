@@ -5,14 +5,14 @@ import { analyzeCustomIdea } from '../utils/aiBlueprintEngine.js';
 import { saveCustomBlueprintRequest } from '../utils/storeMetrics.js';
 
 const QUICK_IDEAS = [
-  { id: 'house', labelEn: 'House / Tower', labelHi: 'घर / मीनार', image: './images/models/house-duplex-villa.jpg', prompt: '30x40 ft plot mein 3BHK modern smart solar house banana hai' },
-  { id: 'car', labelEn: 'EV Car / Cycle', labelHi: 'EV कार / साइकिल', image: './images/models/car-apex-gtx.jpg', prompt: 'Solar charged electric cycle aur folding battery pack banana hai' },
-  { id: 'water', labelEn: 'RO Water Unit', labelHi: 'RO वाटर प्लांट', image: './images/models/water-ro-desalination.jpg', prompt: 'Village ke liye solar powered 500 LPH RO clean water plant' },
+  { id: 'house', labelEn: 'House / Tower', labelHi: 'घर / मीनार', image: './images/models/house-duplex-villa.webp', prompt: '30x40 ft plot mein 3BHK modern smart solar house banana hai' },
+  { id: 'car', labelEn: 'EV Car / Cycle', labelHi: 'EV कार / साइकिल', image: './images/models/car-apex-gtx.webp', prompt: 'Solar charged electric cycle aur folding battery pack banana hai' },
+  { id: 'water', labelEn: 'RO Water Unit', labelHi: 'RO वाटर प्लांट', image: './images/models/water-ro-desalination.webp', prompt: 'Village ke liye solar powered 500 LPH RO clean water plant' },
   { id: 'robotics', labelEn: 'Machine / Robot', labelHi: 'रोबोट / मशीन', image: './images/models/robot-civic-helper.svg', prompt: 'Automatic roti maker aur kitchen helper smart machine' },
-  { id: 'electronics', labelEn: 'Gadget / PCB', labelHi: 'गैजेट / PCB', image: './images/models/elec-edge-ai-board.jpg', prompt: 'AI camera aur Wi-Fi wala smart home controller PCB board' },
-  { id: 'engines', labelEn: 'Engine / Turbine', labelHi: 'इंजन / टर्बाइन', image: './images/models/engine-electric-turbine.jpg', prompt: 'Zero-emission electric ducted fan aircraft engine concept' },
-  { id: 'aerospace', labelEn: 'Space / Habitat', labelHi: 'स्पेस हैबिटैट', image: './images/models/space-lunar-habitat.jpg', prompt: 'Solar modular lunar research dome aur hydroponic station' },
-  { id: 'fusion', labelEn: 'Fusion / Energy', labelHi: 'फ़्यूज़न / एनर्जी', image: './images/models/fusion-tokamak-reactor.jpg', prompt: 'Compact clean fusion energy tokamak research concept' }
+  { id: 'electronics', labelEn: 'Gadget / PCB', labelHi: 'गैजेट / PCB', image: './images/models/elec-edge-ai-board.webp', prompt: 'AI camera aur Wi-Fi wala smart home controller PCB board' },
+  { id: 'engines', labelEn: 'Engine / Turbine', labelHi: 'इंजन / टर्बाइन', image: './images/models/engine-electric-turbine.webp', prompt: 'Zero-emission electric ducted fan aircraft engine concept' },
+  { id: 'aerospace', labelEn: 'Space / Habitat', labelHi: 'स्पेस हैबिटैट', image: './images/models/space-lunar-habitat.webp', prompt: 'Solar modular lunar research dome aur hydroponic station' },
+  { id: 'fusion', labelEn: 'Fusion / Energy', labelHi: 'फ़्यूज़न / एनर्जी', image: './images/models/fusion-tokamak-reactor.webp', prompt: 'Compact clean fusion energy tokamak research concept' }
 ];
 
 export default function AiBlueprintBuilder({

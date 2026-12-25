@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import {
   Search,
   Sparkles,
@@ -26,25 +26,35 @@ import theoriesData from './data/theories.json';
 import queueData from './data/upcoming_queue.json';
 import { MARKET_CATEGORIES, TIER_META, CATEGORIES, SITE_CONFIG, AI_PRICING_CONFIG } from './config/site.js';
 import Navbar from './components/Navbar.jsx';
-import Engineering3DViewer from './components/Engineering3DViewer.jsx';
-import ModelDetail from './components/ModelDetail.jsx';
-import AiBlueprintBuilder from './components/AiBlueprintBuilder.jsx';
-import FutureCivilizationHub from './components/FutureCivilizationHub.jsx';
-import CeoDashboard from './components/CeoDashboard.jsx';
-import CheckoutModal from './components/CheckoutModal.jsx';
 import TheoryCardArt from './components/TheoryCardArt.jsx';
-import TheoryDetail from './components/TheoryDetail.jsx';
-import TheoryStudio from './components/TheoryStudio.jsx';
-import PartnerPage from './components/PartnerPage.jsx';
-import LegalPage from './components/LegalPage.jsx';
 import AdSlot from './components/AdSlot.jsx';
-import SupportModal from './components/SupportModal.jsx';
-import AuthModal from './components/AuthModal.jsx';
-import ProfilePage from './components/ProfilePage.jsx';
 import { getSavedUser, clearUserProfile } from './utils/auth.js';
 import { downloadFreeStarterBundle } from './utils/downloads.js';
 import { getStoreState, getSavedCart, saveCart, trackModelDownload } from './utils/storeMetrics.js';
 import { injectAnalytics, injectAdSenseScript, updateSEOHead, recordPageView } from './utils/seo.js';
+
+const Engineering3DViewer = lazy(() => import('./components/Engineering3DViewer.jsx'));
+const ModelDetail = lazy(() => import('./components/ModelDetail.jsx'));
+const AiBlueprintBuilder = lazy(() => import('./components/AiBlueprintBuilder.jsx'));
+const FutureCivilizationHub = lazy(() => import('./components/FutureCivilizationHub.jsx'));
+const CeoDashboard = lazy(() => import('./components/CeoDashboard.jsx'));
+const CheckoutModal = lazy(() => import('./components/CheckoutModal.jsx'));
+const TheoryDetail = lazy(() => import('./components/TheoryDetail.jsx'));
+const TheoryStudio = lazy(() => import('./components/TheoryStudio.jsx'));
+const PartnerPage = lazy(() => import('./components/PartnerPage.jsx'));
+const LegalPage = lazy(() => import('./components/LegalPage.jsx'));
+const SupportModal = lazy(() => import('./components/SupportModal.jsx'));
+const AuthModal = lazy(() => import('./components/AuthModal.jsx'));
+const ProfilePage = lazy(() => import('./components/ProfilePage.jsx'));
+
+function RouteLoader({ isHi }) {
+  return (
+    <div className="lazy-route-loader" role="status" aria-live="polite">
+      <span className="pulse-dot" />
+      <span>{isHi ? 'मॉड्यूल लोड हो रहा है...' : 'Loading module...'}</span>
+    </div>
+  );
+}
 
 function parseHashRoute() {
   const full = window.location.hash.replace(/^#/, '') || '/';
@@ -300,6 +310,7 @@ export default function App() {
       />
 
       {/* PERSONAL PROFILE PAGE */}
+      <Suspense fallback={<RouteLoader isHi={isHi} />}>
       {routeObj.view === 'profile' && (
         <ProfilePage
           user={user}
@@ -448,6 +459,7 @@ export default function App() {
       )}
 
       {routeObj.view === 'legal' && <LegalPage lang={lang} />}
+      </Suspense>
 
       {/* FLAGSHIP 3D MODELS & BLUEPRINTS MARKETPLACE HOME */}
       {routeObj.view === 'home' && (
@@ -509,7 +521,16 @@ export default function App() {
               </div>
 
               <div className="hero-stage">
-                <Engineering3DViewer model={heroModels[heroIdx]} lang={lang} compact />
+                <Suspense
+                  fallback={
+                    <div className="hero-viewer-fallback">
+                      <img src={heroModels[heroIdx]?.image} alt={heroModels[heroIdx]?.titleEn || '3D Model Preview'} />
+                      <span>{isHi ? '3D इंजन लोड हो रहा है...' : 'Loading Interactive 3D...'}</span>
+                    </div>
+                  }
+                >
+                  <Engineering3DViewer model={heroModels[heroIdx]} lang={lang} compact />
+                </Suspense>
                 <div className="hero-stage-caption">
                   <span style={{ color: '#cbd5e1', fontWeight: 500, fontSize: '0.84rem' }}>
                     {isHi ? '3D प्रीव्यू:' : 'Live Showcase:'}
@@ -716,7 +737,7 @@ export default function App() {
                   return (
                     <article key={m.slug} className="model-card" onClick={() => navigate(`/model/${m.slug}`)}>
                       <div className="model-card-img">
-                        <img src={m.image} alt={m.titleEn} loading="lazy" />
+                        <img src={m.image} alt={m.titleEn} loading="lazy" decoding="async" width="1200" height="675" />
                         <div className="model-card-badges">
                           <span className="badge" style={{ color: tier.color, background: 'rgba(7,11,20,0.88)', borderColor: tier.border }}>
                             {m.badge || (isHi ? tier.labelHi : tier.labelEn)}
@@ -1050,27 +1071,35 @@ export default function App() {
         </div>
       )}
 
-      <CheckoutModal
-        open={Boolean(checkoutItems)}
-        items={checkoutItems || []}
-        totalInr={(checkoutItems || []).reduce((s, i) => s + Number(i.priceInr || 0), 0)}
-        lang={lang}
-        user={user}
-        onUpgradeBundle={handleBuyBundle}
-        onOrderSubmitted={() => setCart([])}
-        onClose={() => setCheckoutItems(null)}
-        onToast={showToast}
-      />
+      <Suspense fallback={null}>
+        {Boolean(checkoutItems) && (
+          <CheckoutModal
+            open
+            items={checkoutItems || []}
+            totalInr={(checkoutItems || []).reduce((s, i) => s + Number(i.priceInr || 0), 0)}
+            lang={lang}
+            user={user}
+            onUpgradeBundle={handleBuyBundle}
+            onOrderSubmitted={() => setCart([])}
+            onClose={() => setCheckoutItems(null)}
+            onToast={showToast}
+          />
+        )}
 
-      <AuthModal
-        open={authOpen}
-        onClose={() => setAuthOpen(false)}
-        lang={lang}
-        onSignedIn={(profile) => setUser(profile)}
-        onToast={showToast}
-      />
+        {authOpen && (
+          <AuthModal
+            open
+            onClose={() => setAuthOpen(false)}
+            lang={lang}
+            onSignedIn={(profile) => setUser(profile)}
+            onToast={showToast}
+          />
+        )}
 
-      <SupportModal open={supportOpen} onClose={() => setSupportOpen(false)} lang={lang} />
+        {supportOpen && (
+          <SupportModal open onClose={() => setSupportOpen(false)} lang={lang} />
+        )}
+      </Suspense>
       {toast && <div className="toast" role="status" aria-live="polite">{toast}</div>}
     </div>
   );
