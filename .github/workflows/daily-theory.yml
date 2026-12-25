@@ -27,13 +27,18 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Generate and publish today's 3D model & theory
+      - name: Generate and publish today's 3D model, theory & X post
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
         run: |
           node scripts/publish-daily-model.mjs
           node scripts/publish-daily-theory.mjs
           node scripts/generate-seo.mjs
+          node scripts/post-to-x.mjs
       - name: Verify production build before committing
         run: |
           npm ci
@@ -44,8 +49,8 @@ jobs:
           if [ -n "$(git status --porcelain src/data/ public/)" ]; then
             git config user.name "TheoryVerse Auto-Publisher"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add src/data/models.json src/data/models_queue.json src/data/theories.json src/data/upcoming_queue.json public/sitemap.xml public/feed.xml public/robots.txt
-            git commit -m "chore: auto-publish daily 3D model + theory + SEO ($(date -u +%Y-%m-%d))"
+            git add src/data/models.json src/data/models_queue.json src/data/theories.json src/data/upcoming_queue.json public/sitemap.xml public/feed.xml public/robots.txt public/social/
+            git commit -m "chore: auto-publish daily 3D model + theory + SEO + X ($(date -u +%Y-%m-%d))"
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
