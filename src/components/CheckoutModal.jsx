@@ -4,7 +4,7 @@ import { X, Smartphone, Copy, Check, ShieldCheck, CheckCircle2, MessageCircle, E
 import { SITE_CONFIG } from '../config/site.js';
 import { saveOrderSubmission } from '../utils/storeMetrics.js';
 
-export default function CheckoutModal({ open, onClose, items = [], totalInr = 0, lang = 'en', user = null, onToast }) {
+export default function CheckoutModal({ open, onClose, items = [], totalInr = 0, lang = 'en', user = null, onOrderSubmitted, onUpgradeBundle, onToast }) {
   const [qrUrl, setQrUrl] = useState('');
   const [copied, setCopied] = useState(false);
   const [orderId] = useState(() => `TV-${Math.floor(100000 + Math.random() * 900000)}`);
@@ -19,6 +19,8 @@ export default function CheckoutModal({ open, onClose, items = [], totalInr = 0,
   const upiUri = upiId
     ? `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(merchantName || SITE_CONFIG.brandName)}&am=${totalInr}&cu=INR&tn=${encodeURIComponent(note)}`
     : '';
+  const hasBundle = items.some((i) => (i.slug || i.id) === SITE_CONFIG.bundle.id);
+  const showBundleUpsell = Boolean(!hasBundle && totalInr > 0 && totalInr < SITE_CONFIG.bundle.priceInr && onUpgradeBundle);
 
   useEffect(() => {
     if (!open || !upiUri) return;
@@ -52,20 +54,26 @@ export default function CheckoutModal({ open, onClose, items = [], totalInr = 0,
 
   const handleSubmitOrder = (e) => {
     e.preventDefault();
-    if (!utrRef.trim()) {
-      onToast?.(isHi ? 'कृपया अपना UPI UTR / रेफरेंस नंबर दर्ज करें' : 'Please enter your UPI UTR / Transaction ID');
+    const cleanUtr = utrRef.trim().replace(/\s+/g, '');
+    if (!/^[A-Za-z0-9]{10,22}$/.test(cleanUtr)) {
+      onToast?.(isHi ? 'कृपया सही 12-अंकों का UPI UTR / ट्रांज़ैक्शन ID दर्ज करें।' : 'Please enter a valid 10–22 character UPI UTR / Transaction ID.');
+      return;
+    }
+    if (!buyerContact.trim()) {
+      onToast?.(isHi ? 'कृपया फ़ाइल डिलीवरी के लिए WhatsApp या ईमेल लिखें।' : 'Please enter your WhatsApp or email so we can deliver your files.');
       return;
     }
     const order = saveOrderSubmission({
       orderId,
       items: items.map((it) => ({ slug: it.slug || it.id, title: it.titleEn, priceInr: it.priceInr })),
       totalInr,
-      utrRef: utrRef.trim(),
+      utrRef: cleanUtr,
       buyerName: buyerName.trim() || 'Guest Buyer',
-      buyerContact: buyerContact.trim() || 'Not provided'
+      buyerContact: buyerContact.trim()
     });
     setSubmitted(order);
-    onToast?.(isHi ? 'ऑर्डर रेफरेंस सेव हो गया!' : 'Order reference saved for verification!');
+    onOrderSubmitted?.(order);
+    onToast?.(isHi ? 'ऑर्डर रेफरेंस सेव हो गया!' : 'Order reference saved! Please share receipt on WhatsApp.');
   };
 
   const whatsappText = encodeURIComponent(
@@ -108,6 +116,18 @@ export default function CheckoutModal({ open, onClose, items = [], totalInr = 0,
             <span>{isHi ? 'कुल भुगतान राशि' : 'Total Payable'}</span>
             <strong style={{ color: '#34d399', fontSize: '1.25rem' }}>₹{totalInr}</strong>
           </div>
+          {showBundleUpsell && !submitted && (
+            <div className="bundle-upsell-strip">
+              <span>
+                {isHi
+                  ? `सिर्फ ₹${SITE_CONFIG.bundle.priceInr - totalInr} और देकर पूरा Master Bundle (सभी Pro/Master) पाएँ!`
+                  : `Upgrade to Complete Master Bundle for ₹${SITE_CONFIG.bundle.priceInr} (just ₹${SITE_CONFIG.bundle.priceInr - totalInr} more)`}
+              </span>
+              <button type="button" className="btn btn-support btn-sm" onClick={onUpgradeBundle}>
+                {isHi ? 'अपग्रेड' : 'Switch to Bundle'}
+              </button>
+            </div>
+          )}
         </div>
 
         {submitted ? (
@@ -192,9 +212,10 @@ export default function CheckoutModal({ open, onClose, items = [], totalInr = 0,
                 />
               </label>
               <label className="field-label">
-                {isHi ? 'ईमेल या WhatsApp नंबर' : 'Email or WhatsApp Number'}
+                {isHi ? 'ईमेल या WhatsApp नंबर *' : 'Email or WhatsApp Number *'}
                 <input
                   className="field-input"
+                  required
                   placeholder="you@example.com / +91..."
                   value={buyerContact}
                   onChange={(e) => setBuyerContact(e.target.value)}

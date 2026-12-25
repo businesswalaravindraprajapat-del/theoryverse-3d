@@ -43,7 +43,7 @@ import AuthModal from './components/AuthModal.jsx';
 import ProfilePage from './components/ProfilePage.jsx';
 import { getSavedUser, clearUserProfile } from './utils/auth.js';
 import { downloadFreeStarterBundle } from './utils/downloads.js';
-import { getStoreState, trackModelDownload } from './utils/storeMetrics.js';
+import { getStoreState, getSavedCart, saveCart, trackModelDownload } from './utils/storeMetrics.js';
 import { injectAnalytics, injectAdSenseScript, updateSEOHead, recordPageView } from './utils/seo.js';
 
 function parseHashRoute() {
@@ -77,7 +77,7 @@ export default function App() {
     try { return JSON.parse(localStorage.getItem('tv_wishlist_v1') || '[]'); } catch { return []; }
   });
   const [heroIdx, setHeroIdx] = useState(0);
-  const [cart, setCart] = useState([]);
+  const [cart, setCart] = useState(() => getSavedCart());
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutItems, setCheckoutItems] = useState(null);
   const [supportOpen, setSupportOpen] = useState(false);
@@ -111,6 +111,10 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    saveCart(cart);
+  }, [cart]);
+
+  useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
     recordPageView(window.location.hash || '#/');
     if (routeObj.view === 'home') {
@@ -126,8 +130,9 @@ export default function App() {
     } else if (routeObj.view === 'ceo') {
       updateSEOHead({
         title: 'CEO Command Center | TheoryVerse 3D',
-        description: 'Manage 3D models, pricing, daily auto-publish queue, UPI order references, and viral growth scripts.',
-        canonicalPath: '#/ceo'
+        description: 'Internal operations dashboard for TheoryVerse 3D.',
+        canonicalPath: '#/ceo',
+        noindex: true
       });
     } else if (routeObj.view === 'theories') {
       updateSEOHead({
@@ -138,7 +143,7 @@ export default function App() {
     } else if (routeObj.view === 'partner') {
       updateSEOHead({
         title: 'Partner & Sponsorships | TheoryVerse 3D',
-        description: 'Sponsor interactive 3D models, blueprints, and bilingual science explainers.',
+        description: 'Commission custom 3D models, CAD blueprints, and sponsor bilingual science explainers.',
         canonicalPath: '#/partner'
       });
     } else if (routeObj.view === 'ai-builder') {
@@ -157,7 +162,8 @@ export default function App() {
       updateSEOHead({
         title: 'My Profile & Orders | TheoryVerse 3D',
         description: 'Manage your personal profile, saved wishlist, UPI orders, custom AI blueprint requests, and free downloads.',
-        canonicalPath: '#/profile'
+        canonicalPath: '#/profile',
+        noindex: true
       });
     } else if (routeObj.view === 'legal') {
       updateSEOHead({
@@ -827,21 +833,28 @@ export default function App() {
               <div className="tier-box featured">
                 <div className="tier-badge">MOST POPULAR</div>
                 <div className="tier-name" style={{ color: '#38bdf8' }}>PRO BLUEPRINT (v2.0)</div>
-                <div className="tier-price">₹399 – ₹699</div>
+                <div className="tier-price">₹349 – ₹12,999</div>
                 <ul>
                   <li><Check size={15} /> Upgraded Realistic Renders &amp; Exploded 3D</li>
                   <li><Check size={15} /> Detailed Multi-View Blueprint (.SVG)</li>
                   <li><Check size={15} /> Full Material BOM &amp; Column/Power Specs</li>
                   <li><Check size={15} /> Commercial Client Use License</li>
                 </ul>
-                <button className="btn btn-primary" onClick={() => setTierFilter('pro')} style={{ width: '100%' }}>
+                <button
+                  className="btn btn-primary"
+                  onClick={() => {
+                    setTierFilter('pro');
+                    document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  style={{ width: '100%' }}
+                >
                   {isHi ? 'Pro मॉडल देखें' : 'Browse Pro Packs'}
                 </button>
               </div>
 
               <div className="tier-box">
                 <div className="tier-name" style={{ color: '#fbbf24' }}>MASTER ENGINEERING (v3.0)</div>
-                <div className="tier-price">₹999 – ₹1,499</div>
+                <div className="tier-price">₹999 – ₹49,999</div>
                 <ul>
                   <li><Check size={15} /> Flagship Solar / 4x4 / 8-Layer PCB Assemblies</li>
                   <li><Check size={15} /> Full Exploded Sub-Assemblies + MEP / Drivetrain</li>
@@ -883,19 +896,29 @@ export default function App() {
           <section className="daily-banner" style={{ marginTop: 34 }}>
             <div>
               <span className="eyebrow" style={{ marginBottom: 12 }}>
-                <Bot size={14} /> GitHub Actions Daily Auto-Release
+                <Bot size={14} /> Daily R&amp;D Releases
               </span>
               <h2 style={{ fontSize: '1.55rem', marginBottom: 10 }}>
                 {isHi ? 'हर दिन अपने आप नया 3D मॉडल व अपग्रेड अपलोड होता है' : 'Daily Automatic New 3D Version Publishing'}
               </h2>
               <p style={{ color: '#cbd5e1', marginBottom: 14 }}>
                 {isHi
-                  ? `हमारा ऑटोमैटिक बॉट रोज़ ${SITE_CONFIG.dailyPublishTimeIST} पर अगला अपग्रेडेड मॉडल और ब्लूप्रिंट लाइव करता है।`
-                  : `Every day at ${SITE_CONFIG.dailyPublishTimeIST}, GitHub Actions auto-publishes the next upgraded model + SEO sitemap straight to this live store.`}
+                  ? `हमारा ऑटोमैटिक सिस्टम रोज़ ${SITE_CONFIG.dailyPublishTimeIST} पर अगला अपग्रेडेड मॉडल और ब्लूप्रिंट लाइव करता है।`
+                  : `Every day at ${SITE_CONFIG.dailyPublishTimeIST}, a brand-new upgraded engineering model and blueprint goes live automatically.`}
               </p>
-              <button className="btn btn-secondary btn-sm" onClick={() => navigate('/ceo')}>
-                <Rocket size={14} /> {isHi ? 'CEO कमांड सेंटर खोलें' : 'Open CEO Command Center'}
-              </button>
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                <a
+                  className="btn btn-primary btn-sm"
+                  href={`https://wa.me/${SITE_CONFIG.business.whatsappNumber}?text=${encodeURIComponent(`Hi ${SITE_CONFIG.brandName}, please send me daily new 3D model & blueprint updates!`)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {isHi ? 'WhatsApp पर डेली अपडेट पाएँ' : 'Get Daily Alerts on WhatsApp'}
+                </a>
+                <button className="btn btn-secondary btn-sm" onClick={() => navigate('/partner')}>
+                  {isHi ? 'कस्टम B2B ऑर्डर' : 'Request Custom B2B Build'}
+                </button>
+              </div>
             </div>
 
             <div className="queue-preview">
@@ -931,7 +954,7 @@ export default function App() {
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', fontSize: '0.85rem' }}>
             <button className="nav-link" onClick={() => navigate('/')}>Models</button>
             <button className="nav-link" onClick={() => navigate('/free')}>Free Packs</button>
-            <button className="nav-link" onClick={() => navigate('/ceo')}>CEO Hub</button>
+            <button className="nav-link" onClick={() => navigate('/partner')}>B2B / Partner</button>
             <button className="nav-link" onClick={() => navigate('/theories')}>Science Lab</button>
             <button className="nav-link" onClick={() => navigate('/legal')}>Privacy &amp; Terms</button>
             <a className="nav-link" href="./feed.xml" target="_blank" rel="noreferrer">RSS Feed</a>
@@ -953,10 +976,10 @@ export default function App() {
       {/* SHOPPING CART DRAWER */}
       {cartOpen && (
         <div className="modal-backdrop" onClick={() => setCartOpen(false)}>
-          <div className="cart-drawer" onClick={(e) => e.stopPropagation()}>
+          <div className="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping cart" onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
               <h3>{isHi ? `आपका कार्ट (${cart.length})` : `Your Cart (${cart.length})`}</h3>
-              <button className="modal-close" style={{ position: 'static' }} onClick={() => setCartOpen(false)}>
+              <button className="modal-close" style={{ position: 'static' }} onClick={() => setCartOpen(false)} aria-label="Close cart">
                 <X size={16} />
               </button>
             </div>
@@ -978,6 +1001,7 @@ export default function App() {
                       <button
                         type="button"
                         className="cart-remove"
+                        aria-label={`Remove ${it.titleEn}`}
                         onClick={() => setCart((p) => p.filter((x) => (x.slug || x.id) !== (it.slug || it.id)))}
                       >
                         <Trash2 size={15} />
@@ -985,6 +1009,25 @@ export default function App() {
                     </div>
                   ))}
                 </div>
+                {cartTotal > 0 && cartTotal < SITE_CONFIG.bundle.priceInr && !cart.some((x) => (x.slug || x.id) === SITE_CONFIG.bundle.id) && (
+                  <div className="bundle-upsell-strip">
+                    <span>
+                      {isHi
+                        ? `₹${SITE_CONFIG.bundle.priceInr - cartTotal} और देकर पूरा Master Bundle पाएँ!`
+                        : `Get all Pro + Master packs for ₹${SITE_CONFIG.bundle.priceInr} (₹${SITE_CONFIG.bundle.priceInr - cartTotal} more)`}
+                    </span>
+                    <button
+                      type="button"
+                      className="btn btn-support btn-sm"
+                      onClick={() => {
+                        setCartOpen(false);
+                        handleBuyBundle();
+                      }}
+                    >
+                      Upgrade
+                    </button>
+                  </div>
+                )}
                 <div style={{ borderTop: '1px solid var(--border)', paddingTop: 14, marginTop: 14 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12, fontSize: '1.05rem' }}>
                     <span>Total:</span>
@@ -1013,6 +1056,8 @@ export default function App() {
         totalInr={(checkoutItems || []).reduce((s, i) => s + Number(i.priceInr || 0), 0)}
         lang={lang}
         user={user}
+        onUpgradeBundle={handleBuyBundle}
+        onOrderSubmitted={() => setCart([])}
         onClose={() => setCheckoutItems(null)}
         onToast={showToast}
       />
@@ -1026,7 +1071,7 @@ export default function App() {
       />
 
       <SupportModal open={supportOpen} onClose={() => setSupportOpen(false)} lang={lang} />
-      {toast && <div className="toast">{toast}</div>}
+      {toast && <div className="toast" role="status" aria-live="polite">{toast}</div>}
     </div>
   );
 }

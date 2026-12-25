@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   User,
   LogOut,
@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { getInitials, saveUserProfile } from '../utils/auth.js';
 import { getTotalLocalMetrics } from '../utils/storeMetrics.js';
+import { downloadFreeStarterBundle } from '../utils/downloads.js';
 
 export default function ProfilePage({
   user,
@@ -35,6 +36,17 @@ export default function ProfilePage({
     role: user?.role || 'Maker / Engineer',
     bio: user?.bio || ''
   }));
+
+  useEffect(() => {
+    if (!user) return;
+    setForm({
+      name: user.name || '',
+      phone: user.phone || '',
+      city: user.city || '',
+      role: user.role || 'Maker / Engineer',
+      bio: user.bio || ''
+    });
+  }, [user?.id, user?.name, user?.phone, user?.city, user?.role, user?.bio]);
 
   const metrics = useMemo(() => getTotalLocalMetrics(), [user]);
   const wishedModels = useMemo(
@@ -216,14 +228,33 @@ export default function ProfilePage({
                   {isHi ? 'अभी कोई UPI ऑर्डर नहीं मिला।' : 'No UPI order references logged on this browser yet.'}
                 </p>
               ) : metrics.orders.map((ord) => (
-                <div key={ord.orderId} className="queue-row">
-                  <div>
+                <div key={ord.orderId} className="queue-row" style={{ flexWrap: 'wrap' }}>
+                  <div style={{ flex: 1, minWidth: 200 }}>
                     <strong>{ord.orderId}</strong> — ₹{Number(ord.totalInr || 0).toLocaleString('en-IN')} • UTR: <code>{ord.utrRef}</code>
                     <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
                       {ord.items.map((i) => i.title).join(', ')}
                     </div>
                   </div>
-                  <span className="badge" style={{ color: ord.status === 'VERIFIED_PAID' ? '#34d399' : '#fbbf24' }}>{ord.status}</span>
+                  <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                    <span className="badge" style={{ color: ord.status === 'VERIFIED_PAID' ? '#34d399' : '#fbbf24' }}>{ord.status}</span>
+                    {ord.status === 'VERIFIED_PAID' && ord.items.map((it) => {
+                      const match = allModels.find((m) => m.slug === it.slug);
+                      if (!match) return null;
+                      return (
+                        <button
+                          key={it.slug}
+                          type="button"
+                          className="btn btn-primary btn-sm"
+                          onClick={() => {
+                            downloadFreeStarterBundle(match);
+                            onToast?.(`Downloading ${match.slug} unlocked pack!`);
+                          }}
+                        >
+                          <Download size={12} /> Pack
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               ))}
             </div>

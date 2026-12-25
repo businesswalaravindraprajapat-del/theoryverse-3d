@@ -22,14 +22,14 @@ async function main() {
   const today = new Date().toISOString().slice(0, 10);
   await fs.mkdir(PUBLIC_DIR, { recursive: true });
 
+  // Private/admin routes (/ceo, /profile) intentionally excluded from public sitemap
   const staticUrls = [
     { loc: `${SITE_URL}/`, priority: '1.0', changefreq: 'daily' },
     { loc: `${SITE_URL}/#/ai-builder`, priority: '0.95', changefreq: 'weekly' },
     { loc: `${SITE_URL}/#/future`, priority: '0.9', changefreq: 'weekly' },
     { loc: `${SITE_URL}/#/free`, priority: '0.95', changefreq: 'weekly' },
-    { loc: `${SITE_URL}/#/ceo`, priority: '0.6', changefreq: 'weekly' },
     { loc: `${SITE_URL}/#/theories`, priority: '0.85', changefreq: 'daily' },
-    { loc: `${SITE_URL}/#/partner`, priority: '0.75', changefreq: 'weekly' },
+    { loc: `${SITE_URL}/#/partner`, priority: '0.8', changefreq: 'weekly' },
     { loc: `${SITE_URL}/#/legal`, priority: '0.5', changefreq: 'monthly' }
   ];
 
@@ -64,6 +64,12 @@ ${allUrls
 `;
   await fs.writeFile(path.join(PUBLIC_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
 
+  // Use deterministic latest content date for lastBuildDate to prevent no-op git churn
+  const latestDate = [...models, ...theories]
+    .map((x) => x.publishedAt || today)
+    .sort()
+    .pop() || today;
+
   const rssItems = [
     ...models.slice(0, 15).map(
       (m) => `    <item>
@@ -94,7 +100,7 @@ ${allUrls
     <link>${SITE_URL}/</link>
     <description>Daily 3D models, CAD blueprints, BOM specs, and interactive science explainers in Hindi &amp; English.</description>
     <language>en-IN</language>
-    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+    <lastBuildDate>${new Date(`${latestDate}T06:00:00Z`).toUTCString()}</lastBuildDate>
 ${rssItems}
   </channel>
 </rss>

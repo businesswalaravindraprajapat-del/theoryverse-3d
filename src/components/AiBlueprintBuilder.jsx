@@ -35,9 +35,8 @@ export default function AiBlueprintBuilder({
   const isHi = lang === 'hi';
 
   const liveResult = useMemo(() => {
-    const base = result || analyzeCustomIdea(promptText, qualityTier, selectedCat, ceoPercent, AI_PRICING_CONFIG.maxBlueprintPriceInr);
-    return analyzeCustomIdea(base.prompt || promptText, qualityTier, selectedCat, ceoPercent, AI_PRICING_CONFIG.maxBlueprintPriceInr);
-  }, [promptText, qualityTier, selectedCat, ceoPercent, result]);
+    return analyzeCustomIdea(promptText, qualityTier, selectedCat, ceoPercent, AI_PRICING_CONFIG.maxBlueprintPriceInr);
+  }, [promptText, qualityTier, selectedCat, ceoPercent]);
 
   const handleQuickIdea = (idea) => {
     setSelectedCat(idea.id);
@@ -66,13 +65,17 @@ export default function AiBlueprintBuilder({
     const saved = saveCustomBlueprintRequest({
       ...liveResult,
       buyerName: customerName.trim() || 'Guest Customer',
-      buyerContact: customerContact.trim() || 'Not provided'
+      buyerContact: customerContact.trim()
     });
     setSavedTicket(saved.ticketId);
     return saved;
   };
 
   const handleUnlockAndPay = () => {
+    if (!customerContact.trim()) {
+      onToast?.(isHi ? 'कृपया डिलीवरी के लिए अपना WhatsApp नंबर या ईमेल लिखें।' : 'Please enter your WhatsApp number or email for blueprint delivery.');
+      return;
+    }
     const saved = persistRequest();
     onBuyCustomBlueprint({
       id: saved.ticketId,
@@ -85,8 +88,15 @@ export default function AiBlueprintBuilder({
   };
 
   const handleSendTextToCeo = () => {
+    if (!customerContact.trim()) {
+      onToast?.(isHi ? 'कृपया पहले अपना WhatsApp नंबर या ईमेल लिखें।' : 'Please enter your WhatsApp number or email first.');
+      return;
+    }
     const saved = persistRequest();
-    onToast?.(isHi ? `ऑर्डर टिकट ${saved.ticketId} CEO कतार में सेव हो गया!` : `Custom request ${saved.ticketId} saved to CEO Queue!`);
+    if (SITE_CONFIG.business.whatsappNumber) {
+      window.open(waHref, '_blank', 'noopener,noreferrer');
+    }
+    onToast?.(isHi ? `ऑर्डर टिकट ${saved.ticketId} सेव हुआ और WhatsApp खुल गया!` : `Request ${saved.ticketId} saved & opened on WhatsApp!`);
   };
 
   const waHref = (() => {

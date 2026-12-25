@@ -135,9 +135,20 @@ export function buildBlueprintSvg(model) {
       <line x1="100" y1="444" x2="660" y2="444" stroke="#38bdf8" stroke-width="1" stroke-dasharray="10 5" />
       <text x="380" y="449" fill="#bae6fd" font-size="11" text-anchor="middle" font-family="monospace">${bp.drivetrain || 'EV AWD ARCHITECTURE'}</text>
     `;
+  } else if (model.modelEngine === 'hydrogen_hub') {
+    bodyMarkup = `
+      <text x="90" y="72" fill="#34d399" font-size="12" font-weight="bold" font-family="monospace">STATION PLAN — GREEN HYDROGEN MICROGRID &amp; EV SWAP HUB</text>
+      <rect x="115" y="120" width="590" height="44" rx="8" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="2" />
+      <text x="410" y="146" fill="#bae6fd" font-size="11" text-anchor="middle" font-family="monospace">OVERHEAD SOLAR CANOPY ARRAY (40 kW BIFACIAL)</text>
+      ${[160, 265, 370].map((x) => `<rect x="${x}" y="205" width="76" height="150" rx="28" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="2.4" /><text x="${x + 38}" y="285" fill="#d1fae5" font-size="10" text-anchor="middle" font-family="monospace">H₂ 350B</text>`).join('')}
+      <rect x="495" y="205" width="165" height="150" rx="12" fill="rgba(56,189,248,0.16)" stroke="#e0f2fe" stroke-width="2.2" />
+      <text x="577" y="275" fill="#f0f9ff" font-size="11" font-weight="bold" text-anchor="middle" font-family="monospace">EV BATTERY</text>
+      <text x="577" y="294" fill="#67e8f9" font-size="10" text-anchor="middle" font-family="monospace">SWAP KIOSK</text>
+      <text x="410" y="395" fill="#6ee7b7" font-size="11" text-anchor="middle" font-family="monospace">PEM ELECTROLYZER • ${model.dimensions?.output || '120 kW + 60 kg H₂/day'}</text>
+    `;
   } else if (model.category === 'water') {
     bodyMarkup = `
-      <text x="90" y="72" fill="#06b6d4" font-size="12" font-weight="bold" font-family="monospace">FLOW SCHEMATIC — SOLAR RO + UV DESALINATION (500 LPH)</text>
+      <text x="90" y="72" fill="#06b6d4" font-size="12" font-weight="bold" font-family="monospace">FLOW SCHEMATIC — SOLAR RO + UV PURIFICATION (${model.dimensions?.output || '500 LPH'})</text>
       <rect x="115" y="135" width="110" height="75" rx="8" fill="rgba(56,189,248,0.12)" stroke="#e0f2fe" stroke-width="2" />
       <text x="170" y="177" fill="#bae6fd" font-size="10.5" text-anchor="middle" font-family="monospace">PRE-FILTER</text>
       <line x1="225" y1="172" x2="275" y2="172" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrow)" />
@@ -150,7 +161,7 @@ export function buildBlueprintSvg(model) {
       <text x="542" y="186" fill="#6ee7b7" font-size="9.5" text-anchor="middle" font-family="monospace">STERILIZER</text>
       <rect x="210" y="275" width="290" height="58" rx="8" fill="rgba(251,191,36,0.14)" stroke="#fbbf24" stroke-width="2" />
       <text x="355" y="309" fill="#fde68a" font-size="11" text-anchor="middle" font-family="monospace">1.2 kW SOLAR MPPT + 24V DC PUMP</text>
-      <text x="355" y="388" fill="#7dd3fc" font-size="11.5" text-anchor="middle" font-family="monospace">OUTPUT: 500 LPH • 98% TDS REDUCTION • OFF-GRID CLEAN WATER</text>
+      <text x="355" y="388" fill="#7dd3fc" font-size="11.5" text-anchor="middle" font-family="monospace">OUTPUT: ${model.dimensions?.output || '500 LPH'} • OFF-GRID CLEAN WATER</text>
     `;
   } else if (model.category === 'robotics') {
     bodyMarkup = `

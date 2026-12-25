@@ -34,6 +34,10 @@ jobs:
           node scripts/publish-daily-model.mjs
           node scripts/publish-daily-theory.mjs
           node scripts/generate-seo.mjs
+      - name: Verify production build before committing
+        run: |
+          npm ci
+          npm run build
       - name: Commit & push if updated
         id: commit
         run: |

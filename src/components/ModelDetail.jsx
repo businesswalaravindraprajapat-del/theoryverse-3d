@@ -14,14 +14,15 @@ import {
   GitBranch,
   Star,
   Ruler,
-  Wrench
+  Wrench,
+  MessageCircle
 } from 'lucide-react';
-import { MARKET_CATEGORIES, TIER_META } from '../config/site.js';
+import { MARKET_CATEGORIES, TIER_META, SITE_CONFIG } from '../config/site.js';
 import Engineering3DViewer from './Engineering3DViewer.jsx';
 import BlueprintSheet from './BlueprintSheet.jsx';
 import AssemblyInspector from './AssemblyInspector.jsx';
 import { downloadFreeStarterBundle, downloadBlueprintSvg, downloadSpecPackJson } from '../utils/downloads.js';
-import { trackModelView, trackModelDownload } from '../utils/storeMetrics.js';
+import { trackModelView, trackModelDownload, isSlugUnlocked } from '../utils/storeMetrics.js';
 import { updateSEOHead } from '../utils/seo.js';
 
 export default function ModelDetail({
@@ -39,9 +40,12 @@ export default function ModelDetail({
   const isHi = lang === 'hi';
   const cat = MARKET_CATEGORIES[model.category] || MARKET_CATEGORIES.house;
   const tier = TIER_META[model.tier] || TIER_META.free;
-  const isFree = model.tier === 'free' || model.priceInr === 0;
+  const isFree = model.tier === 'free' || model.priceInr === 0 || isSlugUnlocked(model.slug);
   const upgradeModel = model.upgradeSlug ? allModels.find((m) => m.slug === model.upgradeSlug) : null;
   const related = allModels.filter((m) => m.slug !== model.slug && m.category === model.category).slice(0, 3);
+  const waEngineerHref = SITE_CONFIG.business?.whatsappNumber
+    ? `https://wa.me/${SITE_CONFIG.business.whatsappNumber}?text=${encodeURIComponent(`Hi ${SITE_CONFIG.brandName} Engineer! I have a question / custom size request for ${model.titleEn} (${model.sku}).`)}`
+    : '';
 
   useEffect(() => {
     trackModelView(model.slug);
@@ -49,6 +53,7 @@ export default function ModelDetail({
       title: `${model.titleEn} (${model.version}) — 3D Model & Blueprint | TheoryVerse 3D`,
       description: model.summaryEn,
       canonicalPath: `#/model/${model.slug}`,
+      ogImage: model.image,
       jsonLd: {
         '@context': 'https://schema.org',
         '@type': 'Product',
@@ -57,11 +62,6 @@ export default function ModelDetail({
         description: model.summaryEn,
         image: `https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/${model.image.replace(/^\.\//, '')}`,
         brand: { '@type': 'Brand', name: 'TheoryVerse 3D' },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: String(model.rating || 4.9),
-          reviewCount: '12'
-        },
         offers: {
           '@type': 'Offer',
           priceCurrency: 'INR',
@@ -71,7 +71,7 @@ export default function ModelDetail({
         }
       }
     });
-  }, [model.slug, model.titleEn, model.version, model.summaryEn, model.sku, model.image, model.rating, model.priceInr]);
+  }, [model.slug, model.titleEn, model.version, model.summaryEn, model.sku, model.image, model.priceInr]);
 
   const handleFreeDownload = () => {
     trackModelDownload(model.slug);
@@ -249,6 +249,18 @@ export default function ModelDetail({
                   <ShoppingCart size={16} />
                   {isHi ? 'कार्ट में जोड़ें' : 'Add to Cart'}
                 </button>
+                {waEngineerHref && (
+                  <a
+                    className="btn btn-secondary btn-wa-outline"
+                    href={waEngineerHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ width: '100%' }}
+                  >
+                    <MessageCircle size={16} />
+                    {isHi ? 'इंजीनियर से WhatsApp पर पूछें / कस्टम साइज़' : 'Ask Engineer / Custom Size on WhatsApp'}
+                  </a>
+                )}
               </>
             )}
           </div>
@@ -307,19 +319,21 @@ export default function ModelDetail({
         />
       </div>
 
-      {/* Live 3D Exploded / Wireframe Viewer right below Blueprint & Assembly */}
-      <section style={{ marginTop: 26 }}>
-        <h3 style={{ marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Box size={18} style={{ color: '#38bdf8' }} />
-          {isHi ? 'इंटरैक्टिव 3D व्यू (घुमाएँ • एक्सप्लोड करें • ब्लूप्रिंट मोड)' : 'Interactive 3D Inspection (Orbit • Explode • Wireframe Blueprint)'}
-        </h3>
-        <Engineering3DViewer
-          model={model}
-          lang={lang}
-          allowDownload={isFree}
-          onToast={onToast}
-        />
-      </section>
+      {/* Live 3D Exploded / Wireframe Viewer right below Blueprint & Assembly (avoid duplicate WebGL context) */}
+      {mediaTab !== '3d' && (
+        <section style={{ marginTop: 26 }}>
+          <h3 style={{ marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
+            <Box size={18} style={{ color: '#38bdf8' }} />
+            {isHi ? 'इंटरैक्टिव 3D व्यू (घुमाएँ • एक्सप्लोड करें • ब्लूप्रिंट मोड)' : 'Interactive 3D Inspection (Orbit • Explode • Wireframe Blueprint)'}
+          </h3>
+          <Engineering3DViewer
+            model={model}
+            lang={lang}
+            allowDownload={isFree}
+            onToast={onToast}
+          />
+        </section>
+      )}
 
       {/* Full Technical Specs & BOM Grid */}
       <section className="specs-bom-grid">

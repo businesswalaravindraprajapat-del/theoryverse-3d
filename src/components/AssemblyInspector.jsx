@@ -10,7 +10,7 @@ function deriveJoints(model) {
       part: `${i + 1}. ${b.item}`,
       attachesTo: i === 0 ? 'Base Foundation / Main Chassis' : `${bom[i - 1].item}`,
       method: steps[i]?.method || `Precision mount using ${b.spec}`,
-      tolerance: b.qty || 'Standard Spec',
+      tolerance: `Qty: ${b.qty || '1 Set'} • Standard Eng. Fit`,
       step: i + 1
     }));
   }

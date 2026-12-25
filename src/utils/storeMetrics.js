@@ -32,6 +32,22 @@ export function getStoreState() {
   return readState();
 }
 
+export function getSavedCart() {
+  return readState().cart || [];
+}
+
+export function saveCart(items) {
+  const s = readState();
+  s.cart = Array.isArray(items) ? items : [];
+  writeState(s);
+}
+
+export function isSlugUnlocked(slug) {
+  if (!slug) return false;
+  const s = readState();
+  return (s.unlockedSlugs || []).includes(slug) || (s.unlockedSlugs || []).includes('bundle-all-access');
+}
+
 export function trackModelView(slug) {
   if (!slug) return;
   const s = readState();
@@ -65,7 +81,22 @@ export function saveOrderSubmission({ orderId, items, totalInr, utrRef, buyerNam
 
 export function updateOrderStatus(orderId, status) {
   const s = readState();
-  s.orders = s.orders.map((o) => (o.orderId === orderId ? { ...o, status } : o));
+  let matchedOrder = null;
+  s.orders = s.orders.map((o) => {
+    if (o.orderId === orderId) {
+      matchedOrder = { ...o, status };
+      return matchedOrder;
+    }
+    return o;
+  });
+  // Unlock purchased slugs locally once owner marks order VERIFIED_PAID
+  if (status === 'VERIFIED_PAID' && matchedOrder?.items?.length) {
+    const unlocked = new Set(s.unlockedSlugs || []);
+    matchedOrder.items.forEach((it) => {
+      if (it.slug) unlocked.add(it.slug);
+    });
+    s.unlockedSlugs = Array.from(unlocked);
+  }
   writeState(s);
   return s.orders;
 }
@@ -96,13 +127,20 @@ export function getTotalLocalMetrics() {
   const s = readState();
   const totalViews = Object.values(s.views).reduce((a, b) => a + b, 0);
   const totalDownloads = Object.values(s.downloads).reduce((a, b) => a + b, 0);
-  const pendingOrders = s.orders.length;
-  const pendingRevenue = s.orders.reduce((a, o) => a + (Number(o.totalInr) || 0), 0);
+  const pendingOrders = s.orders.filter((o) => o.status !== 'VERIFIED_PAID').length;
+  const verifiedRevenue = s.orders
+    .filter((o) => o.status === 'VERIFIED_PAID')
+    .reduce((a, o) => a + (Number(o.totalInr) || 0), 0);
+  const pendingRevenue = s.orders
+    .filter((o) => o.status !== 'VERIFIED_PAID')
+    .reduce((a, o) => a + (Number(o.totalInr) || 0), 0);
   return {
     totalViews,
     totalDownloads,
     pendingOrders,
     pendingRevenue,
+    verifiedRevenue,
+    unlockedSlugs: s.unlockedSlugs || [],
     views: s.views,
     downloads: s.downloads,
     orders: s.orders,
