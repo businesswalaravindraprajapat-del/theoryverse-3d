@@ -1,8 +1,19 @@
 import React, { useState } from 'react';
-import { Box, Rocket, Atom, ShoppingCart, Heart, Menu, X, Briefcase, Gift } from 'lucide-react';
+import { Box, Rocket, Atom, ShoppingCart, Heart, Menu, X, Briefcase, Gift, User } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site.js';
+import { getInitials } from '../utils/auth.js';
 
-export default function Navbar({ route, navigate, lang, setLang, cartCount, onOpenCart, onOpenSupport }) {
+export default function Navbar({
+  route,
+  navigate,
+  lang,
+  setLang,
+  cartCount,
+  user,
+  onOpenAuth,
+  onOpenCart,
+  onOpenSupport
+}) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const go = (path) => {
@@ -78,10 +89,29 @@ export default function Navbar({ route, navigate, lang, setLang, cartCount, onOp
             <span className="cart-badge">{cartCount}</span>
           </button>
 
+          {user ? (
+            <button
+              className={`nav-profile-btn ${route === '/profile' ? 'active' : ''}`}
+              onClick={() => go('/profile')}
+              title={`${user.name} (${user.email})`}
+            >
+              {user.picture ? (
+                <img src={user.picture} alt={user.name} className="nav-avatar-img" referrerPolicy="no-referrer" />
+              ) : (
+                <span className="nav-avatar-initials">{getInitials(user.name)}</span>
+              )}
+              <span className="label">{user.name.split(' ')[0]}</span>
+            </button>
+          ) : (
+            <button className="btn btn-primary btn-sm" onClick={onOpenAuth} title="Sign in with Google or create profile">
+              <User size={14} />
+              <span className="label">{lang === 'hi' ? 'लॉगिन' : 'Sign In'}</span>
+            </button>
+          )}
+
           {SITE_CONFIG.support.enabled && (
-            <button className="btn btn-support btn-sm" onClick={onOpenSupport} title="Support">
+            <button className="btn btn-support btn-sm" onClick={onOpenSupport} title="Support" aria-label="Support">
               <Heart size={14} />
-              <span className="label">{lang === 'hi' ? 'सपोर्ट' : 'Support'}</span>
             </button>
           )}
 

@@ -17,6 +17,7 @@ const QUICK_IDEAS = [
 
 export default function AiBlueprintBuilder({
   lang,
+  user = null,
   ceoPercent = AI_PRICING_CONFIG.blueprintPercentOfBuildCost,
   onBuyCustomBlueprint,
   onNavigateFuture,
@@ -25,8 +26,8 @@ export default function AiBlueprintBuilder({
   const [selectedCat, setSelectedCat] = useState('auto');
   const [qualityTier, setQualityTier] = useState('pro');
   const [promptText, setPromptText] = useState(QUICK_IDEAS[0].prompt);
-  const [customerName, setCustomerName] = useState('');
-  const [customerContact, setCustomerContact] = useState('');
+  const [customerName, setCustomerName] = useState(() => user?.name || '');
+  const [customerContact, setCustomerContact] = useState(() => user?.phone || user?.email || '');
   const [result, setResult] = useState(() =>
     analyzeCustomIdea(QUICK_IDEAS[0].prompt, 'pro', 'auto', ceoPercent, AI_PRICING_CONFIG.maxBlueprintPriceInr)
   );

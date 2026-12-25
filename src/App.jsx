@@ -39,6 +39,9 @@ import PartnerPage from './components/PartnerPage.jsx';
 import LegalPage from './components/LegalPage.jsx';
 import AdSlot from './components/AdSlot.jsx';
 import SupportModal from './components/SupportModal.jsx';
+import AuthModal from './components/AuthModal.jsx';
+import ProfilePage from './components/ProfilePage.jsx';
+import { getSavedUser, clearUserProfile } from './utils/auth.js';
 import { downloadFreeStarterBundle } from './utils/downloads.js';
 import { getStoreState, trackModelDownload } from './utils/storeMetrics.js';
 import { injectAnalytics, injectAdSenseScript, updateSEOHead, recordPageView } from './utils/seo.js';
@@ -52,6 +55,7 @@ function parseHashRoute() {
   if (raw.startsWith('/theory/')) return { view: 'theory', slug: raw.replace('/theory/', ''), qParam };
   if (raw === '/ai-builder') return { view: 'ai-builder', qParam };
   if (raw === '/future') return { view: 'future', qParam };
+  if (raw === '/profile') return { view: 'profile', qParam };
   if (raw === '/free') return { view: 'home', onlyFree: true, qParam };
   if (raw === '/ceo') return { view: 'ceo', qParam };
   if (raw === '/theories') return { view: 'theories', qParam };
@@ -77,6 +81,8 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutItems, setCheckoutItems] = useState(null);
   const [supportOpen, setSupportOpen] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false);
+  const [user, setUser] = useState(() => getSavedUser());
   const [toast, setToast] = useState('');
   const [priceOverrides, setPriceOverrides] = useState(() => getStoreState().priceOverrides || {});
   const [aiPercent, setAiPercent] = useState(AI_PRICING_CONFIG.blueprintPercentOfBuildCost);
@@ -146,6 +152,12 @@ export default function App() {
         title: 'Future Civilization & Fusion Research Lab | TheoryVerse 3D',
         description: 'Explore clean fusion tokamaks, lunar habitats, electric turbines, and human civilization expansion.',
         canonicalPath: '#/future'
+      });
+    } else if (routeObj.view === 'profile') {
+      updateSEOHead({
+        title: 'My Profile & Orders | TheoryVerse 3D',
+        description: 'Manage your personal profile, saved wishlist, UPI orders, custom AI blueprint requests, and free downloads.',
+        canonicalPath: '#/profile'
       });
     } else if (routeObj.view === 'legal') {
       updateSEOHead({
@@ -257,13 +269,15 @@ export default function App() {
         ? '/ai-builder'
         : routeObj.view === 'future'
           ? '/future'
-          : routeObj.view === 'ceo'
-            ? '/ceo'
-            : routeObj.view === 'theories' || routeObj.view === 'theory'
-              ? '/theories'
-              : routeObj.view === 'partner'
-                ? '/partner'
-                : '/';
+          : routeObj.view === 'profile'
+            ? '/profile'
+            : routeObj.view === 'ceo'
+              ? '/ceo'
+              : routeObj.view === 'theories' || routeObj.view === 'theory'
+                ? '/theories'
+                : routeObj.view === 'partner'
+                  ? '/partner'
+                  : '/';
 
   return (
     <div>
@@ -273,14 +287,37 @@ export default function App() {
         lang={lang}
         setLang={setLang}
         cartCount={cart.length}
+        user={user}
+        onOpenAuth={() => setAuthOpen(true)}
         onOpenCart={() => setCartOpen(true)}
         onOpenSupport={() => setSupportOpen(true)}
       />
+
+      {/* PERSONAL PROFILE PAGE */}
+      {routeObj.view === 'profile' && (
+        <ProfilePage
+          user={user}
+          allModels={allModels}
+          wishlist={wishlist}
+          lang={lang}
+          onOpenAuth={() => setAuthOpen(true)}
+          onUpdateUser={(u) => setUser(u)}
+          onSignOut={() => {
+            clearUserProfile();
+            setUser(null);
+            showToast(isHi ? 'साइन आउट हो गया!' : 'Signed out.');
+            navigate('/');
+          }}
+          onSelectModel={(slug) => navigate(`/model/${slug}`)}
+          onToast={showToast}
+        />
+      )}
 
       {/* AI BLUEPRINT STUDIO */}
       {routeObj.view === 'ai-builder' && (
         <AiBlueprintBuilder
           lang={lang}
+          user={user}
           ceoPercent={aiPercent}
           onBuyCustomBlueprint={handleBuyNow}
           onNavigateFuture={() => navigate('/future')}
@@ -975,7 +1012,16 @@ export default function App() {
         items={checkoutItems || []}
         totalInr={(checkoutItems || []).reduce((s, i) => s + Number(i.priceInr || 0), 0)}
         lang={lang}
+        user={user}
         onClose={() => setCheckoutItems(null)}
+        onToast={showToast}
+      />
+
+      <AuthModal
+        open={authOpen}
+        onClose={() => setAuthOpen(false)}
+        lang={lang}
+        onSignedIn={(profile) => setUser(profile)}
         onToast={showToast}
       />
 

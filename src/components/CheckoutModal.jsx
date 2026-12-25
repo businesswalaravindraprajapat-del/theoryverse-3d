@@ -4,13 +4,13 @@ import { X, Smartphone, Copy, Check, ShieldCheck, CheckCircle2, MessageCircle, E
 import { SITE_CONFIG } from '../config/site.js';
 import { saveOrderSubmission } from '../utils/storeMetrics.js';
 
-export default function CheckoutModal({ open, onClose, items = [], totalInr = 0, lang = 'en', onToast }) {
+export default function CheckoutModal({ open, onClose, items = [], totalInr = 0, lang = 'en', user = null, onToast }) {
   const [qrUrl, setQrUrl] = useState('');
   const [copied, setCopied] = useState(false);
   const [orderId] = useState(() => `TV-${Math.floor(100000 + Math.random() * 900000)}`);
   const [utrRef, setUtrRef] = useState('');
-  const [buyerName, setBuyerName] = useState('');
-  const [buyerContact, setBuyerContact] = useState('');
+  const [buyerName, setBuyerName] = useState(() => user?.name || '');
+  const [buyerContact, setBuyerContact] = useState(() => user?.phone || user?.email || '');
   const [submitted, setSubmitted] = useState(null);
 
   const isHi = lang === 'hi';
@@ -31,8 +31,11 @@ export default function CheckoutModal({ open, onClose, items = [], totalInr = 0,
     if (!open) {
       setSubmitted(null);
       setUtrRef('');
+    } else if (user) {
+      setBuyerName((prev) => prev || user.name || '');
+      setBuyerContact((prev) => prev || user.phone || user.email || '');
     }
-  }, [open]);
+  }, [open, user]);
 
   if (!open) return null;
 

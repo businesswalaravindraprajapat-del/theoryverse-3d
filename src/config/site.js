@@ -25,6 +25,13 @@ export const SITE_CONFIG = {
     googleSiteVerification: ''
   },
 
+  // Google / Gmail Sign-In (Google Identity Services — official OAuth 2.0)
+  // Paste your free OAuth 2.0 Web Client ID from Google Cloud Console:
+  // Authorized JavaScript Origin: https://businesswalaravindraprajapat-del.github.io
+  auth: {
+    googleClientId: '' // e.g. '1234567890-abcdefg.apps.googleusercontent.com'
+  },
+
   // Google AdSense — automatically stays hidden until approved Publisher ID is added
   ads: {
     enabled: false,
