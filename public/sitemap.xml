@@ -2,45 +2,51 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/ai-builder</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/future</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/free</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/theories</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/partner</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/legal</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/engine-evtol-air-taxi-v2</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/robot-3d-metal-printer-v2</loc>
@@ -179,6 +185,12 @@
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/theory/quantum-error-correction-logical-qubits</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/theory/neuroplasticity-rewiring-brain</loc>

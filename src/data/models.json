@@ -1,5 +1,117 @@
 [
   {
+    "slug": "engine-evtol-air-taxi-v2",
+    "sku": "TV-INV-502",
+    "category": "engines",
+    "tier": "master",
+    "version": "v2.0",
+    "modelEngine": "engine_turbine",
+    "badge": "NEW UPDATE",
+    "priceInr": 4499,
+    "originalPriceInr": 8999,
+    "estimatedBuildCostInr": 22000000,
+    "rating": 5,
+    "image": "./images/models/engine-electric-turbine.webp",
+    "titleEn": "Electric VTOL Urban Air-Taxi Propulsion Pod",
+    "titleHi": "इलेक्ट्रिक VTOL फ़्लाइंग टैक्सी इंजन पॉड",
+    "subtitleEn": "Human Invention Upgrade • Tilt-Duct Quiet Aviation",
+    "subtitleHi": "शहरों के लिए ज़ीरो-एमिशन उड़ने वाली टैक्सी का इंजन",
+    "summaryEn": "Redundant multi-rotor ducted electric propulsion unit designed for quiet vertical takeoff and efficient forward cruise.",
+    "summaryHi": "शांति से उड़ने वाली इलेक्ट्रिक एयर टैक्सी के लिए टिल्ट-डक्ट मोटर और कार्बन रोटर सिस्टम।",
+    "dimensions": {
+      "length": "1,100 mm",
+      "width": "920 mm",
+      "height": "650 mm",
+      "thrust": "4.8 kN / Pod"
+    },
+    "specs": [
+      {
+        "labelEn": "Peak Thrust",
+        "labelHi": "पीक थ्रस्ट",
+        "value": "480 kgf Tilt-Rotor Concept"
+      },
+      {
+        "labelEn": "Battery Architecture",
+        "labelHi": "बैटरी पैक",
+        "value": "800V Redundant Solid-State Concept"
+      },
+      {
+        "labelEn": "Cruise Speed",
+        "labelHi": "क्रूज़ स्पीड",
+        "value": "240 km/h Low-Noise Ducted Fan"
+      },
+      {
+        "labelEn": "Acoustic Profile",
+        "labelHi": "शोर स्तर",
+        "value": "< 62 dBA at 100 m Hover"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "INV-502-MST",
+      "scale": "1:10",
+      "revision": "Rev A (Auto Release)"
+    },
+    "bom": [
+      {
+        "item": "Carbon Composite Shrouded Duct",
+        "spec": "Autoclave Prepreg Aerodynamic Ring",
+        "qty": "1 Unit",
+        "est": "₹58,00,000"
+      },
+      {
+        "item": "Dual-Wound Axial Flux Motor",
+        "spec": "180 kW Redundant Stator Assembly",
+        "qty": "1 Unit",
+        "est": "₹62,00,000"
+      },
+      {
+        "item": "Variable-Pitch Rotor Blades",
+        "spec": "5-Blade Titanium-Tipped CFRP Hub",
+        "qty": "1 Set",
+        "est": "₹44,00,000"
+      },
+      {
+        "item": "Tilt Actuator & Triple-Redundant ESC",
+        "spec": "800V SiC Inverter + CAN Flight Bus",
+        "qty": "1 Set",
+        "est": "₹56,00,000"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Composite Duct",
+        "method": "Lay up CFRP prepreg in CNC aluminum mold and vacuum-cure",
+        "tool": "Autoclave, Ultrasonic NDT"
+      },
+      {
+        "part": "Axial Stator Integration",
+        "method": "Assemble dual-redundant inverters with glycol cold plates",
+        "tool": "Cleanroom Rig, Hipot Tester"
+      },
+      {
+        "part": "Dynamic Balancing",
+        "method": "Spin-balance full rotor hub and validate acoustic hover profile",
+        "tool": "Balance Stand, Load Cell"
+      }
+    ],
+    "deliverables": [
+      "3D Air-Taxi Pod (.OBJ)",
+      "Cross-Section (.SVG)",
+      "Specs (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v2.0",
+        "date": "2026-12-26",
+        "noteEn": "Daily invention release: eVTOL propulsion pod.",
+        "noteHi": "डेली ऑटो-रिलीज़: eVTOL एयर टैक्सी इंजन।"
+      }
+    ],
+    "upgradeSlug": null,
+    "publishedAt": "2026-12-26",
+    "featured": true
+  },
+  {
     "slug": "robot-3d-metal-printer-v2",
     "sku": "TV-INV-501",
     "category": "robotics",

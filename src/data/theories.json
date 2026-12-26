@@ -1,5 +1,69 @@
 [
   {
+    "slug": "quantum-error-correction-logical-qubits",
+    "category": "quantum",
+    "modelType": "entanglement",
+    "modelConfig": {
+      "primaryColor": "#818cf8",
+      "accentColor": "#34d399"
+    },
+    "readMinutes": 6,
+    "titleEn": "Quantum Error Correction: Protecting Fragile Qubits",
+    "titleHi": "क्वांटम एरर करेक्शन: नाज़ुक क्यूबिट को शोर से कैसे बचाते हैं?",
+    "subtitleEn": "One stray vibration can ruin a qubit — spreading one secret across an entangled team saves the computation.",
+    "subtitleHi": "एक हल्की कंपन क्यूबिट को बिगाड़ सकती है — इसलिए एक जानकारी को कई उलझे क्यूबिट की टीम में बाँटते हैं।",
+    "excerptEn": "See how spreading a single logical qubit across entangled physical qubits lets quantum computers fix mistakes without peeking!",
+    "excerptHi": "समझें कि बिना सीधे देखे क्वांटम कंप्यूटर अपनी गलतियों को खुद कैसे सुधार लेते हैं।",
+    "analogyEn": "If you write one precious secret word on wet chalk, rain washes it away. Instead, encode it across three friends holding matching puzzle pieces — even if rain smudges one piece, the other two restore the truth without ever reading it aloud!",
+    "analogyHi": "अगर एक राज़ किसी एक कागज़ पर हो और वह भीग जाए तो खो जाएगा। पर उसे तीन उलझे हुए दोस्तों की पहेली में बाँट दें तो एक खराब होने पर बाकी दोनों बिना राज़ खोले उसे तुरंत सुधार देंगे।",
+    "sections": [
+      {
+        "headingEn": "1. Why You Cannot Just Copy a Qubit",
+        "headingHi": "1. क्यूबिट की सीधी कॉपी क्यों नहीं बनती?",
+        "bodyEn": "The No-Cloning Theorem forbids making an exact photocopy of an unknown quantum state. Instead, scientists entangle multiple physical qubits into a resilient logical qubit.",
+        "bodyHi": "क्वांटम का 'नो-क्लोनिंग नियम' किसी अज्ञात क्यूबिट की सीधी कॉपी बनाने से रोकता है। इसलिए वैज्ञानिक कई क्यूबिट को उलझाकर एक मज़बूत तार्किक (logical) क्यूबिट बनाते हैं।"
+      }
+    ],
+    "steps": [
+      {
+        "titleEn": "Check Entangled Parity",
+        "titleHi": "उलझे जोड़े की जाँच करें",
+        "descEn": "Compare correlation without collapsing hidden data.",
+        "descHi": "बिना मुख्य डेटा खोए आपसी तालमेल जाँचें।",
+        "action": "measure"
+      }
+    ],
+    "takeawaysEn": [
+      "Logical qubits bundle many noisy physical qubits to achieve ultra-low error rates.",
+      "Syndrome checks detect mistakes without destroying the quantum calculation."
+    ],
+    "takeawaysHi": [
+      "कई नाज़ुक क्यूबिट मिलकर एक मज़बूत लॉजिकल क्यूबिट बनाते हैं।",
+      "सिंड्रोम जाँच बिना गणना रोके गलतियाँ पकड़ लेती है।"
+    ],
+    "quiz": {
+      "questionEn": "Why can't classical backup copying fix quantum errors?",
+      "questionHi": "सामान्य बैकअप कॉपी क्वांटम गलतियों को क्यों नहीं सुधार सकती?",
+      "optionsEn": [
+        "The No-Cloning Theorem forbids copying unknown qubits",
+        "Qubits are too heavy",
+        "Hard drives melt instantly",
+        "Electricity stops"
+      ],
+      "optionsHi": [
+        "नो-क्लोनिंग नियम क्यूबिट कॉपी करने से रोकता है",
+        "क्यूबिट बहुत भारी होते हैं",
+        "हार्ड ड्राइव पिघल जाती है",
+        "बिजली रुक जाती है"
+      ],
+      "correctIndex": 0,
+      "explainEn": "Quantum mechanics strictly prohibits cloning arbitrary unknown quantum states.",
+      "explainHi": "क्वांटम फ़िज़िक्स में किसी भी अज्ञात क्वांटम अवस्था की हूबहू कॉपी बनाना असंभव है।"
+    },
+    "publishedAt": "2026-12-26",
+    "featured": false
+  },
+  {
     "slug": "neuroplasticity-rewiring-brain",
     "category": "biology",
     "modelType": "neuron",
