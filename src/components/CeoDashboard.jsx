@@ -33,16 +33,45 @@ export default function CeoDashboard({ models, queue, lang, aiPercent = 1.0, onA
   const paidCount = models.filter((m) => m.tier !== 'free').length;
   const monthlyEstimate = targetBuyers * avgPrice;
 
+  const latestModel = models[0];
+  const latestModelUrl = latestModel
+    ? `${SITE_CONFIG.siteUrl}/#/model/${latestModel.slug}`
+    : SITE_CONFIG.siteUrl;
+  const latestPriceLabel = latestModel
+    ? (latestModel.tier === 'free' || Number(latestModel.priceInr) === 0
+      ? 'FREE Pack'
+      : `₹${Number(latestModel.priceInr).toLocaleString('en-IN')}`)
+    : 'FREE';
+
+  const latestXText = latestModel
+    ? `NEW ${latestModel.version || 'v1.0'}: ${latestModel.titleEn} (${latestPriceLabel})\n\n${latestModel.titleHi || ''}\n3D Preview + CAD Blueprint + ${(latestModel.bom || []).length}-Part BOM:\n${latestModelUrl}\n\n#3DModel #Blueprint #CAD #TheoryVerse3D`
+    : `Explore 3D Models & CAD Blueprints: ${SITE_CONFIG.siteUrl}`;
+
+  const latestWaText = latestModel
+    ? `*TheoryVerse 3D — Today's Release (${latestModel.version || 'v1.0'})*\n*${latestModel.titleEn}*\n${latestModel.titleHi || ''}\n\nPack Price: *${latestPriceLabel}*\nIncludes: Photo, 2D Blueprint SVG, ${(latestModel.bom || []).length}-Part BOM & 3D .OBJ\n\nView & Order: ${latestModelUrl}\nCustom Idea? ${SITE_CONFIG.siteUrl}/#/ai-builder`
+    : `TheoryVerse 3D: ${SITE_CONFIG.siteUrl}`;
+
   const promoScripts = [
     {
-      id: 'reels',
-      title: isHi ? 'YouTube Shorts / Instagram Reel स्क्रिप्ट (Hinglish)' : 'Reels / Shorts Viral Hook (Hinglish)',
-      text: `Kya aapko House, Car ya Electronics ke 3D Model + Full Blueprint FREE mein chahiye? 😍\nMaine 3 Free Starter 3D models (2BHK Villa, EV Coupe, ESP32 PCB) live daal diye hain — ghumaiye, Explode karke dekhiye aur seedha .OBJ + .SVG download kariye!\nPro Blueprint & Complete BOM pack sirf ₹399 se start.\nLink Bio mein: ${SITE_CONFIG.siteUrl}`
+      id: 'x-today',
+      title: isHi ? 'आज की X (Twitter) पोस्ट (लाइव प्रोडक्ट)' : `Today's Auto X Post (${latestModel?.version || 'Latest'})`,
+      text: latestXText,
+      shareLabel: isHi ? 'X पर पोस्ट करें' : 'Post to X',
+      shareHref: `https://x.com/intent/tweet?text=${encodeURIComponent(latestXText)}`
     },
     {
       id: 'whatsapp',
-      title: isHi ? 'WhatsApp / Telegram ग्रुप मैसेज' : 'WhatsApp / Community Broadcast',
-      text: `🚀 *TheoryVerse 3D — Models & Blueprints Store*\n✅ 1 FREE House 3D Model + Floor Plan\n✅ 1 FREE EV Car 3D Model + Blueprint\n✅ 1 FREE ESP32 PCB 3D Model + Pinout\n⚡ Upgraded Pro & Master packs with full BOM & specs\n🔄 Daily new version auto-upload at 11:30 AM IST!\nExplore now: ${SITE_CONFIG.siteUrl}`
+      title: isHi ? 'WhatsApp स्टेटस / ग्रुप ब्रॉडकास्ट' : 'Today\'s WhatsApp Status / Broadcast',
+      text: latestWaText,
+      shareLabel: isHi ? 'WhatsApp शेयर' : 'Share on WhatsApp',
+      shareHref: `https://wa.me/?text=${encodeURIComponent(latestWaText)}`
+    },
+    {
+      id: 'reels',
+      title: isHi ? 'Instagram Reel / YouTube Short कैप्शन' : 'Today\'s Reel / Shorts Hook Caption',
+      text: latestModel
+        ? `Naya 3D Blueprint LIVE: ${latestModel.titleEn} (${latestPriceLabel})!\n\nAndar milega: Exploded 3D Model + Part-by-Part BOM (${(latestModel.bom || []).length} parts) + Manufacturing Steps.\n3 FREE starter models bhi try karein!\n\nLink: ${latestModelUrl}\n#3DModel #Engineering #MadeInIndia #TheoryVerse3D`
+        : `Link Bio mein: ${SITE_CONFIG.siteUrl}`
     }
   ];
 
@@ -356,17 +385,24 @@ export default function CeoDashboard({ models, queue, lang, aiPercent = 1.0, onA
       <div className="ceo-split-grid" style={{ marginTop: 24 }}>
         <div className="glass-panel">
           <h3 style={{ marginBottom: 12 }}>
-            {isHi ? 'वायरल मार्केटिंग स्क्रिप्ट्स (कॉपी करें)' : 'Ready-to-Post Viral Sales Captions'}
+            {isHi ? 'आज की ऑटो-जनरेटेड डेली पोस्ट्स (1-क्लिक शेयर)' : 'Today\'s Auto-Generated Daily Posts (1-Click Share)'}
           </h3>
           <div style={{ display: 'grid', gap: 12 }}>
             {promoScripts.map((ps) => (
               <div key={ps.id} className="script-card">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
                   <strong style={{ fontSize: '0.9rem', color: '#38bdf8' }}>{ps.title}</strong>
-                  <button className="btn btn-secondary btn-sm" onClick={() => handleCopy(ps.id, ps.text)}>
-                    {copiedId === ps.id ? <Check size={13} style={{ color: '#34d399' }} /> : <Copy size={13} />}
-                    {copiedId === ps.id ? 'Copied' : 'Copy'}
-                  </button>
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                    {ps.shareHref && (
+                      <a className="btn btn-primary btn-sm" href={ps.shareHref} target="_blank" rel="noreferrer">
+                        {ps.shareLabel}
+                      </a>
+                    )}
+                    <button className="btn btn-secondary btn-sm" onClick={() => handleCopy(ps.id, ps.text)}>
+                      {copiedId === ps.id ? <Check size={13} style={{ color: '#34d399' }} /> : <Copy size={13} />}
+                      {copiedId === ps.id ? 'Copied' : 'Copy'}
+                    </button>
+                  </div>
                 </div>
                 <pre className="script-pre">{ps.text}</pre>
               </div>
@@ -376,7 +412,7 @@ export default function CeoDashboard({ models, queue, lang, aiPercent = 1.0, onA
 
         <div className="glass-panel">
           <h3 style={{ marginBottom: 12 }}>
-            {isHi ? 'CEO चेकलिस्ट (जो केवल ओनर ही कर सकता है)' : 'Real-World Owner Checklist (4 One-Time Steps)'}
+            {isHi ? 'CEO चेकलिस्ट (जो केवल ओनर ही कर सकता है)' : 'Real-World Owner Checklist (One-Time Setup)'}
           </h3>
           <div style={{ display: 'grid', gap: 10, fontSize: '0.9rem' }}>
             <div className="checklist-item">
@@ -385,7 +421,11 @@ export default function CeoDashboard({ models, queue, lang, aiPercent = 1.0, onA
             </div>
             <div className="checklist-item">
               <CheckCircle2 size={16} style={{ color: '#34d399', flexShrink: 0, marginTop: 3 }} />
-              <span><strong>Auto Daily Publish:</strong> GitHub Actions pushes next model from <code>models_queue.json</code> daily at 11:30 AM IST.</span>
+              <span><strong>Auto Daily Website Publish:</strong> GitHub Actions live &amp; pushing daily at 11:30 AM IST (Dec 25, 26, 27 succeeded).</span>
+            </div>
+            <div className="checklist-item">
+              <AlertCircle size={16} style={{ color: '#fbbf24', flexShrink: 0, marginTop: 3 }} />
+              <span><strong>Auto-Post Live to X / Instagram:</strong> Add <code>X_API_KEY</code>, <code>X_API_SECRET</code>, <code>X_ACCESS_TOKEN</code>, <code>X_ACCESS_TOKEN_SECRET</code> (or optional <code>SOCIAL_WEBHOOK_URL</code> for Make/Zapier/Telegram) in GitHub Repo → Settings → Secrets → Actions.</span>
             </div>
             <div className="checklist-item">
               <AlertCircle size={16} style={{ color: '#fbbf24', flexShrink: 0, marginTop: 3 }} />
