@@ -16,7 +16,8 @@ export const SITE_CONFIG = {
     formEndpoint: '',
     twitterHandle: '',
     youtubeUrl: '',
-    instagramUrl: ''
+    instagramUrl: 'https://www.instagram.com/examgurushorts/',
+    instagramHandle: '@examgurushorts'
   },
 
   // Analytics & Search Growth

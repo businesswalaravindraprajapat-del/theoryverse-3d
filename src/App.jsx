@@ -979,6 +979,17 @@ export default function App() {
             <button className="nav-link" onClick={() => navigate('/theories')}>Science Lab</button>
             <button className="nav-link" onClick={() => navigate('/legal')}>Privacy &amp; Terms</button>
             <a className="nav-link" href="./feed.xml" target="_blank" rel="noreferrer">RSS Feed</a>
+            {SITE_CONFIG.business.instagramUrl && (
+              <a
+                className="nav-link"
+                href={SITE_CONFIG.business.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                style={{ color: '#f472b6' }}
+              >
+                Instagram {SITE_CONFIG.business.instagramHandle || ''}
+              </a>
+            )}
             {SITE_CONFIG.business.whatsappNumber && (
               <a
                 className="nav-link"

@@ -273,8 +273,10 @@ async function main() {
         category: targetModel.category,
         priceLabel: modelPack.priceLabel,
         url: modelPack.url,
-        imageUrl: `${SITE_URL}/${String(targetModel.image || '').replace(/^\.\//, '')}`
+        imageUrl: `${SITE_URL}/${String(targetModel.image || '').replace(/^\.\//, '')}`,
+        igCardUrl: `${SITE_URL}/social/latest-ig-card.jpg`
       },
+      instagramHandle: '@examgurushorts',
       xText: modelPack.text,
       whatsappText: modelPack.whatsappText,
       reelCaption: modelPack.reelCaption,
