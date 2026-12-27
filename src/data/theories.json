@@ -1,5 +1,69 @@
 [
   {
+    "slug": "ai-rag-long-term-memory",
+    "category": "ai",
+    "modelType": "bloch",
+    "modelConfig": {
+      "primaryColor": "#fbbf24",
+      "accentColor": "#22d3ee"
+    },
+    "readMinutes": 5,
+    "titleEn": "Vector Databases & RAG: Giving AI an Instant Photographic Memory",
+    "titleHi": "RAG और वेक्टर डेटाबेस: AI को ताज़ा व सटीक याददाश्त कैसे मिलती है?",
+    "subtitleEn": "Instead of guessing from old training data, modern AI searches a 3D map of facts before answering.",
+    "subtitleHi": "पुरानी यादों से अंदाज़ा लगाने के बजाय आधुनिक AI जवाब देने से पहले सही जानकारी के 3D नक्शे में खोजता है।",
+    "excerptEn": "Visualize how semantic angles turn huge PDF libraries into accurate, citation-backed answers in milliseconds.",
+    "excerptHi": "देखिए कैसे दिशा और कोण (angles) बड़ी PDF किताबों से कुछ मिलीसेकंड में सटीक जवाब निकाल देते हैं।",
+    "analogyEn": "A closed-book exam forces students to guess from memory. RAG turns it into an open-book exam where AI instantly flips to the exact glowing page before writing a reply!",
+    "analogyHi": "बिना किताब के परीक्षा देने पर गलतियाँ होती हैं। RAG तकनीक AI को खुली किताब दे देती है — वह जवाब लिखने से पहले ठीक सही पन्ना खोलकर पढ़ता है!",
+    "sections": [
+      {
+        "headingEn": "1. Similarity Measured as an Angle",
+        "headingHi": "1. विचारों की दूरी कोण से मापना",
+        "bodyEn": "Rotate the 3D vector above: documents sharing similar meaning point in nearly the same direction! Cosine similarity spots the closest knowledge chunks even if exact keywords differ.",
+        "bodyHi": "ऊपर 3D तीर को घुमाकर देखें: एक जैसे मतलब वाले वाक्य एक ही दिशा में इशारा करते हैं! यही कोसाइन सिमिलैरिटी AI को अलग शब्दों में लिखी समान बात भी तुरंत पकड़वा देती है।"
+      }
+    ],
+    "steps": [
+      {
+        "titleEn": "Align Query Vector",
+        "titleHi": "सवाल के तीर की दिशा मिलाएँ",
+        "descEn": "Rotate toward matching document coordinates.",
+        "descHi": "सही दस्तावेज़ की दिशा में तीर घुमाएँ।",
+        "action": "gateH"
+      }
+    ],
+    "takeawaysEn": [
+      "RAG sharply reduces hallucinations by grounding answers in live retrieved documents.",
+      "Vector similarity matches meaning, not merely exact keyword spelling."
+    ],
+    "takeawaysHi": [
+      "RAG तकनीक ताज़ा दस्तावेज़ पढ़कर गलत अंदाज़े (hallucination) को काफी कम करती है।",
+      "वेक्टर खोज सिर्फ़ शब्दों को नहीं बल्कि उनके असली अर्थ को मिलाती है।"
+    ],
+    "quiz": {
+      "questionEn": "What does RAG stand for in modern AI engineering?",
+      "questionHi": "आधुनिक AI में RAG का पूरा नाम क्या है?",
+      "optionsEn": [
+        "Retrieval-Augmented Generation",
+        "Random Algorithm Generator",
+        "Rapid Audio Graphics",
+        "Recursive Apple Grid"
+      ],
+      "optionsHi": [
+        "Retrieval-Augmented Generation",
+        "Random Algorithm Generator",
+        "Rapid Audio Graphics",
+        "Recursive Apple Grid"
+      ],
+      "correctIndex": 0,
+      "explainEn": "RAG retrieves fresh relevant facts first and feeds them into the language model to generate accurate responses.",
+      "explainHi": "RAG पहले ज़रूरी तथ्य खोजता है और फिर उन्हीं के आधार पर सटीक जवाब बनाता है।"
+    },
+    "publishedAt": "2026-12-27",
+    "featured": false
+  },
+  {
     "slug": "quantum-error-correction-logical-qubits",
     "category": "quantum",
     "modelType": "entanglement",

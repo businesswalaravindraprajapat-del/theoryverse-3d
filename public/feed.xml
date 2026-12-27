@@ -5,7 +5,15 @@
     <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/</link>
     <description>Daily 3D models, CAD blueprints, BOM specs, and interactive science explainers in Hindi &amp; English.</description>
     <language>en-IN</language>
-    <lastBuildDate>Sat, 26 Dec 2026 06:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 06:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Solid-State Smart Home Battery Wall (30 kWh) (v2.1) — ₹999</title>
+      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/energy-solid-state-wall-v2</link>
+      <guid isPermaLink="false">energy-solid-state-wall-v2</guid>
+      <pubDate>Sun, 27 Dec 2026 06:00:00 GMT</pubDate>
+      <category>fusion</category>
+      <description>Human Invention Upgrade • 48-Hour Whole-Home Backup — Wall-mounted high-density home energy storage pack with integrated bidirectional solar inverter and passive thermal fins.</description>
+    </item>
     <item>
       <title>Electric VTOL Urban Air-Taxi Propulsion Pod (v2.0) — ₹4499</title>
       <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/engine-evtol-air-taxi-v2</link>
@@ -119,12 +127,12 @@
       <description>Master v3.0 • 12kW Solar Roof Array, EV Carport &amp; Rainwater Engineering — Net-zero engineering flagship: tilted rooftop photovoltaic canopy, biophilic green living wall, timber lounge deck, 7.4kW EV fast-charge carport, greywater recycling diagram, and full MEP + steel schedule.</description>
     </item>
     <item>
-      <title>AeroLite EV City Coupe (v1.0) — FREE</title>
-      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/car-aerolite-ev-v1</link>
-      <guid isPermaLink="false">car-aerolite-ev-v1</guid>
-      <pubDate>Wed, 23 Dec 2026 06:00:00 GMT</pubDate>
-      <category>car</category>
-      <description>Free Starter 3D EV Car Model + Orthographic Silhouette Blueprint — Download your first electric car 3D model free! Smooth fastback city coupe profile with panoramic glass roof, LED lightbar, 19-inch aero wheels, and accurate wheelbase dimensions.</description>
+      <title>Vector Databases &amp; RAG: Giving AI an Instant Photographic Memory | RAG और वेक्टर डेटाबेस: AI को ताज़ा व सटीक याददाश्त कैसे मिलती है?</title>
+      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/theory/ai-rag-long-term-memory</link>
+      <guid isPermaLink="false">ai-rag-long-term-memory</guid>
+      <pubDate>Sun, 27 Dec 2026 06:00:00 GMT</pubDate>
+      <category>ai</category>
+      <description>Visualize how semantic angles turn huge PDF libraries into accurate, citation-backed answers in milliseconds.</description>
     </item>
     <item>
       <title>Quantum Error Correction: Protecting Fragile Qubits | क्वांटम एरर करेक्शन: नाज़ुक क्यूबिट को शोर से कैसे बचाते हैं?</title>
@@ -197,14 +205,6 @@
       <pubDate>Tue, 22 Dec 2026 06:00:00 GMT</pubDate>
       <category>biology</category>
       <description>Fire an electric action potential down a 3D myelinated neuron and watch golden neurotransmitters leap across the synaptic gap.</description>
-    </item>
-    <item>
-      <title>AI Transformers &amp; Self-Attention: How ChatGPT &amp; Gemini Think | AI ट्रांसफ़ॉर्मर और अटेंशन: आधुनिक AI वाक्य का अर्थ कैसे समझते हैं?</title>
-      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/theory/ai-transformer-self-attention</link>
-      <guid isPermaLink="false">ai-transformer-self-attention</guid>
-      <pubDate>Tue, 22 Dec 2026 06:00:00 GMT</pubDate>
-      <category>ai</category>
-      <description>Step inside a 3D neural network, fire a forward pass, and visualize how Self-Attention turns raw words into intelligent predictions.</description>
     </item>
   </channel>
 </rss>
