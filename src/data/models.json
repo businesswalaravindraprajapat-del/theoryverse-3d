@@ -1,5 +1,92 @@
 [
   {
+    "slug": "house-modular-clinic-v2",
+    "sku": "TV-INV-504",
+    "category": "house",
+    "tier": "pro",
+    "version": "v2.0",
+    "modelEngine": "house_solar",
+    "badge": "NEW UPDATE",
+    "priceInr": 1299,
+    "originalPriceInr": 2499,
+    "estimatedBuildCostInr": 2800000,
+    "rating": 5,
+    "image": "./images/models/house-solar-eco.webp",
+    "titleEn": "Solar Modular Rural Health Clinic Pod",
+    "titleHi": "सोलर मॉड्यूलर स्मार्ट क्लिनिक / हॉस्पिटल पॉड",
+    "subtitleEn": "Human Invention Upgrade • Off-Grid Cold-Chain & Telemedicine",
+    "subtitleHi": "गांवों के लिए ऑफ़-ग्रिड सोलर क्लिनिक और वैक्सीन फ़्रिज",
+    "summaryEn": "Rapid-deploy prefab medical clinic with solar vaccine refrigeration, oxygen concentrator bay, rainwater sterilization, and telemedicine link.",
+    "summaryHi": "गांवों में तुरंत शुरू होने वाला सोलर क्लिनिक — वैक्सीन कोल्ड-चेन और टेलीमेडिसिन के साथ।",
+    "dimensions": {
+      "length": "12.0 m",
+      "width": "4.5 m",
+      "height": "3.6 m",
+      "power": "8 kW Off-Grid Solar"
+    },
+    "specs": [
+      {
+        "labelEn": "Deploy Time",
+        "labelHi": "सेटअप समय",
+        "value": "72 Hours Crane-Drop Prefab"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "INV-504-PRO",
+      "scale": "1:50",
+      "revision": "Rev A (Auto Release)"
+    },
+    "bom": [
+      {
+        "item": "Insulated Steel Modular Chassis",
+        "spec": "600 sq.ft Prefab Medical Container",
+        "qty": "2 Modules",
+        "est": "₹11,50,000"
+      },
+      {
+        "item": "5 kW Solar + LiFePO4 Microgrid",
+        "spec": "24/7 Vaccine & Oxygen Power Backup",
+        "qty": "1 System",
+        "est": "₹5,40,000"
+      },
+      {
+        "item": "HEPA Clean-Air & UV-C HVAC",
+        "spec": "Negative-Pressure Isolation Ducting",
+        "qty": "1 Set",
+        "est": "₹4,20,000"
+      },
+      {
+        "item": "Medical Finishings & Water Unit",
+        "spec": "Antimicrobial Flooring + RO Sink",
+        "qty": "1 Lot",
+        "est": "₹6,90,000"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Cleanroom Interior",
+        "method": "Anti-bacterial seamless vinyl flooring + HVAC positive pressure duct",
+        "tool": "Heat Welder, HEPA Rig"
+      }
+    ],
+    "deliverables": [
+      "3D Clinic Pod (.OBJ)",
+      "Floor Plan (.SVG)",
+      "Specs (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v2.0",
+        "date": "2026-12-28",
+        "noteEn": "Daily invention release: Modular rural health clinic.",
+        "noteHi": "डेली ऑटो-रिलीज़: सोलर क्लिनिक पॉड।"
+      }
+    ],
+    "upgradeSlug": null,
+    "publishedAt": "2026-12-28",
+    "featured": true
+  },
+  {
     "slug": "energy-solid-state-wall-v2",
     "sku": "TV-INV-503",
     "category": "fusion",

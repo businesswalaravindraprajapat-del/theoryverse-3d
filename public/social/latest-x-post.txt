@@ -1,7 +1,7 @@
-NEW v2.1 • Solid-State Smart Home Battery Wall (30 kWh) (₹999)
+NEW v2.0 • Solar Modular Rural Health Clinic Pod (₹1,299)
 
-सॉलिड-स्टेट स्मार्ट होम बैटरी वॉल (30 kWh)
+सोलर मॉड्यूलर स्मार्ट क्लिनिक / हॉस्पिटल पॉड
 3D Preview + Blueprint + 4-Part BOM:
-https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/energy-solid-state-wall-v2
+https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/house-modular-clinic-v2
 
-#CleanEnergy #Fusion #FutureTech #TheoryVerse3D
+#3DHouse #Architecture #CAD #TheoryVerse3D

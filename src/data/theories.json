@@ -1,5 +1,75 @@
 [
   {
+    "slug": "wave-particle-duality-double-slit",
+    "category": "quantum",
+    "modelType": "entanglement",
+    "modelConfig": {
+      "primaryColor": "#38bdf8",
+      "accentColor": "#c084fc"
+    },
+    "readMinutes": 5,
+    "titleEn": "Double-Slit Mystery: How Light Acts Like a Wave & Particle",
+    "titleHi": "डबल-स्लिट रहस्य: रोशनी एक साथ तरंग और कण कैसे है?",
+    "subtitleEn": "Send a single electron through two doors — it sneaks through both until you peek!",
+    "subtitleHi": "एक अकेला इलेक्ट्रॉन दोनों दरवाज़ों से एक साथ निकलता है — जब तक आप उसे देख नहीं लेते!",
+    "excerptEn": "One of physics' greatest paradoxes explained with easy Hindi & English analogies and a 3D wave simulation.",
+    "excerptHi": "भौतिकी के सबसे हैरान करने वाले प्रयोग को आसान हिंदी व इंग्लिश उदाहरणों और 3D सिमुलेशन से समझें।",
+    "analogyEn": "Imagine shooting one marble toward a wall with two slots — yet it creates ripple rings on the far wall like ocean waves! Watch it closely with a camera, and it suddenly behaves like a boring marble again.",
+    "analogyHi": "कल्पना करें कि आप दो छेद वाली दीवार पर एक कंचा फेंकें, लेकिन पीछे पानी जैसी लहरें बन जाएँ! पर जैसे ही कैमरा लगाओ, वह फिर साधारण कंचा बन जाता है।",
+    "sections": [
+      {
+        "headingEn": "1. Interference Reveals Hidden Waves",
+        "headingHi": "1. तरंगों का टकराव",
+        "bodyEn": "Unobserved electrons interfere with themselves, painting bright and dark stripes on the detector screen.",
+        "bodyHi": "जब तक कोई देखता नहीं, इलेक्ट्रॉन खुद की संभावना तरंग से टकराकर धारियाँ बना देता है।"
+      },
+      {
+        "headingEn": "2. Observation Changes the Outcome",
+        "headingHi": "2. देखने मात्र से नतीजा बदलना",
+        "bodyEn": "Placing a detector at the slit forces the quantum wave to pick just one door — erasing the interference stripes.",
+        "bodyHi": "स्लिट पर सेंसर लगाते ही क्वांटम तरंग टूटकर एक रास्ता चुन लेती है और पैटर्न गायब हो जाता है।"
+      }
+    ],
+    "steps": [
+      {
+        "titleEn": "Observe Wave Interference",
+        "titleHi": "तरंग पैटर्न देखें",
+        "descEn": "Watch coherent ripples link both paths.",
+        "descHi": "दोनों रास्तों से जुड़ी तरंगों को देखें।",
+        "paramA": 0.75
+      }
+    ],
+    "takeawaysEn": [
+      "Matter and light share wave-particle duality.",
+      "Measurement interacts with quantum systems and collapses interference."
+    ],
+    "takeawaysHi": [
+      "प्रकाश और कण दोनों दोहरा स्वभाव रखते हैं।",
+      "मापन करने पर क्वांटम तरंग स्थिति टूट जाती है।"
+    ],
+    "quiz": {
+      "questionEn": "What happens when scientists monitor which slit the electron passes through?",
+      "questionHi": "यह देखने पर कि इलेक्ट्रॉन किस रास्ते से गया, पैटर्न का क्या होता है?",
+      "optionsEn": [
+        "The wave interference pattern vanishes",
+        "The screen melts",
+        "Two suns appear",
+        "Nothing changes"
+      ],
+      "optionsHi": [
+        "इंटरफ़ेयरेंस पैटर्न गायब हो जाता है",
+        "स्क्रीन पिघल जाती है",
+        "रंग लाल हो जाता है",
+        "कुछ नहीं बदलता"
+      ],
+      "correctIndex": 0,
+      "explainEn": "Measuring path information collapses the superposition so only two classical bands appear.",
+      "explainHi": "रास्ते की जानकारी मापने से सुपरपोज़िशन टूट जाता है।"
+    },
+    "publishedAt": "2026-12-28",
+    "featured": false
+  },
+  {
     "slug": "ai-rag-long-term-memory",
     "category": "ai",
     "modelType": "bloch",
