@@ -1,7 +1,7 @@
-NEW v2.0 • Solar Modular Rural Health Clinic Pod (₹1,299)
+NEW v3.0 • LEO Solar 5G Mesh Micro-Satellite Concept (₹5,999)
 
-सोलर मॉड्यूलर स्मार्ट क्लिनिक / हॉस्पिटल पॉड
+LEO सोलर 5G मेश माइक्रो-सैटेलाइट कॉन्सेप्ट
 3D Preview + Blueprint + 4-Part BOM:
-https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/house-modular-clinic-v2
+https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/elec-5g-solar-satellite-v3
 
-#3DHouse #Architecture #CAD #TheoryVerse3D
+#SpaceTech #Aerospace #3DModel #TheoryVerse3D

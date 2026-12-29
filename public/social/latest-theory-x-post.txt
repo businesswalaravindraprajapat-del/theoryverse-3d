@@ -1,8 +1,8 @@
-Double-Slit Mystery: How Light Acts Like a Wave & Particle
+Mitochondria & ATP: The Spinning Turbines Inside Every Cell
 
-डबल-स्लिट रहस्य: रोशनी एक साथ तरंग और कण कैसे है?
+माइटोकॉन्ड्रिया और ATP: आपकी हर कोशिका के अंदर का बिजलीघर
 
 Explore in interactive 3D + Quiz:
-https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/theory/wave-particle-duality-double-slit
+https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/theory/mitochondria-atp-cell-powerplant
 
-#QuantumPhysics #Science #TheoryVerse3D
+#Biology #HumanBody #TheoryVerse3D
