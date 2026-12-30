@@ -1,10 +1,10 @@
-*TheoryVerse 3D — Daily Release (v3.0)*
-*LEO Solar 5G Mesh Micro-Satellite Concept*
-LEO सोलर 5G मेश माइक्रो-सैटेलाइट कॉन्सेप्ट
+*TheoryVerse 3D — Daily Release (v2.0)*
+*Autonomous Agri-Mapping & Precision Spray Drone*
+स्मार्ट किसान एग्री-ड्रोन (मैपिंग व स्प्रे)
 
-Pack Price: *₹5,999*
-Est. Real Build Cost: ₹1,45,00,000
+Pack Price: *₹1,199*
+Est. Real Build Cost: ₹1,85,000
 Includes: Photo Preview, 2D CAD Blueprint SVG, 4-Part BOM & 3D .OBJ
 
-View in 3D & Order: https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/elec-5g-solar-satellite-v3
+View in 3D & Order: https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/robot-agri-seed-drone-v2
 Custom Blueprint Idea? https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/ai-builder

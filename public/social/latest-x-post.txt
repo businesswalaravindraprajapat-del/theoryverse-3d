@@ -1,7 +1,7 @@
-NEW v3.0 • LEO Solar 5G Mesh Micro-Satellite Concept (₹5,999)
+NEW v2.0 • Autonomous Agri-Mapping & Precision Spray Drone (₹1,199)
 
-LEO सोलर 5G मेश माइक्रो-सैटेलाइट कॉन्सेप्ट
+स्मार्ट किसान एग्री-ड्रोन (मैपिंग व स्प्रे)
 3D Preview + Blueprint + 4-Part BOM:
-https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/elec-5g-solar-satellite-v3
+https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/robot-agri-seed-drone-v2
 
-#SpaceTech #Aerospace #3DModel #TheoryVerse3D
+#Robotics #3DPrinting #CAD #TheoryVerse3D

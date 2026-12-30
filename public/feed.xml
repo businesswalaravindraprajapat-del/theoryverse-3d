@@ -5,7 +5,15 @@
     <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/</link>
     <description>Daily 3D models, CAD blueprints, BOM specs, and interactive science explainers in Hindi &amp; English.</description>
     <language>en-IN</language>
-    <lastBuildDate>Tue, 29 Dec 2026 06:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 06:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Autonomous Agri-Mapping &amp; Precision Spray Drone (v2.0) — ₹1199</title>
+      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/robot-agri-seed-drone-v2</link>
+      <guid isPermaLink="false">robot-agri-seed-drone-v2</guid>
+      <pubDate>Wed, 30 Dec 2026 06:00:00 GMT</pubDate>
+      <category>robotics</category>
+      <description>Human Invention Upgrade • 16L Tank &amp; RTK Crop Health AI — Foldable carbon hexacopter frame with precision pump manifold, dual multispectral crop camera mount, and RTK flight stack.</description>
+    </item>
     <item>
       <title>LEO Solar 5G Mesh Micro-Satellite Concept (v3.0) — ₹5999</title>
       <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/elec-5g-solar-satellite-v3</link>
@@ -119,12 +127,12 @@
       <description>Zero-Carbon Highway Station • Solar Electrolyzer + 350 Bar H₂ Tanks — A modular clean-energy station combining an overhead solar canopy, PEM water electrolyzer, triple 350-bar hydrogen storage cylinders, and an automated 5-minute EV battery swap kiosk.</description>
     </item>
     <item>
-      <title>Modern 2BHK Compact Studio Villa (v1.0) — FREE</title>
-      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/house-studio-villa-v1</link>
-      <guid isPermaLink="false">house-studio-villa-v1</guid>
-      <pubDate>Wed, 23 Dec 2026 06:00:00 GMT</pubDate>
-      <category>house</category>
-      <description>Free Starter 3D House Model + Basic Architectural Floor Plan — Start your architectural collection free! A clean 2-story compact 2BHK concrete-and-cedar villa featuring floor-to-ceiling glazing, carport bay, and ready-to-inspect floor dimensions.</description>
+      <title>Agentic AI: How Modern AI Plans, Uses Tools &amp; Solves Tasks | एजेंटिक AI: आधुनिक AI खुद योजना बनाकर काम कैसे पूरा करता है?</title>
+      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/theory/ai-agents-tool-calling-loops</link>
+      <guid isPermaLink="false">ai-agents-tool-calling-loops</guid>
+      <pubDate>Wed, 30 Dec 2026 06:00:00 GMT</pubDate>
+      <category>ai</category>
+      <description>Understand how tool-calling loops turn language models into software builders, researchers, and workflow assistants.</description>
     </item>
     <item>
       <title>Mitochondria &amp; ATP: The Spinning Turbines Inside Every Cell | माइटोकॉन्ड्रिया और ATP: आपकी हर कोशिका के अंदर का बिजलीघर</title>
@@ -197,14 +205,6 @@
       <pubDate>Tue, 22 Dec 2026 06:00:00 GMT</pubDate>
       <category>quantum</category>
       <description>Understand Einstein&apos;s famous &apos;spooky action at a distance&apos; with an interactive pair of entangled 3D qubits connected by a live wave bridge.</description>
-    </item>
-    <item>
-      <title>Qubits &amp; Bloch Sphere: Living Between 0 and 1 | क्यूबिट और ब्लॉक स्फीयर: &apos;0&apos; और &apos;1&apos; के बीच की जादुई दुनिया</title>
-      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/theory/qubit-bloch-sphere-superposition</link>
-      <guid isPermaLink="false">qubit-bloch-sphere-superposition</guid>
-      <pubDate>Tue, 22 Dec 2026 06:00:00 GMT</pubDate>
-      <category>quantum</category>
-      <description>Apply real quantum logic gates (H, X, Z) to a 3D Bloch Sphere and see superposition collapse right before your eyes.</description>
     </item>
   </channel>
 </rss>

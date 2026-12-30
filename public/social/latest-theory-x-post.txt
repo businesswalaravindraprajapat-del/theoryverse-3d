@@ -1,8 +1,8 @@
-Mitochondria & ATP: The Spinning Turbines Inside Every Cell
+Agentic AI: How Modern AI Plans, Uses Tools & Solves Tasks
 
-माइटोकॉन्ड्रिया और ATP: आपकी हर कोशिका के अंदर का बिजलीघर
+एजेंटिक AI: आधुनिक AI खुद योजना बनाकर काम कैसे पूरा करता है?
 
 Explore in interactive 3D + Quiz:
-https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/theory/mitochondria-atp-cell-powerplant
+https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/theory/ai-agents-tool-calling-loops
 
-#Biology #HumanBody #TheoryVerse3D
+#3DModel #Blueprint #CAD #TheoryVerse3D
