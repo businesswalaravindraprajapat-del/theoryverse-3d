@@ -5,7 +5,15 @@
     <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/</link>
     <description>Daily 3D models, CAD blueprints, BOM specs, and interactive science explainers in Hindi &amp; English.</description>
     <language>en-IN</language>
-    <lastBuildDate>Wed, 30 Dec 2026 06:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 06:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Solar Electric Cargo Rickshaw / Last-Mile EV (v2.0) — ₹799</title>
+      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/car-electric-cargo-trike-v2</link>
+      <guid isPermaLink="false">car-electric-cargo-trike-v2</guid>
+      <pubDate>Thu, 31 Dec 2026 06:00:00 GMT</pubDate>
+      <category>car</category>
+      <description>Human Invention Upgrade • 450kg Payload &amp; Roof Solar — Low-cost electric delivery vehicle with rooftop trickle-charge solar canopy, swappable LFP battery bay, and reinforced leaf-spring axle.</description>
+    </item>
     <item>
       <title>Autonomous Agri-Mapping &amp; Precision Spray Drone (v2.0) — ₹1199</title>
       <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/robot-agri-seed-drone-v2</link>
@@ -119,12 +127,12 @@
       <description>24-DOF Humanoid Machine • AI Stereo Vision &amp; 25kg Lift Capacity — A practical humanoid assistance robot built for warehouse lifting, elder care, smart factory tasks, and laboratory automation — featuring brushless quasi-direct-drive joints and stereo optical visor.</description>
     </item>
     <item>
-      <title>Green Hydrogen Microgrid &amp; EV Swap Hub (v3.0) — ₹3999</title>
-      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/energy-hydrogen-hub-v3</link>
-      <guid isPermaLink="false">energy-hydrogen-hub-v3</guid>
-      <pubDate>Wed, 23 Dec 2026 06:00:00 GMT</pubDate>
-      <category>fusion</category>
-      <description>Zero-Carbon Highway Station • Solar Electrolyzer + 350 Bar H₂ Tanks — A modular clean-energy station combining an overhead solar canopy, PEM water electrolyzer, triple 350-bar hydrogen storage cylinders, and an automated 5-minute EV battery swap kiosk.</description>
+      <title>The Gut-Brain Axis: Why Your Stomach Feels Like a Second Brain | गट-ब्रेन एक्सिस: आपके पेट को दूसरा दिमाग क्यों कहा जाता है?</title>
+      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/theory/gut-brain-axis-second-brain</link>
+      <guid isPermaLink="false">gut-brain-axis-second-brain</guid>
+      <pubDate>Thu, 31 Dec 2026 06:00:00 GMT</pubDate>
+      <category>biology</category>
+      <description>Trace the bi-directional vagus nerve superhighway connecting digestion, immunity, and mental clarity.</description>
     </item>
     <item>
       <title>Agentic AI: How Modern AI Plans, Uses Tools &amp; Solves Tasks | एजेंटिक AI: आधुनिक AI खुद योजना बनाकर काम कैसे पूरा करता है?</title>
@@ -197,14 +205,6 @@
       <pubDate>Tue, 22 Dec 2026 06:00:00 GMT</pubDate>
       <category>quantum</category>
       <description>Discover how quantum probability waves leak past impossible barriers to power stars and modern flash memory.</description>
-    </item>
-    <item>
-      <title>Quantum Entanglement: The Spooky Mirror of the Universe | क्वांटम उलझाव: ब्रह्मांड का जादुई दर्पण</title>
-      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/theory/quantum-entanglement-mirror</link>
-      <guid isPermaLink="false">quantum-entanglement-mirror</guid>
-      <pubDate>Tue, 22 Dec 2026 06:00:00 GMT</pubDate>
-      <category>quantum</category>
-      <description>Understand Einstein&apos;s famous &apos;spooky action at a distance&apos; with an interactive pair of entangled 3D qubits connected by a live wave bridge.</description>
     </item>
   </channel>
 </rss>

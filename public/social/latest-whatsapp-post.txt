@@ -1,10 +1,10 @@
 *TheoryVerse 3D — Daily Release (v2.0)*
-*Autonomous Agri-Mapping & Precision Spray Drone*
-स्मार्ट किसान एग्री-ड्रोन (मैपिंग व स्प्रे)
+*Solar Electric Cargo Rickshaw / Last-Mile EV*
+सोलर इलेक्ट्रिक कार्गो रिक्शा / डिलीवरी EV
 
-Pack Price: *₹1,199*
-Est. Real Build Cost: ₹1,85,000
+Pack Price: *₹799*
+Est. Real Build Cost: ₹1,45,000
 Includes: Photo Preview, 2D CAD Blueprint SVG, 4-Part BOM & 3D .OBJ
 
-View in 3D & Order: https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/robot-agri-seed-drone-v2
+View in 3D & Order: https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/car-electric-cargo-trike-v2
 Custom Blueprint Idea? https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/ai-builder
