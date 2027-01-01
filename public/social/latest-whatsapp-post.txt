@@ -1,10 +1,10 @@
 *TheoryVerse 3D — Daily Release (v2.0)*
-*Solar Electric Cargo Rickshaw / Last-Mile EV*
-सोलर इलेक्ट्रिक कार्गो रिक्शा / डिलीवरी EV
+*Rooftop Vertical-Axis Silent Wind Turbine (3 kW)*
+छत पर लगने वाली साइलेंट विंड टर्बाइन (3 kW)
 
-Pack Price: *₹799*
-Est. Real Build Cost: ₹1,45,000
+Pack Price: *₹899*
+Est. Real Build Cost: ₹95,000
 Includes: Photo Preview, 2D CAD Blueprint SVG, 4-Part BOM & 3D .OBJ
 
-View in 3D & Order: https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/car-electric-cargo-trike-v2
+View in 3D & Order: https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/engine-vertical-wind-v2
 Custom Blueprint Idea? https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/ai-builder

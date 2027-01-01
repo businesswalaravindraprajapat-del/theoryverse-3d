@@ -5,7 +5,15 @@
     <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/</link>
     <description>Daily 3D models, CAD blueprints, BOM specs, and interactive science explainers in Hindi &amp; English.</description>
     <language>en-IN</language>
-    <lastBuildDate>Thu, 31 Dec 2026 06:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 06:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Rooftop Vertical-Axis Silent Wind Turbine (3 kW) (v2.0) — ₹899</title>
+      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/engine-vertical-wind-v2</link>
+      <guid isPermaLink="false">engine-vertical-wind-v2</guid>
+      <pubDate>Fri, 01 Jan 2027 06:00:00 GMT</pubDate>
+      <category>engines</category>
+      <description>Human Invention Upgrade • Urban Omnidirectional Power — Quiet helical vertical-axis wind generator engineered for urban rooftops, capturing turbulent breezes from any direction without noise.</description>
+    </item>
     <item>
       <title>Solar Electric Cargo Rickshaw / Last-Mile EV (v2.0) — ₹799</title>
       <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/car-electric-cargo-trike-v2</link>
@@ -119,12 +127,12 @@
       <description>Iconic Landmark Building • Twisted Glass Curtain Wall &amp; Sky Gardens — A futuristic landmark tower blending twisted aerodynamic geometry, terraced sky gardens every 6 floors, integrated roof wind-spire turbines, and earthquake-damped RCC core.</description>
     </item>
     <item>
-      <title>Aura Autonomous Civic Helper Robot (v2.0) — ₹1899</title>
-      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/robot-civic-helper-v2</link>
-      <guid isPermaLink="false">robot-civic-helper-v2</guid>
-      <pubDate>Wed, 23 Dec 2026 06:00:00 GMT</pubDate>
-      <category>robotics</category>
-      <description>24-DOF Humanoid Machine • AI Stereo Vision &amp; 25kg Lift Capacity — A practical humanoid assistance robot built for warehouse lifting, elder care, smart factory tasks, and laboratory automation — featuring brushless quasi-direct-drive joints and stereo optical visor.</description>
+      <title>Quantum Teleportation: Beaming Information, Not Bodies | क्वांटम टेलीपोर्टेशन: इंसान नहीं, पर क्वांटम जानकारी का सफ़र</title>
+      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/theory/quantum-teleportation-explained</link>
+      <guid isPermaLink="false">quantum-teleportation-explained</guid>
+      <pubDate>Fri, 01 Jan 2027 06:00:00 GMT</pubDate>
+      <category>quantum</category>
+      <description>Separate sci-fi hype from real Nobel-level physics with an easy interactive 3D qubit pair guide.</description>
     </item>
     <item>
       <title>The Gut-Brain Axis: Why Your Stomach Feels Like a Second Brain | गट-ब्रेन एक्सिस: आपके पेट को दूसरा दिमाग क्यों कहा जाता है?</title>
@@ -197,14 +205,6 @@
       <pubDate>Wed, 23 Dec 2026 06:00:00 GMT</pubDate>
       <category>biology</category>
       <description>Learn how guide RNA steers Cas9 scissors straight to a mutated DNA letter inside an interactive 3D helix.</description>
-    </item>
-    <item>
-      <title>Quantum Tunneling: How Particles Walk Through Solid Walls | क्वांटम टनलिंग: कण ठोस दीवार के आर-पार कैसे निकल जाते हैं?</title>
-      <link>https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/theory/quantum-tunneling-ghost-walls</link>
-      <guid isPermaLink="false">quantum-tunneling-ghost-walls</guid>
-      <pubDate>Tue, 22 Dec 2026 06:00:00 GMT</pubDate>
-      <category>quantum</category>
-      <description>Discover how quantum probability waves leak past impossible barriers to power stars and modern flash memory.</description>
     </item>
   </channel>
 </rss>

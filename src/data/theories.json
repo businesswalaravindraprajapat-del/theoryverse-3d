@@ -1,5 +1,69 @@
 [
   {
+    "slug": "quantum-teleportation-explained",
+    "category": "quantum",
+    "modelType": "entanglement",
+    "modelConfig": {
+      "primaryColor": "#06b6d4",
+      "accentColor": "#f43f5e"
+    },
+    "readMinutes": 5,
+    "titleEn": "Quantum Teleportation: Beaming Information, Not Bodies",
+    "titleHi": "क्वांटम टेलीपोर्टेशन: इंसान नहीं, पर क्वांटम जानकारी का सफ़र",
+    "subtitleEn": "How entanglement lets scientists recreate an exact qubit state across kilometers without moving the original particle.",
+    "subtitleHi": "कैसे उलझाव के ज़रिए बिना मूल कण को हिलाए उसकी पूरी जानकारी किलोमीटरों दूर फिर बनाई जाती है।",
+    "excerptEn": "Separate sci-fi hype from real Nobel-level physics with an easy interactive 3D qubit pair guide.",
+    "excerptHi": "साइ-फ़ाई फिल्मों और असली नोबेल पुरस्कार विजेता विज्ञान के अंतर को 3D मॉडल से जानें।",
+    "analogyEn": "Think of a magical 3D fax machine: it scans an origami bird, destroys the original pattern at home, and rebuilds an identical copy across town using matching blank paper!",
+    "analogyHi": "यह एक जादुई 3D फैक्स मशीन जैसा है — एक तरफ़ का पैटर्न मिटाकर दूसरी तरफ़ हूबहू वैसा ही नया पैटर्न तैयार हो जाता है।",
+    "sections": [
+      {
+        "headingEn": "1. Two Channels Required",
+        "headingHi": "1. दो माध्यमों की ज़रूरत",
+        "bodyEn": "Teleporting a qubit requires both an entangled pair AND 2 ordinary classical bits sent at or below light speed.",
+        "bodyHi": "जानकारी भेजने के लिए उलझे क्यूबिट के साथ-साथ साधारण सिग्नल भी भेजना ज़रूरी होता है।"
+      }
+    ],
+    "steps": [
+      {
+        "titleEn": "Trigger State Transfer",
+        "titleHi": "मापन और ट्रांसफ़र करें",
+        "descEn": "Collapse the pair to transmit correlation.",
+        "descHi": "जोड़े को मापकर स्थिति बदलते देखें।",
+        "action": "measure"
+      }
+    ],
+    "takeawaysEn": [
+      "Quantum teleportation transfers quantum state info, never physical mass.",
+      "It is a building block for future global quantum internet networks."
+    ],
+    "takeawaysHi": [
+      "इसमें केवल जानकारी ट्रांसफ़र होती है, कोई भौतिक शरीर नहीं।",
+      "यह भविष्य के सुरक्षित क्वांटम इंटरनेट की नींव है।"
+    ],
+    "quiz": {
+      "questionEn": "What actually travels during real quantum teleportation?",
+      "questionHi": "असली क्वांटम टेलीपोर्टेशन में क्या ट्रांसफ़र होता है?",
+      "optionsEn": [
+        "Quantum state information",
+        "A human body",
+        "Solid gold bars",
+        "Air molecules"
+      ],
+      "optionsHi": [
+        "क्वांटम अवस्था की जानकारी",
+        "मानव शरीर",
+        "सोने की छड़",
+        "हवा"
+      ],
+      "correctIndex": 0,
+      "explainEn": "Only quantum state information is reconstructed at the receiver using entanglement + classical bits.",
+      "explainHi": "केवल क्वांटम स्थिति की जानकारी दूसरी तरफ़ दोबारा बनाई जाती है।"
+    },
+    "publishedAt": "2027-01-01",
+    "featured": false
+  },
+  {
     "slug": "gut-brain-axis-second-brain",
     "category": "biology",
     "modelType": "neuron",
