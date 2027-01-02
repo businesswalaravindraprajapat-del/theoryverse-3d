@@ -1,7 +1,7 @@
-NEW v2.0 • Rooftop Vertical-Axis Silent Wind Turbine (3 kW) (₹899)
+NEW v2.0 • Portable Solar Vaccine & Produce Cold-Chain Box (₹699)
 
-छत पर लगने वाली साइलेंट विंड टर्बाइन (3 kW)
+पोर्टेबल सोलर कोल्ड-स्टोरेज व वैक्सीन बॉक्स
 3D Preview + Blueprint + 4-Part BOM:
-https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/engine-vertical-wind-v2
+https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/elec-smart-coldchain-v2
 
-#Engineering #EV #Turbine #TheoryVerse3D
+#PCB #Electronics #ESP32 #TheoryVerse3D

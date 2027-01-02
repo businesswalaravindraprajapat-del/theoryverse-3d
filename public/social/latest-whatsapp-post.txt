@@ -1,10 +1,10 @@
 *TheoryVerse 3D — Daily Release (v2.0)*
-*Rooftop Vertical-Axis Silent Wind Turbine (3 kW)*
-छत पर लगने वाली साइलेंट विंड टर्बाइन (3 kW)
+*Portable Solar Vaccine & Produce Cold-Chain Box*
+पोर्टेबल सोलर कोल्ड-स्टोरेज व वैक्सीन बॉक्स
 
-Pack Price: *₹899*
-Est. Real Build Cost: ₹95,000
+Pack Price: *₹699*
+Est. Real Build Cost: ₹42,000
 Includes: Photo Preview, 2D CAD Blueprint SVG, 4-Part BOM & 3D .OBJ
 
-View in 3D & Order: https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/engine-vertical-wind-v2
+View in 3D & Order: https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/elec-smart-coldchain-v2
 Custom Blueprint Idea? https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/ai-builder

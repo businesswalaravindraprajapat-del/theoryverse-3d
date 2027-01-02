@@ -1,5 +1,92 @@
 [
   {
+    "slug": "elec-smart-coldchain-v2",
+    "sku": "TV-INV-509",
+    "category": "electronics",
+    "tier": "pro",
+    "version": "v2.0",
+    "modelEngine": "pcb_esp32",
+    "badge": "NEW UPDATE",
+    "priceInr": 699,
+    "originalPriceInr": 1399,
+    "estimatedBuildCostInr": 42000,
+    "rating": 4.9,
+    "image": "./images/models/elec-esp32-sensor.webp",
+    "titleEn": "Portable Solar Vaccine & Produce Cold-Chain Box",
+    "titleHi": "पोर्टेबल सोलर कोल्ड-स्टोरेज व वैक्सीन बॉक्स",
+    "subtitleEn": "Human Invention Upgrade • 2–8°C Precision IoT Telemetry",
+    "subtitleHi": "दवाओं और सब्ज़ियों को ताज़ा रखने वाला सोलर कूलिंग बॉक्स",
+    "summaryEn": "Active DC compressor cold box with ESP32 GPS + cloud temperature logger designed to prevent food and medicine spoilage.",
+    "summaryHi": "गांवों व ट्रांसपोर्ट में दवा व दूध को 2–8°C पर सुरक्षित रखने वाला स्मार्ट सोलर बॉक्स।",
+    "dimensions": {
+      "length": "680 mm",
+      "width": "480 mm",
+      "height": "520 mm",
+      "volume": "65 Liters"
+    },
+    "specs": [
+      {
+        "labelEn": "Temp Holdover",
+        "labelHi": "कूलिंग बैकअप",
+        "value": "36 Hours Without Sun (PCM)"
+      }
+    ],
+    "blueprintMeta": {
+      "sheetCode": "INV-509-PRO",
+      "scale": "1:10",
+      "revision": "Rev A (Auto Release)"
+    },
+    "bom": [
+      {
+        "item": "Vacuum-Insulated PU Box (45 L)",
+        "spec": "48-Hour Passive Hold-Over Lining",
+        "qty": "1 Unit",
+        "est": "₹14,000"
+      },
+      {
+        "item": "DC Micro-Compressor & PCM Plates",
+        "spec": "12V/24V 2–8°C Medical Cooling",
+        "qty": "1 Set",
+        "est": "₹16,000"
+      },
+      {
+        "item": "Foldable 120W Solar & LiFePO4 Pack",
+        "spec": "Off-Grid 24-Hour Runtime",
+        "qty": "1 Set",
+        "est": "₹8,500"
+      },
+      {
+        "item": "ESP32 GPS + Temp Logger Module",
+        "spec": "SIM/LoRa Excursion Alert Board",
+        "qty": "1 Unit",
+        "est": "₹3,500"
+      }
+    ],
+    "manufacturingSteps": [
+      {
+        "part": "Vacuum Insulated Shell",
+        "method": "PUF + VIP panel bonding inside rotationally molded shell",
+        "tool": "Foam Dispenser, Leak Probe"
+      }
+    ],
+    "deliverables": [
+      "3D Cold Box (.OBJ)",
+      "Telemetry Blueprint (.SVG)",
+      "Specs (.JSON)"
+    ],
+    "changelog": [
+      {
+        "version": "v2.0",
+        "date": "2027-01-02",
+        "noteEn": "Daily invention release: Solar cold-chain box.",
+        "noteHi": "डेली ऑटो-रिलीज़: सोलर कोल्ड-चेन बॉक्स।"
+      }
+    ],
+    "upgradeSlug": null,
+    "publishedAt": "2027-01-02",
+    "featured": true
+  },
+  {
     "slug": "engine-vertical-wind-v2",
     "sku": "TV-INV-508",
     "category": "engines",

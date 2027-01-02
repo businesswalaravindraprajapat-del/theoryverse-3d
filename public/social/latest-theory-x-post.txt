@@ -1,8 +1,8 @@
-Quantum Teleportation: Beaming Information, Not Bodies
+AI Quantization: Shrinking Giant Models to Fit on Your Phone
 
-क्वांटम टेलीपोर्टेशन: इंसान नहीं, पर क्वांटम जानकारी का सफ़र
+AI क्वांटाइज़ेशन: विशाल AI मॉडल आपके मोबाइल में कैसे समा जाते हैं?
 
 Explore in interactive 3D + Quiz:
-https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/theory/quantum-teleportation-explained
+https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/theory/ai-quantization-running-llms-locally
 
-#QuantumPhysics #Science #TheoryVerse3D
+#3DModel #Blueprint #CAD #TheoryVerse3D

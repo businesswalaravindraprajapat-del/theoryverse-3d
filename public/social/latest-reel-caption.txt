@@ -1,10 +1,10 @@
-Naya 3D Blueprint LIVE: Rooftop Vertical-Axis Silent Wind Turbine (3 kW) (₹899)!
-छत पर लगने वाली साइलेंट विंड टर्बाइन (3 kW)
+Naya 3D Blueprint LIVE: Portable Solar Vaccine & Produce Cold-Chain Box (₹699)!
+पोर्टेबल सोलर कोल्ड-स्टोरेज व वैक्सीन बॉक्स
 
 Andar milega: Photorealistic View + Exploded 3D Model + Part-by-Part BOM (4 parts) + Manufacturing Steps.
 Aaj hi website par 3 FREE starter models bhi try karein!
 
-Link: https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/engine-vertical-wind-v2
+Link: https://businesswalaravindraprajapat-del.github.io/theoryverse-3d/#/model/elec-smart-coldchain-v2
 Custom idea bhejna ho toh Bio/WhatsApp par message karein.
 
-#Engineering #EV #Turbine #TheoryVerse3D #MadeInIndia #Engineering #DIY
+#PCB #Electronics #ESP32 #TheoryVerse3D #MadeInIndia #Engineering #DIY
